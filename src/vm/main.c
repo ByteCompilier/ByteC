@@ -8020,7 +8020,7 @@ int main(int argc, char *argv[]) {
             } else {
                 printf("Register not found\n");
             }
-        } else if (strcmp(command_name, "PRINTNUM") == 0) {
+        } else if (strcmp(command_name, "PR") == 0) {
             if (strcmp(arg1, "a") == 0) {
                 int64_t put = (long long) registres[0];
                 printf("%lld\n", (long long) put);
