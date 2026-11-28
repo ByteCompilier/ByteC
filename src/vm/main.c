@@ -4946,6 +4946,8 @@ int main(int argc, char *argv[]) {
     int counter = 0;
     bool audio_mod = false;
     int8_t code_if = 0;
+    Music music[1000];
+    int music_counter = 0;
     Sound sound_alias[1000] = {0};
     int sound_alias_counter = 0;
     static char modules[STACK_SIZE][1000];
@@ -7310,7 +7312,6 @@ int main(int argc, char *argv[]) {
             }
             WaveFormat(&wave[index], ind, ind_t, ind_t_t);
         }
-
         /*                      Module (arithmetics operations)                        */
 
         else if (strcmp(command_name, "ADD") == 0) {
@@ -7749,6 +7750,211 @@ int main(int argc, char *argv[]) {
                     registres[4] /= put;
                 }
             }
+        } else if (strcmp(command_name, "MOD") == 0) {
+            if (arg1[0] == 'a') {
+                if (arg2[0] == 'a') {
+                    if (registres[0] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[0] %= registres[0];
+                } else if (arg2[0] == 'b') {
+                    if (registres[1] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[0] %= registres[1];
+                } else if (arg2[0] == 'c') {
+                    if (registres[2] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[0] %= registres[2];
+                } else if (arg2[0] == 'd') {
+                    if (registres[3] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[0] %= registres[3];
+                } else if (arg2[0] == 'e') {
+                    if (registres[4] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[0] %= registres[4];
+                } else if (arg2[0] == '\0') {
+                    printf("In line %d\n", stroke_count);
+                    exit(1);
+                } else {
+                    int64_t test = strtoll(arg2, NULL, 10);
+                    if (test == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    int put = atoi(arg2);
+                    registres[0] %= put;
+                }
+            } else if (arg1[0] == 'b') {
+                if (arg2[0] == 'a') {
+                    if (registres[0] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[1] %= registres[0];
+                } else if (arg2[0] == 'b') {
+                    if (registres[1] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[1] %= registres[1];
+                } else if (arg2[0] == 'c') {
+                    if (registres[2] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[1] %= registres[2];
+                } else if (arg2[0] == 'd') {
+                    if (registres[3] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[1] %= registres[3];
+                } else if (arg2[0] == 'e') {
+                    if (registres[4] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[1] %= registres[4];
+                } else {
+                    int64_t test = strtoll(arg2, NULL, 10);
+                    if (test == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    int put = atoi(arg2);
+                    registres[1] %= put;
+                }
+            } else if (arg1[0] == 'c') {
+                if (arg2[0] == 'a') {
+                    if (registres[0] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[2] %= registres[0];
+                } else if (arg2[0] == 'b') {
+                    if (registres[1] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[2] %= registres[1];
+                } else if (arg2[0] == 'c') {
+                    if (registres[2] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[2] %= registres[2];
+                } else if (arg2[0] == 'd') {
+                    if (registres[3] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[2] %= registres[3];
+                } else if (arg2[0] == 'e') {
+                    if (registres[4] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[2] %= registres[4];
+                } else {
+                    int64_t test = strtoll(arg2, NULL, 10);
+                    if (test == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    int put = atoi(arg2);
+                    registres[2] %= put;
+                }
+            } else if (arg1[0] == 'd') {
+                if (arg2[0] == 'a') {
+                    if (registres[0] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[3] %= registres[0];
+                } else if (arg2[0] == 'b') {
+                    if (registres[1] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[3] %= registres[1];
+                } else if (arg2[0] == 'c') {
+                    if (registres[2] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[3] %= registres[2];
+                } else if (arg2[0] == 'd') {
+                    if (registres[3] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[3] %= registres[3];
+                } else if (arg2[0] == 'e') {
+                    if (registres[4] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[3] %= registres[4];
+                } else {
+                    int64_t test = strtoll(arg2, NULL, 10);
+                    if (test == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    int put = atoi(arg2);
+                    registres[3] %= put;
+                }
+            } else if (arg1[0] == 'e') {
+                if (arg2[0] == 'a') {
+                    if (registres[0] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[4] %= registres[0];
+                } else if (arg2[0] == 'b') {
+                    if (registres[1] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[4] %= registres[1];
+                } else if (arg2[0] == 'c') {
+                    if (registres[2] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[4] %= registres[2];
+                } else if (arg2[0] == 'd') {
+                    if (registres[3] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[4] %= registres[3];
+                } else if (arg2[0] == 'e') {
+                    if (registres[4] == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    registres[4] %= registres[4];
+                } else {
+                    int64_t test = strtoll(arg2, NULL, 10);
+                    if (test == 0) {
+                        printf("In line %d division by zero!\n", stroke_count);
+                        exit(1);
+                    }
+                    int put = atoi(arg2);
+                    registres[4] %= put;
+                }
+            }
         } else if (strcmp(command_name, "NEG") == 0) {
             if (strcmp(arg1, "a") == 0) {
                 registres[0] = registres[0] - (registres[0] * 2);
@@ -7814,7 +8020,7 @@ int main(int argc, char *argv[]) {
             } else {
                 printf("Register not found\n");
             }
-        } else if (strcmp(command_name, "PR") == 0) {
+        } else if (strcmp(command_name, "PRINTNUM") == 0) {
             if (strcmp(arg1, "a") == 0) {
                 int64_t put = (long long) registres[0];
                 printf("%lld\n", (long long) put);
@@ -7837,6 +8043,10 @@ int main(int argc, char *argv[]) {
                 int64_t put = (long long) atoll(arg1);
                 printf("%lld\n", (long long) put);
             }
+        } else if (strcmp(command_name, "PRINTSTR") == 0) {
+            char final[10000];
+            snprintf(final, sizeof(final), "%s %s %s %s", arg1, arg2, arg3, arg4);
+            puts(final);
         }
 
         /*         Module (Modules)         */
