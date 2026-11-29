@@ -87,6 +87,7 @@ int main(int argc, char *argv[]) {
         custom_build = true;
         array_s = iniparser_getstring(ini, "library:libraries", NULL);
         if (array_s == NULL) {
+            iniparser_freedict(ini);
             goto no_lib;
         }
         char *dup = strdup(array_s);
