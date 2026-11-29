@@ -12,7 +12,6 @@
 #include <math.h>
 #include <limits.h>
 #include <stddef.h>
-#include <dirent.h>
 
 #include "../../third_party/iniparser/iniparser.h"
 #include "../preprocessor/preprocessor.h"
@@ -41,11 +40,19 @@ int main(int argc, char *argv[]) {
     long return_stack[STACK_SIZE];
     int stack_pointer = -1;
     const char *array_s;
-    char cwd[1024];
-    if (argc >= 3 && strcmp(argv[1], "conf") == 0) {
-        char conf_file[100] = "";
+    bool custom_build = false;
+    bool config = false;
+    char filename_for[1000] = "";
+    if (argc >= 3 && strcmp(argv[1], "--conf") == 0) {
+        config = true;
+        char conf_file[1000] = "";
         strcpy(conf_file, argv[2]);
         dictionary *ini = iniparser_load(conf_file);
+        if (ini == NULL) {
+            printf("Config read failed!");
+            return 1;
+        }
+
         int result = iniparser_getboolean(ini, "preprocess:preprocess_file", -1);
         if (result == -1) {
         } else if (result == 1) {
@@ -61,7 +68,9 @@ int main(int argc, char *argv[]) {
             debug = false;
         }
         const char *array = iniparser_getstring(ini, "preprocess:preprocess_filename", NULL);
-        if (array == NULL) {
+        if (array == NULL && preprocess) {
+            printf("Conf error!");
+            return 1;
         }
         int result_s = 0;
         if (preprocess) { result_s = preprocess_file(array); }
@@ -69,32 +78,52 @@ int main(int argc, char *argv[]) {
             printf("Error");
             return 1;
         }
+        const char *array_s_s = iniparser_getstring(ini, "run:file", NULL);
+        if (array_s_s == NULL) {
+            printf("Conf error!");
+            return 1;
+        }
+        strcpy(filename_for, array_s_s);
+        custom_build = true;
         array_s = iniparser_getstring(ini, "library:libraries", NULL);
         if (array_s == NULL) {
-            return 1;
+            return 0;
         }
         char *dup = strdup(array_s);
         char *buffer = strtok((char *) dup, ",");
+        if (buffer == NULL) {
+            free(dup);
+            iniparser_freedict(ini);
+            return 0;
+        }
         char final[1024] = "";
         char buff[1024] = "";
         strcpy(buff, buffer);
         snprintf(final, sizeof(final), "bpm install \"%s\"", buff);
-        system(final);
+        int result_t_t_t = system(final);
+        if (result_t_t_t != 0) {
+            free(dup);
+            iniparser_freedict(ini);
+            return 1;
+        }
         while (true) {
             buffer = strtok(NULL, ",");
             if (buffer == NULL) {
-                return 0;
+                break;
             }
             char final_s[1024] = "";
             char buff_s[1024] = "";
             strcpy(buff_s, buffer);
             snprintf(final_s, sizeof(final_s), "bpm install \"%s\"", buff_s);
-            system(final_s);
+            int result_t_t = system(final_s);
+            if (result_t_t != 0) {
+                free(dup);
+                iniparser_freedict(ini);
+                return 1;
+            }
         }
         free(dup);
         iniparser_freedict(ini);
-
-        return 0;
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
         printf("Version alpha 10!\n");
@@ -4927,10 +4956,11 @@ int main(int argc, char *argv[]) {
         printf("Command line args error!\n");
         return 1;
     }
-
-    if (preprocess_file(argv[1]) != 0) {
-        printf("Preprocessor error!\n");
-        return 1;
+    if (!config) {
+        if (preprocess_file(argv[1]) != 0) {
+            printf("Preprocessor error!\n");
+            return 1;
+        }
     }
     int64_t register_stack[STACK_SIZE][5];
     int64_t arguments[STACK_SIZE][2];
@@ -4950,10 +4980,16 @@ int main(int argc, char *argv[]) {
     int music_counter = 0;
     Sound sound_alias[1000] = {0};
     int sound_alias_counter = 0;
+    char filename[1000] = "prep.bc";
+    if (custom_build) {
+        filename[0] = '\0';
+        strcpy(filename, filename_for);
+    }
+do_pls:
     static char modules[STACK_SIZE][1000];
     short modules_size = -1;
     int64_t registres[5] = {0};
-    FILE *pfile = fopen("prep.bc", "r"); //opens file in read mode
+    FILE *pfile = fopen(filename, "r"); //opens file in read mode
     if (pfile == NULL) {
         //if file dont opened we return 1
         printf("Error opening file\n"); //printing error

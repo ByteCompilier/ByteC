@@ -51,59 +51,7 @@ int main(int argc, char *argv[]) {
             }
             DeleteUrlCacheEntryA(final);
             HRESULT result = URLDownloadToFileA(NULL, final, "url", 0, NULL);
-            if (result == E_ABORT) {
-                printf("Download aborted in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == E_OUTOFMEMORY) {
-                printf("Download out of memory in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == E_ACCESSDENIED) {
-                printf("Download denied in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_NO_SESSION) {
-                printf("Failed to open internet session in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_CANNOT_CONNECT) {
-                printf("Failed to connect to internet server in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_RESOURCE_NOT_FOUND) {
-                printf("Package not found in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_OBJECT_NOT_FOUND) {
-                printf("Package not found in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_DATA_NOT_AVAILABLE) {
-                printf("Package not available in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_DOWNLOAD_FAILURE) {
-                printf("Download failed in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_CONNECTION_TIMEOUT) {
-                printf("Connection timeout in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_CANNOT_INSTANTIATE_OBJECT) {
-                printf("Cannot instantiate object in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_REDIRECT_FAILED) {
-                printf("Redirect failed in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result == INET_E_SECURITY_PROBLEM) {
-                printf("Security problem in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (FAILED(result)) {
+            if (FAILED(result)) {
                 printf("Code error: 0x%08lX in package %s\n", result, url);
                 remove("url");
                 continue;
@@ -174,59 +122,7 @@ int main(int argc, char *argv[]) {
             iniparser_freedict(d);
             iniparser_freedict(ini);
             HRESULT result_a = URLDownloadToFileA(NULL, url2, "main.zip", 0, NULL);
-            if (result_a == E_ABORT) {
-                printf("Download aborted in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == E_OUTOFMEMORY) {
-                printf("Download out of memory in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == E_ACCESSDENIED) {
-                printf("Download denied in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_NO_SESSION) {
-                printf("Failed to open internet session in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_CANNOT_CONNECT) {
-                printf("Failed to connect to internet server in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_RESOURCE_NOT_FOUND) {
-                printf("Package %s not found!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_OBJECT_NOT_FOUND) {
-                printf("Package %s not found!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_DATA_NOT_AVAILABLE) {
-                printf("Package not available!\n");
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_DOWNLOAD_FAILURE) {
-                printf("Download failed in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_CONNECTION_TIMEOUT) {
-                printf("Connection timeout in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_CANNOT_INSTANTIATE_OBJECT) {
-                printf("Cannot instantiate object in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_REDIRECT_FAILED) {
-                printf("Redirect failed in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (result_a == INET_E_SECURITY_PROBLEM) {
-                printf("Security problem in package %s!\n", url);
-                remove("url");
-                continue;
-            } else if (FAILED(result_a)) {
+            if (FAILED(result_a)) {
                 printf("Code error: 0x%08lX in package %s\n", result_a, url);
                 remove("url");
                 continue;
@@ -472,6 +368,23 @@ int main(int argc, char *argv[]) {
         system("mkdir .\\libs 2>nul");
         system("type nul > .\\libs\\.parsed_version 2>nul");
         system("type nul > conf.ini 2>nul");
+        dictionary* ini = iniparser_load("conf.ini");
+        if (ini == NULL) {
+            printf("Failed to load conf.ini\n");
+            return 1;
+        }
+        iniparser_set(ini, "library", NULL);
+        iniparser_set(ini, "preprocess", NULL);
+        iniparser_set(ini, "debug", NULL);
+        iniparser_set(ini, "run", NULL);
+        FILE *pfile = fopen("conf.ini", "w");
+        if (pfile == NULL) {
+            printf("Failed to open conf.ini\n");
+            return 1;
+        }
+        iniparser_dump_ini(ini, pfile);
+        fclose(pfile);
+        iniparser_freedict(ini);
         printf("Successfully initialised project!\n");
         return 0;
     }
