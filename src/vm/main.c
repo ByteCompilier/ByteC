@@ -87,7 +87,7 @@ int main(int argc, char *argv[]) {
         custom_build = true;
         array_s = iniparser_getstring(ini, "library:libraries", NULL);
         if (array_s == NULL) {
-            return 0;
+            goto no_lib;
         }
         char *dup = strdup(array_s);
         char *buffer = strtok((char *) dup, ",");
@@ -4956,6 +4956,7 @@ int main(int argc, char *argv[]) {
         printf("Command line args error!\n");
         return 1;
     }
+    no_lib:
     if (!config) {
         if (preprocess_file(argv[1]) != 0) {
             printf("Preprocessor error!\n");
@@ -4985,7 +4986,6 @@ int main(int argc, char *argv[]) {
         filename[0] = '\0';
         strcpy(filename, filename_for);
     }
-do_pls:
     static char modules[STACK_SIZE][1000];
     short modules_size = -1;
     int64_t registres[5] = {0};
