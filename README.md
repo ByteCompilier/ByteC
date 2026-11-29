@@ -29,6 +29,7 @@ Since ByteC emulates an 64-bit architecture, it operates with strict hardware-li
 * `INCLUDE <lib>` — Include a library code.
 * `MODULE <module name>` — Enable a built-in module (for example, `MODULE audio`).
 * `IN <reg>` — Input user to register
+* `PRINTSTR <text>` — Print your string
 
 ### Internal Modules: `MODULE`
 
