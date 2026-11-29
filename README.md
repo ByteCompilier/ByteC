@@ -117,6 +117,24 @@ Wave and Sound resources use separate index lists starting at `0`. Sound aliases
 
 ByteC supports INI configuration files, allowing you to configure preprocessing, dependencies, and the program that should be executed.
 
+### Creating a starter configuration with BPM
+
+You can generate the initial project configuration automatically instead of writing the INI file from scratch.
+
+Run this command in your project directory:
+
+```cmd
+bpm init
+```
+
+BPM creates:
+- `conf.ini` with the `[library]`, `[preprocess]`, `[debug]`, and `[run]` sections.
+- The `libs\` directory and its `.parsed_version` package metadata file.
+
+The generated configuration is a starting template. Open `conf.ini` and fill in the values required by your project, especially `preprocess_file`, `preprocess_filename` (when preprocessing is enabled), and `run:file`.
+
+**Important:** `bpm init` creates or overwrites `conf.ini` and resets `libs\.parsed_version`. Run it when setting up a new project, or back up those files first if they already contain configuration or package metadata you want to keep. It does not remove the package directories already inside `libs\`.
+
 ### Running with a configuration file
 
 Use the `--conf` argument to launch ByteC with an INI configuration:
@@ -268,6 +286,7 @@ bytec examples\\count_loop.bytec
 | `bpm remove <pkg1> [pkg2 ...] [-y]` | Remove installed libraries (use `-y` to skip confirmation) |
 | `bpm update` | Check all installed libraries and update outdated ones |
 | `bpm list` | Display all installed packages and their local versions |
+| `bpm init` | Initialize a project by creating a starter `conf.ini` and the local `libs/` package directory/metadata file |
 | `bpm help` | Show the colored CLI help menu |
 
 ### Examples
@@ -281,6 +300,9 @@ bpm list
 
 :: Update all installed libraries to their latest versions
 bpm update
+
+:: Initialize a new project (creates conf.ini and libs/)
+bpm init
 
 :: Remove libraries without confirmation prompts
 bpm remove add std -y
