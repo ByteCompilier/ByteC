@@ -8077,7 +8077,11 @@ int main(int argc, char *argv[]) {
                 int8_t put = (int8_t) code_if;
                 printf("%d\n", (int8_t) put);
             } else {
-                int64_t put = (long long) atoll(arg1);
+                char *endptr;
+                int64_t put = (long long) strtoll(arg1, &endptr,10);
+                if (endptr == arg1 || *endptr != '\0' || put > INT64_MAX || put < INT64_MIN) {
+                    printf("In line %d Unknown number!", stroke_count);
+                }
                 printf("%lld\n", (long long) put);
             }
         } else if (strcmp(command_name, "PRINTSTR") == 0) {

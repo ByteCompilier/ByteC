@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int preprocess_file(const char *input) {
+int preprocess_file(const char *input) {
     FILE *fp = fopen(input, "r");
     if (fp == NULL) {
         printf("Error opening file\n");
