@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-bool extract_resource(const char *res_name, const char *output_path) {
+static bool extract_resource(const char *res_name, const char *output_path) {
     HRSRC hRes = FindResourceA(NULL, res_name, RT_RCDATA);
     if (!hRes) {
         printf("Error: resource '%s' not found!\n", res_name);

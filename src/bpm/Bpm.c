@@ -8,8 +8,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stddef.h>
-#include <windows.h>
-#include <stdarg.h>
 #include <wininet.h>
 #include <stdint.h>
 #include "../../third_party/iniparser/iniparser.h"
@@ -165,13 +163,13 @@ int main(int argc, char *argv[]) {
                 printf("Parse error!\n");
                 return 1;
             }
-            for (int i = 0; name[i] != '\0'; i++) {
-                if (name[i] == '&' || name[i] == '\"' || name[i] == '|' || name[i] == ';' || name[i] == '/' || name[i]
+            for (int j = 0; name[j] != '\0'; j++) {
+                if (name[j] == '&' || name[j] == '\"' || name[j] == '|' || name[j] == ';' || name[j] == '/' || name[j]
                     ==
-                    '\\' || name[i] == '.' || name[i] == '%' || name[i] == '<' || name[i] == '>' || name[i] == '(' ||
+                    '\\' || name[j] == '.' || name[j] == '%' || name[j] == '<' || name[j] == '>' || name[j] == '(' ||
                     name[
-                        i] == ')' || name[i] == '^' || name[i] == '!') {
-                    printf("Unknown symbol '%c'!\n", name[i]);
+                        j] == ')' || name[j] == '^' || name[j] == '!') {
+                    printf("Unknown symbol '%c'!\n", name[j]);
                     return 1;
                 }
             }
