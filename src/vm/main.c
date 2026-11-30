@@ -122,7 +122,7 @@ int main(int argc, char *argv[]) {
         printf("Command line args error!\n");
         return 1;
     }
-    no_lib:
+no_lib:
     if (!config) {
         if (preprocess_file(argv[1]) != 0) {
             printf("Preprocessor error!\n");
@@ -194,7 +194,7 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[0] = registres[4];
                 } else {
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -215,7 +215,7 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[1] = registres[4];
                 } else {
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -236,7 +236,7 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[2] = registres[4];
                 } else {
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -257,7 +257,7 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[3] = registres[4];
                 } else {
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -278,7 +278,7 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[4] = registres[4];
                 } else {
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -301,7 +301,7 @@ int main(int argc, char *argv[]) {
             } else {
                 char *endptr;
                 unsigned int put = (unsigned int) strtoul(arg1, &endptr, 10);
-                if (endptr == arg1 || *endptr != '\0' ) {
+                if (endptr == arg1 || *endptr != '\0') {
                     fclose(pfile);
                     printf("In line %d Conversation failed!", stroke_count);
                     return 1;
@@ -326,7 +326,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *endptr;
                     int64_t put123456789 = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -349,7 +349,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *endptr;
                     int64_t put123456788 = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -371,7 +371,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *endptr;
                     int64_t put123456789 = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -393,7 +393,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *endptr;
                     int64_t put123456789 = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -415,7 +415,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *endptr;
                     int64_t put123456789 = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0' ) {
+                    if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -425,7 +425,7 @@ int main(int argc, char *argv[]) {
             } else {
                 char *endptr;
                 int64_t put123456789 = strtoll(arg2, &endptr, 10);
-                if (endptr == arg2 || *endptr != '\0' ) {
+                if (endptr == arg2 || *endptr != '\0') {
                     fclose(pfile);
                     printf("In line %d Conversation failed!", stroke_count);
                     return 1;
@@ -444,7 +444,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *en;
                     put123456789 = strtoll(arg2, &en, 10);
-                    if (en == arg2 || *en != '\0' ) {
+                    if (en == arg2 || *en != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -505,7 +505,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0' ) {
+                        if (endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -550,7 +550,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0' ) {
+                        if (endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -595,7 +595,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0' ) {
+                        if (endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -640,7 +640,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0' ) {
+                        if (endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -685,7 +685,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0' ) {
+                        if (endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -699,7 +699,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *endptr;
                     int64_t put = (long long) strtoll(arg1, &endptr, 10);
-                    if (endptr == arg1 || *endptr != '\0' ) {
+                    if (endptr == arg1 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -737,7 +737,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put_r = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -784,7 +784,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -829,7 +829,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -874,7 +874,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -919,7 +919,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -964,7 +964,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -978,7 +978,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *endptr_t;
                     int64_t put = (long long) strtoll(arg1, &endptr_t, 10);
-                    if (endptr_t == arg1 || *endptr_t != '\0' ) {
+                    if (endptr_t == arg1 || *endptr_t != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -1016,7 +1016,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr;
                         int64_t put_r = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0' ) {
+                        if (endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1063,7 +1063,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1108,7 +1108,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1192,7 +1192,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1237,7 +1237,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr_t;
                         int64_t put = (long long) strtoll(arg3, &endptr_t, 10);
-                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                        if (endptr_t == arg3 || *endptr_t != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1251,7 +1251,7 @@ int main(int argc, char *argv[]) {
                 } else {
                     char *endptr_t;
                     int64_t put = (long long) strtoll(arg1, &endptr_t, 10);
-                    if (endptr_t == arg1 || *endptr_t != '\0' ) {
+                    if (endptr_t == arg1 || *endptr_t != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -1289,7 +1289,7 @@ int main(int argc, char *argv[]) {
                     } else {
                         char *endptr;
                         int64_t put_r = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0' ) {
+                        if (endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -2040,7 +2040,7 @@ int main(int argc, char *argv[]) {
                         }
                     }
                 }
-                exitg:;
+            exitg:;
             }
         } else if (strcmp(command_name, "JIT") == 0) {
             if (code_if == 1) {
@@ -2069,7 +2069,7 @@ int main(int argc, char *argv[]) {
                         }
                     }
                 }
-                hug:;
+            hug:;
             }
         }
 
@@ -2101,7 +2101,7 @@ int main(int argc, char *argv[]) {
                     }
                 }
             }
-            labelh:;
+        labelh:;
         }
 
         /*            Module (functions)       */
@@ -2273,7 +2273,7 @@ int main(int argc, char *argv[]) {
                     }
                 }
             }
-            labelg:;
+        labelg:;
         } else if (strcmp(command_name, "ARG") == 0) {
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "1") == 0) {
@@ -2692,7 +2692,7 @@ int main(int argc, char *argv[]) {
             }
             char *endptr_t;
             int ind = strtol(arg2, &endptr_t, 10);
-            if (endptr_t == arg2 || *endptr_t != '\0' || ind <= 0 ) {
+            if (endptr_t == arg2 || *endptr_t != '\0' || ind <= 0) {
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
             }
@@ -2729,7 +2729,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[0] += registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[0] += put;
                 }
             } else if (arg1[0] == 'b') {
@@ -2744,7 +2750,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[1] += registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[1] += put;
                 }
             } else if (arg1[0] == 'c') {
@@ -2759,7 +2771,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[2] += registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[2] += put;
                 }
             } else if (arg1[0] == 'd') {
@@ -2774,7 +2792,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[3] += registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[3] += put;
                 }
             } else if (arg1[0] == 'e') {
@@ -2789,7 +2813,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[4] += registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[4] += put;
                 }
             }
@@ -2806,7 +2836,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[0] *= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[0] *= put;
                 }
             } else if (arg1[0] == 'b') {
@@ -2821,7 +2857,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[1] *= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[1] *= put;
                 }
             } else if (arg1[0] == 'c') {
@@ -2836,7 +2878,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[2] *= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[2] *= put;
                 }
             } else if (arg1[0] == 'd') {
@@ -2851,7 +2899,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[3] *= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[3] *= put;
                 }
             } else if (arg1[0] == 'e') {
@@ -2866,7 +2920,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[4] *= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[4] *= put;
                 }
             }
@@ -2883,7 +2943,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[0] -= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[0] -= put;
                 }
             } else if (arg1[0] == 'b') {
@@ -2898,7 +2964,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[1] -= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[1] -= put;
                 }
             } else if (arg1[0] == 'c') {
@@ -2913,7 +2985,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[2] -= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[2] -= put;
                 }
             } else if (arg1[0] == 'd') {
@@ -2928,7 +3006,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[3] -= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[3] -= put;
                 }
             } else if (arg1[0] == 'e') {
@@ -2943,7 +3027,13 @@ int main(int argc, char *argv[]) {
                 } else if (arg2[0] == 'e') {
                     registres[4] -= registres[4];
                 } else {
-                    int put = atoi(arg2);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[4] -= put;
                 }
             }
@@ -3156,8 +3246,9 @@ int main(int argc, char *argv[]) {
             if (arg1[0] == 'a') {
                 if (arg2[0] == 'a') {
                     if (registres[0] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[0] %= registres[0];
                 } else if (arg2[0] == 'b') {
@@ -3343,17 +3434,25 @@ int main(int argc, char *argv[]) {
                     registres[4] %= registres[3];
                 } else if (arg2[0] == 'e') {
                     if (registres[4] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[4] %= registres[4];
                 } else {
-                    int64_t test = strtoll(arg2, NULL, 10);
-                    if (test == 0) {
-                        printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                    char *endptr;
+                    int64_t test = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
                     }
-                    int put = atoi(arg2);
+                    if (test == 0) {
+                        fclose(pfile);
+                        printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    int64_t put = atoll(arg2);
                     registres[4] %= put;
                 }
             }
@@ -3369,8 +3468,9 @@ int main(int argc, char *argv[]) {
             } else if (strcmp(arg1, "e") == 0) {
                 registres[4] = registres[4] - (registres[4] * 2);
             } else {
-                printf("Register not found\n");
-                exit(1);
+                fclose(pfile);
+                printf("In line %d Register not found\n", stroke_count);
+                return 1;
             }
         } else if (strcmp(command_name, "INC") == 0) {
             if (strcmp(arg1, "a") == 0) {
@@ -3384,8 +3484,9 @@ int main(int argc, char *argv[]) {
             } else if (strcmp(arg1, "e") == 0) {
                 registres[4] += 1;
             } else {
-                printf("Register not found\n");
-                exit(1);
+                fclose(pfile);
+                printf("In line %d Register not found\n", stroke_count);
+                return 1;
             }
         } else if (strcmp(command_name, "DEC") == 0) {
             if (strcmp(arg1, "a") == 0) {
@@ -3399,8 +3500,9 @@ int main(int argc, char *argv[]) {
             } else if (strcmp(arg1, "e") == 0) {
                 registres[4] -= 1;
             } else {
-                printf("Register not found\n");
-                exit(1);
+                fclose(pfile);
+                printf("In line %d Register not found\n", stroke_count);
+                return 1;
             }
         }
 
@@ -3420,7 +3522,9 @@ int main(int argc, char *argv[]) {
             } else if (strcmp(arg1, "e") == 0) {
                 registres[4] = number;
             } else {
-                printf("Register not found\n");
+                fclose(pfile);
+                printf("In line %d Register not found\n", stroke_count);
+                return 1;
             }
         } else if (strcmp(command_name, "PR") == 0) {
             if (strcmp(arg1, "a") == 0) {
@@ -3443,9 +3547,11 @@ int main(int argc, char *argv[]) {
                 printf("%d\n", (int8_t) put);
             } else {
                 char *endptr;
-                int64_t put = (long long) strtoll(arg1, &endptr,10);
+                int64_t put = (long long) strtoll(arg1, &endptr, 10);
                 if (endptr == arg1 || *endptr != '\0' || put > INT64_MAX || put < INT64_MIN) {
+                    fclose(pfile);
                     printf("In line %d Unknown number!", stroke_count);
+                    return 1;
                 }
                 printf("%lld\n", (long long) put);
             }
@@ -3472,8 +3578,9 @@ int main(int argc, char *argv[]) {
         /*             Unknown instructions       */
 
         else {
+            fclose(pfile);
             printf("In line %d unknown instruction %s!", stroke_count, command_name);
-            exit(1);
+            return 1;
         }
 
         /*                Clearing buffers          */
