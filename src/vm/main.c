@@ -191,10 +191,6 @@ int main(int argc, char *argv[]) {
             if (strcmp(arg1, "a") == 0) {
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
-                if (endptr == arg2 || *endptr != '\0' ) {
-                    printf("In line %d Conversation failed!", stroke_count);
-                    return 1;
-                }
                 if (strcmp(arg2, "a") == 0) {
                     registres[0] = registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
@@ -206,15 +202,15 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[0] = registres[4];
                 } else {
+                    if (endptr == arg2 || *endptr != '\0' ) {
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[0] = put;
                 }
             } else if (strcmp(arg1, "b") == 0) {
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
-                if (endptr == arg2 || *endptr != '\0' ) {
-                    printf("In line %d Conversation failed!", stroke_count);
-                    return 1;
-                }
                 if (strcmp(arg2, "a") == 0) {
                     registres[1] = registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
@@ -226,15 +222,15 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[1] = registres[4];
                 } else {
+                    if (endptr == arg2 || *endptr != '\0' ) {
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[1] = put;
                 }
             } else if (strcmp(arg1, "c") == 0) {
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
-                if (endptr == arg2 || *endptr != '\0' ) {
-                    printf("In line %d Conversation failed!", stroke_count);
-                    return 1;
-                }
                 if (strcmp(arg2, "a") == 0) {
                     registres[2] = registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
@@ -246,15 +242,15 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[2] = registres[4];
                 } else {
+                    if (endptr == arg2 || *endptr != '\0' ) {
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[2] = put;
                 }
             } else if (strcmp(arg1, "d") == 0) {
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
-                if (endptr == arg2 || *endptr != '\0' ) {
-                    printf("In line %d Conversation failed!", stroke_count);
-                    return 1;
-                }
                 if (strcmp(arg2, "a") == 0) {
                     registres[3] = registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
@@ -266,15 +262,15 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[3] = registres[4];
                 } else {
+                    if (endptr == arg2 || *endptr != '\0' ) {
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[3] = put;
                 }
             } else if (strcmp(arg1, "e") == 0) {
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
-                if (endptr == arg2 || *endptr != '\0' ) {
-                    printf("In line %d Conversation failed!", stroke_count);
-                    return 1;
-                }
                 if (strcmp(arg2, "a") == 0) {
                     registres[4] = registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
@@ -286,6 +282,10 @@ int main(int argc, char *argv[]) {
                 } else if (strcmp(arg2, "e") == 0) {
                     registres[4] = registres[4];
                 } else {
+                    if (endptr == arg2 || *endptr != '\0' ) {
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     registres[4] = put;
                 }
             } else {
@@ -303,7 +303,7 @@ int main(int argc, char *argv[]) {
             } else {
                 char *endptr;
                 unsigned int put = (unsigned int) strtoul(arg1, &endptr, 10);
-                if (endptr == arg2 || *endptr != '\0' ) {
+                if (endptr == arg1 || *endptr != '\0' ) {
                     printf("In line %d Conversation failed!", stroke_count);
                     return 1;
                 }
