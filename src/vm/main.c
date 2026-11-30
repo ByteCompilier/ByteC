@@ -498,7 +498,7 @@ int main(int argc, char *argv[]) {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
                         if (endptr == arg3 || *endptr != '\0' ) {
-                            printf("In line %d Coversation failed!", stroke_count);
+                            printf("In line %d Conversation failed!", stroke_count);
                             return 1;
                         }
                         if (registres[0] == put) {
@@ -539,7 +539,12 @@ int main(int argc, char *argv[]) {
                             code_if = 0;
                         }
                     } else {
-                        int64_t put = (long long) strtoll(arg3, NULL, 10);
+                        char *endptr;
+                        int64_t put = (long long) strtoll(arg3, &endptr, 10);
+                        if (endptr == arg3 || *endptr != '\0' ) {
+                            printf("In line %d Conversation failed!", stroke_count);
+                            return 1;
+                        }
                         if (registres[1] == put) {
                             code_if = 1;
                         } else {
@@ -578,7 +583,12 @@ int main(int argc, char *argv[]) {
                             code_if = 0;
                         }
                     } else {
-                        int64_t put = (long long) strtoll(arg3, NULL, 10);
+                        char *endptr;
+                        int64_t put = (long long) strtoll(arg3, &endptr, 10);
+                        if (endptr == arg3 || *endptr != '\0' ) {
+                            printf("In line %d Conversation failed!", stroke_count);
+                            return 1;
+                        }
                         if (registres[2] == put) {
                             code_if = 1;
                         } else {
@@ -617,7 +627,12 @@ int main(int argc, char *argv[]) {
                             code_if = 0;
                         }
                     } else {
-                        int64_t put = (long long) strtoll(arg3, NULL, 10);
+                        char *endptr;
+                        int64_t put = (long long) strtoll(arg3, &endptr, 10);
+                        if (endptr == arg3 || *endptr != '\0' ) {
+                            printf("In line %d Conversation failed!", stroke_count);
+                            return 1;
+                        }
                         if (registres[3] == put) {
                             code_if = 1;
                         } else {
@@ -656,7 +671,12 @@ int main(int argc, char *argv[]) {
                             code_if = 0;
                         }
                     } else {
-                        int64_t put = (long long) strtoll(arg3, NULL, 10);
+                        char *endptr;
+                        int64_t put = (long long) strtoll(arg3, &endptr, 10);
+                        if (endptr == arg3 || *endptr != '\0' ) {
+                            printf("In line %d Conversation failed!", stroke_count);
+                            return 1;
+                        }
                         if (registres[4] == put) {
                             code_if = 1;
                         } else {
@@ -664,7 +684,12 @@ int main(int argc, char *argv[]) {
                         }
                     }
                 } else {
-                    int64_t put = (long long) strtoll(arg3, NULL, 10);
+                    char *endptr;
+                    int64_t put = (long long) strtoll(arg3, &endptr, 10);
+                    if (endptr == arg1 || *endptr != '\0' ) {
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
+                    }
                     if (strcmp(arg3, "a") == 0) {
                         if (put == registres[0]) {
                             code_if = 1;
@@ -696,7 +721,12 @@ int main(int argc, char *argv[]) {
                             code_if = 0;
                         }
                     } else {
-                        int64_t put_r = (long long) strtoll(arg3, NULL, 10);
+                        char *endptr_t;
+                        int64_t put_r = (long long) strtoll(arg3, &endptr_t, 10);
+                        if (endptr_t == arg3 || *endptr_t != '\0' ) {
+                            printf("In line %d Coversation failed!", stroke_count);
+                            return 1;
+                        }
                         if (put == put_r) {
                             code_if = 1;
                         } else {
