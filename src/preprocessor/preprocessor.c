@@ -21,11 +21,14 @@ int preprocess_file(const char *input) {
         if (strcmp(command, "INCLUDE") == 0) {
             if (fp_lib == NULL) {
                 printf("Error opening file\n");
+                fclose(fp);
                 return 1;
             }
             FILE *fp2 = fopen(arg1, "r");
             if (fp2 == NULL) {
                 printf("Error opening file\n");
+                fclose(fp);
+                fclose(fp_lib);
                 return 1;
             }
             while (fgets(buffer_k, sizeof(buffer_k), fp2) != NULL) {
@@ -46,6 +49,7 @@ int preprocess_file(const char *input) {
         fputs(file_prep, fp_lib);
         file_prep[0] = '\0';
     }
+    fputc('\n', fp_lib);
     fclose(fp_lib);
     fclose(fp);
     return 0;
