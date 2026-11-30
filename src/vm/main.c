@@ -685,7 +685,7 @@ int main(int argc, char *argv[]) {
                     }
                 } else {
                     char *endptr;
-                    int64_t put = (long long) strtoll(arg3, &endptr, 10);
+                    int64_t put = (long long) strtoll(arg1, &endptr, 10);
                     if (endptr == arg1 || *endptr != '\0' ) {
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
