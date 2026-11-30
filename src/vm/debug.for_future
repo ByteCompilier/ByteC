@@ -1,3 +1,14 @@
+ int result_t = iniparser_getboolean(ini, "debug:debug", -1);
+         if (result_t == -1) {
+         } else if (result_t == 1) {
+             debug = true;
+         } else if (result_t == 0) {
+             debug = false;
+         }
+
+
+
+
  if (strcmp(argv[1], "--debug") == 0 || debug) {
         bool preprocessed = false;
         printf("ByteC Debugger v0.1\n");
