@@ -60,7 +60,7 @@ jobs:
 
           $actualFiles = @(
             Get-ChildItem -LiteralPath $stdDirectory -File -Recurse |
-              ForEach-Object { [System.IO.Path]::GetRelativePath($stdDirectory, $_.FullName).Replace('\\', "/") } |
+              ForEach-Object { [System.IO.Path]::GetRelativePath($stdDirectory, $_.FullName).Replace([char]92, [char]47) } |
               Sort-Object
           )
           $expectedFiles = @($standardLibrary.Keys | Sort-Object)
@@ -79,7 +79,7 @@ jobs:
             }
 
             # Forward slashes avoid Windows backslash-escaping ambiguities in windres.
-            $absolutePath = [System.IO.Path]::GetFullPath($path).Replace('\\', "/")
+            $absolutePath = [System.IO.Path]::GetFullPath($path).Replace([char]92, [char]47)
             $rcLines.Add(('"{0}" RCDATA "{1}"' -f $name, $absolutePath))
           }
 
