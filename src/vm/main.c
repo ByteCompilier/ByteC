@@ -3097,6 +3097,11 @@ no_lib:
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
                     }
+                    if (put == 0) {
+                        fclose(pfile);
+                        printf("In line %d Division by zero!", stroke_count);
+                        return 1;
+                    }
                     registres[0] /= put;
                 }
             } else if (arg1[0] == 'b') {
