@@ -96,11 +96,86 @@ jobs:
           )
 
           $writtenLines = [System.IO.File]::ReadAllLines($resourceFile)
-          if ($writtenLines.Count -ne 4) {
-            throw "Expected exactly 4 resource declarations, found $($writtenLines.Count)."
+          $expectedResourceNames = @("BYTEC_EXE", "BPM_EXE", "STD_MATH", "STD_RANDOM")
+          if ($writtenLines.Count -ne $expectedResourceNames.Count) {
+            throw "Expected $($expectedResourceNames.Count) resource declarations, found $($writtenLines.Count)."
           }
 
-          Write-Host "Generated resources.rc:"
+          $actualResourceNames = @(
+            foreach ($line in $writtenLines) {
+              if ($line -notmatch '^"([^"]+)" RCDATA "([^"]+)"      - name: Configure CMake with MinGW
+        shell: msys2 {0}
+        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build interpreter, package manager, installer and uninstaller
+        shell: msys2 {0}
+        run: cmake --build build --parallel
+
+      - name: Verify release executables
+        shell: pwsh
+        run: |
+          $required = @(
+            "build/ByteC.exe",
+            "build/bpm.exe",
+            "build/bytec_installer.exe",
+            "build/bytec_uninstaller.exe"
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+              throw "Required build output is missing: $file"
+            }
+            if ((Get-Item -LiteralPath $file).Length -le 0) {
+              throw "Build output is empty: $file"
+            }
+          }
+
+      - name: Run ByteC test suite
+        shell: cmd
+        run: python tests\run_tests.py build\ByteC.exe
+
+      - name: Create the next alpha release and upload installer assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $releasesJson = gh release list --limit 1000 --json tagName
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not read existing GitHub Releases."
+          }
+
+          $releases = @($releasesJson | ConvertFrom-Json)
+          $highest = 0
+          foreach ($release in $releases) {
+            if ($release.tagName -match '^alpha(\d+)$') {
+              $number = [int]$Matches[1]
+              if ($number -gt $highest) {
+                $highest = $number
+              }
+            }
+          }
+
+          $next = $highest + 1
+          $tag = "alpha$next"
+          $title = "alpha $next"
+
+          Write-Host "Creating $title ($tag)"
+          gh release create $tag "build/bytec_installer.exe" "build/bytec_uninstaller.exe" --title $title --notes "Automated nightly Windows x64 build compiled with MinGW-w64. The installer contains ByteC, BPM and all files from the STD directory. The uninstaller is provided as a separate executable." --prerelease
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "GitHub Release creation failed."
+          }
+) {
+                throw "Malformed resource declaration in resources.rc: $line"
+              }
+              $Matches[1]
+            }
+          )
+
+          if (Compare-Object -ReferenceObject $expectedResourceNames -DifferenceObject $actualResourceNames) {
+            throw "Unexpected resource identifiers. Found: $($actualResourceNames -join ', ')"
+          }
+
+          Write-Host "Generated and validated resources.rc:"
           $writtenLines | ForEach-Object { Write-Host "  $_" }
       - name: Configure CMake with MinGW
         shell: msys2 {0}
