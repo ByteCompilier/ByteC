@@ -41,36 +41,69 @@ jobs:
       - name: Generate installer resources from build outputs and STD
         shell: pwsh
         run: |
+          $ErrorActionPreference = "Stop"
+
           $root = $env:GITHUB_WORKSPACE
           $build = Join-Path $root "build"
-          $resources = [System.Collections.Generic.List[string]]::new()
+          $stdDirectory = Join-Path $root "STD"
+          $resourceFile = Join-Path $root "resources.rc"
+
+          if (-not (Test-Path -LiteralPath $stdDirectory -PathType Container)) {
+            throw "STD directory was not found: $stdDirectory"
+          }
+
+          # Keep these names synchronized with the resource IDs consumed by install.c.
+          $standardLibrary = [ordered]@{
+            "math.bytec"   = "STD_MATH"
+            "random.bytec" = "STD_RANDOM"
+          }
+
+          $actualFiles = @(
+            Get-ChildItem -LiteralPath $stdDirectory -File -Recurse |
+              ForEach-Object { [System.IO.Path]::GetRelativePath($stdDirectory, $_.FullName).Replace("\\", "/") } |
+              Sort-Object
+          )
+          $expectedFiles = @($standardLibrary.Keys | Sort-Object)
+
+          $difference = Compare-Object -ReferenceObject $expectedFiles -DifferenceObject $actualFiles
+          if ($difference) {
+            $actualList = if ($actualFiles.Count) { $actualFiles -join ", " } else { "<empty>" }
+            throw "STD contents do not match the files supported by the current installer. Expected: $($expectedFiles -join ', '). Found: $actualList. Update the installer before changing this list."
+          }
+
+          $rcLines = [System.Collections.Generic.List[string]]::new()
 
           function Add-RcResource([string]$name, [string]$path) {
-            $absolutePath = [System.IO.Path]::GetFullPath($path).Replace('\', '\\')
-            $resources.Add(('"{0}" RCDATA "{1}"' -f $name, $absolutePath))
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+              throw "Resource input file does not exist: $path"
+            }
+
+            # Forward slashes avoid Windows backslash-escaping ambiguities in windres.
+            $absolutePath = [System.IO.Path]::GetFullPath($path).Replace("\\", "/")
+            $rcLines.Add(('"{0}" RCDATA "{1}"' -f $name, $absolutePath))
           }
 
           Add-RcResource "BYTEC_EXE" (Join-Path $build "ByteC.exe")
           Add-RcResource "BPM_EXE" (Join-Path $build "bpm.exe")
 
-          $stdDirectory = Join-Path $root "STD"
-          if (-not (Test-Path -LiteralPath $stdDirectory -PathType Container)) {
-            throw "STD directory was not found: $stdDirectory"
+          foreach ($fileName in $standardLibrary.Keys) {
+            Add-RcResource $standardLibrary[$fileName] (Join-Path $stdDirectory $fileName)
           }
 
-          $stdFiles = @(Get-ChildItem -LiteralPath $stdDirectory -File | Sort-Object Name)
-          if ($stdFiles.Count -eq 0) {
-            throw "STD directory is empty; refusing to build an incomplete installer."
+          # Write explicit physical lines; do not rely on PowerShell collection stringification.
+          [System.IO.File]::WriteAllLines(
+            $resourceFile,
+            $rcLines.ToArray(),
+            [System.Text.Encoding]::ASCII
+          )
+
+          $writtenLines = [System.IO.File]::ReadAllLines($resourceFile)
+          if ($writtenLines.Count -ne 4) {
+            throw "Expected exactly 4 resource declarations, found $($writtenLines.Count)."
           }
 
-          foreach ($file in $stdFiles) {
-            Add-RcResource ("STD_" + $file.Name) $file.FullName
-          }
-
-          Set-Content -LiteralPath (Join-Path $root "resources.rc") -Value $resources -Encoding ascii
-          Write-Host "Embedded $($stdFiles.Count) standard-library file(s):"
-          $stdFiles | ForEach-Object { Write-Host " - $($_.Name)" }
-
+          Write-Host "Generated resources.rc:"
+          $writtenLines | ForEach-Object { Write-Host "  $_" }
       - name: Configure CMake with MinGW
         shell: msys2 {0}
         run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
