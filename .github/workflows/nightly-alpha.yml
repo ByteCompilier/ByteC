@@ -282,3 +282,179 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             throw "GitHub Release creation failed."
           }
+) {
+              throw "Malformed resource declaration: $line"
+            }
+            $actualNames += $Matches[1]
+          }
+
+          if (Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames) {
+            throw "Unexpected resource identifiers: $($actualNames -join ', ')"
+          }
+
+          Write-Host "Validated resources.rc:"
+          $writtenLines | ForEach-Object { Write-Host "  $_" }
+
+      - name: Configure CMake with MinGW
+        shell: msys2 {0}
+        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build interpreter, package manager, installer and uninstaller
+        shell: msys2 {0}
+        run: cmake --build build --parallel
+
+      - name: Verify release executables
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $required = @(
+            "build/ByteC.exe",
+            "build/bpm.exe",
+            "build/bytec_installer.exe",
+            "build/bytec_uninstaller.exe"
+          )
+
+          foreach ($file in $required) {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+              throw "Required build output is missing: $file"
+            }
+            if ((Get-Item -LiteralPath $file).Length -le 0) {
+              throw "Build output is empty: $file"
+            }
+          }
+
+      - name: Run ByteC test suite
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python tests/run_tests.py build/ByteC.exe
+          if ($LASTEXITCODE -ne 0) {
+            throw "ByteC test suite failed with exit code $LASTEXITCODE."
+          }
+
+      - name: Create the next alpha release and upload installer assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $releasesJson = gh release list --limit 1000 --json tagName
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not read existing GitHub Releases."
+          }
+
+          $releases = @($releasesJson | ConvertFrom-Json)
+          $highest = 0
+          foreach ($release in $releases) {
+            if ($release.tagName -match '^alpha(\d+)$') {
+              $number = [int]$Matches[1]
+              if ($number -gt $highest) {
+                $highest = $number
+              }
+            }
+          }
+
+          $next = $highest + 1
+          $tag = "alpha$next"
+          $title = "alpha $next"
+
+          Write-Host "Creating $title ($tag)"
+          gh release create $tag `
+            "build/bytec_installer.exe" `
+            "build/bytec_uninstaller.exe" `
+            --title $title `
+            --notes "Automated nightly Windows x64 build compiled with MinGW-w64. The installer contains ByteC, BPM and the standard-library files supported by the installer. The uninstaller is a separate executable." `
+            --prerelease
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "GitHub Release creation failed."
+          }
+) {
+              throw "Malformed resource declaration: $line"
+            }
+            $actualNames += $Matches[1]
+          }
+
+          if (Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames) {
+            throw "Unexpected resource identifiers: $($actualNames -join ', ')"
+          }
+
+          Write-Host "Validated resources.rc:"
+          $writtenLines | ForEach-Object { Write-Host "  $_" }
+
+      - name: Configure CMake with MinGW
+        shell: msys2 {0}
+        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build interpreter, package manager, installer and uninstaller
+        shell: msys2 {0}
+        run: cmake --build build --parallel
+
+      - name: Verify release executables
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $required = @(
+            "build/ByteC.exe",
+            "build/bpm.exe",
+            "build/bytec_installer.exe",
+            "build/bytec_uninstaller.exe"
+          )
+
+          foreach ($file in $required) {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+              throw "Required build output is missing: $file"
+            }
+            if ((Get-Item -LiteralPath $file).Length -le 0) {
+              throw "Build output is empty: $file"
+            }
+          }
+
+      - name: Run ByteC test suite
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python tests/run_tests.py build/ByteC.exe
+          if ($LASTEXITCODE -ne 0) {
+            throw "ByteC test suite failed with exit code $LASTEXITCODE."
+          }
+
+      - name: Create the next alpha release and upload installer assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $releasesJson = gh release list --limit 1000 --json tagName
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not read existing GitHub Releases."
+          }
+
+          $releases = @($releasesJson | ConvertFrom-Json)
+          $highest = 0
+          foreach ($release in $releases) {
+            if ($release.tagName -match '^alpha(\d+)$') {
+              $number = [int]$Matches[1]
+              if ($number -gt $highest) {
+                $highest = $number
+              }
+            }
+          }
+
+          $next = $highest + 1
+          $tag = "alpha$next"
+          $title = "alpha $next"
+
+          Write-Host "Creating $title ($tag)"
+          gh release create $tag `
+            "build/bytec_installer.exe" `
+            "build/bytec_uninstaller.exe" `
+            --title $title `
+            --notes "Automated nightly Windows x64 build compiled with MinGW-w64. The installer contains ByteC, BPM and the standard-library files supported by the installer. The uninstaller is a separate executable." `
+            --prerelease
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "GitHub Release creation failed."
+          }
