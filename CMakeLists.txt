@@ -24,6 +24,8 @@ add_executable(bytec_uninstaller
         src/installer/deinstall.c
 )
 
+target_link_libraries(bytec_uninstaller PRIVATE shell32)
+
 
 add_executable(bpm src/bpm/Bpm.c src/dictionary/dictionary.c third_party/iniparser/iniparser.c
 )
