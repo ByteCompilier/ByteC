@@ -15,446 +15,148 @@ concurrency:
 
 jobs:
   build-and-release:
-    name: Build Windows x64 release with MinGW
+    name: Windows x64 (MinGW)
     runs-on: windows-latest
     timeout-minutes: 30
 
     steps:
-      - name: Check out repository
+      - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.x"
 
-      - name: Set up MinGW-w64
+      - name: Install MinGW-w64
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
           update: true
-          install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-make
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-make
 
-      - name: Generate installer resources from build outputs and STD
+      # First test windres independently using tiny fixture files, not ByteC outputs.
+      - name: Isolated windres resource compilation test
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
+          $fixture = Join-Path $env:RUNNER_TEMP "windres-fixture"
+          New-Item -ItemType Directory -Force -Path $fixture | Out-Null
+          $dummyExe = Join-Path $fixture "dummy.exe"
+          $dummyData = Join-Path $fixture "data.txt"
+          $fixtureRc = Join-Path $fixture "test.rc"
+          $fixtureObj = Join-Path $fixture "test-resources.o"
+          [System.IO.File]::WriteAllBytes($dummyExe, [byte[]](0x4D,0x5A))
+          [System.IO.File]::WriteAllText($dummyData, "windres fixture")
+          $exePath = $dummyExe.Replace('\','/')
+          $dataPath = $dummyData.Replace('\','/')
+          $rc = @(
+            'TEST_EXE RCDATA "' + $exePath + '"'
+            'TEST_DATA RCDATA "' + $dataPath + '"'
+          )
+          [System.IO.File]::WriteAllLines($fixtureRc, $rc, [System.Text.Encoding]::ASCII)
+          Write-Host "Fixture RC content:"
+          Get-Content $fixtureRc | ForEach-Object { Write-Host "  $_" }
+          if ((Get-Content $fixtureRc).Count -ne 2) {
+            throw "Fixture RC must contain exactly two lines."
+          }
 
+      - name: Compile isolated resource fixture with windres
+        shell: msys2 {0}
+        run: |
+          fixture="$(cygpath -u "$RUNNER_TEMP")/windres-fixture"
+          windres --input-format rc --output-format coff --target pe-x86-64 "$fixture/test.rc" -o "$fixture/test-resources.o"
+          test -s "$fixture/test-resources.o"
+
+      - name: Generate installer resources.rc
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
           $root = $env:GITHUB_WORKSPACE
           $build = Join-Path $root "build"
-          $stdDirectory = Join-Path $root "STD"
-          $resourceFile = Join-Path $root "resources.rc"
+          $stdDir = Join-Path $root "STD"
+          $rcPath = Join-Path $root "resources.rc"
 
-          if (-not (Test-Path -LiteralPath $stdDirectory -PathType Container)) {
-            throw "STD directory was not found: $stdDirectory"
-          }
-
-          # These resource IDs must match the names used by src/installer/install.c.
-          $standardLibrary = [ordered]@{
-            "math.bytec"   = "STD_MATH"
+          $library = [ordered]@{
+            "math.bytec" = "STD_MATH"
             "random.bytec" = "STD_RANDOM"
           }
-
-          $actualFiles = @(
-            Get-ChildItem -LiteralPath $stdDirectory -File -Recurse |
-              ForEach-Object {
-                [System.IO.Path]::GetRelativePath($stdDirectory, $_.FullName).Replace([char]92, [char]47)
-              } |
-              Sort-Object
-          )
-          $expectedFiles = @($standardLibrary.Keys | Sort-Object)
-
-          if (Compare-Object -ReferenceObject $expectedFiles -DifferenceObject $actualFiles) {
-            $actualList = if ($actualFiles.Count -gt 0) { $actualFiles -join ", " } else { "<empty>" }
-            throw "STD contents are not supported by the current installer. Expected: $($expectedFiles -join ', '). Found: $actualList."
+          if (-not (Test-Path -LiteralPath $stdDir -PathType Container)) {
+            throw "STD directory missing: $stdDir"
           }
 
-          $rcLines = [System.Collections.Generic.List[string]]::new()
-
-          function Add-RcResource([string]$name, [string]$path) {
-            # ByteC.exe and bpm.exe are produced by the following CMake build step.
-            $absolutePath = [System.IO.Path]::GetFullPath($path).Replace([char]92, [char]47)
-            $rcLines.Add(('{0} RCDATA "{1}"' -f $name, $absolutePath))
+          $found = @(Get-ChildItem -LiteralPath $stdDir -File -Recurse |
+            ForEach-Object { [System.IO.Path]::GetRelativePath($stdDir, $_.FullName).Replace('\','/') } |
+            Sort-Object)
+          $expected = @($library.Keys | Sort-Object)
+          if (Compare-Object $expected $found) {
+            throw "STD files do not match installer resources. Expected [$($expected -join ', ')], found [$($found -join ', ')]."
           }
 
-          Add-RcResource "BYTEC_EXE" (Join-Path $build "ByteC.exe")
-          Add-RcResource "BPM_EXE" (Join-Path $build "bpm.exe")
-
-          foreach ($fileName in $standardLibrary.Keys) {
-            $stdPath = Join-Path $stdDirectory $fileName
-            if (-not (Test-Path -LiteralPath $stdPath -PathType Leaf)) {
-              throw "Standard-library file is missing: $stdPath"
+          $lines = [System.Collections.Generic.List[string]]::new()
+          function Add-Resource([string]$id, [string]$path) {
+            $path = [System.IO.Path]::GetFullPath($path).Replace('\','/')
+            $lines.Add($id + ' RCDATA "' + $path + '"')
+          }
+          Add-Resource "BYTEC_EXE" (Join-Path $build "ByteC.exe")
+          Add-Resource "BPM_EXE" (Join-Path $build "bpm.exe")
+          foreach ($file in $library.Keys) {
+            Add-Resource $library[$file] (Join-Path $stdDir $file)
+          }
+          [System.IO.File]::WriteAllLines($rcPath, $lines.ToArray(), [System.Text.Encoding]::ASCII)
+          $names = @("BYTEC_EXE","BPM_EXE","STD_MATH","STD_RANDOM")
+          if ($lines.Count -ne $names.Count) {
+            throw "Expected $($names.Count) resource lines, got $($lines.Count)."
+          }
+          for ($i = 0; $i -lt $names.Count; $i++) {
+            if ($lines[$i] -notmatch ('^' + $names[$i] + ' RCDATA ".+"$')) {
+              throw "Malformed RC declaration at line $($i + 1): $($lines[$i])"
             }
-            Add-RcResource $standardLibrary[$fileName] $stdPath
           }
+          Write-Host "Generated resources.rc:"
+          $lines | ForEach-Object { Write-Host "  $_" }
 
-          # Write each declaration as a separate physical line for windres.
-          [System.IO.File]::WriteAllLines(
-            $resourceFile,
-            $rcLines.ToArray(),
-            [System.Text.Encoding]::ASCII
-          )
-
-          $writtenLines = [System.IO.File]::ReadAllLines($resourceFile)
-          $expectedNames = @("BYTEC_EXE", "BPM_EXE", "STD_MATH", "STD_RANDOM")
-          if ($writtenLines.Count -ne $expectedNames.Count) {
-            throw "Expected $($expectedNames.Count) resource declarations, found $($writtenLines.Count)."
-          }
-
-          $actualNames = @()
-          foreach ($line in $writtenLines) {
-            if ($line -notmatch '^([A-Za-z_][A-Za-z0-9_]*) RCDATA "([^"]+)"
-              throw "Malformed resource declaration: $line"
-            }
-            $actualNames += $Matches[1]
-          }
-
-          if (Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames) {
-            throw "Unexpected resource identifiers: $($actualNames -join ', ')"
-          }
-
-          Write-Host "Validated resources.rc:"
-          $writtenLines | ForEach-Object { Write-Host "  $_" }
-
-      - name: Configure CMake with MinGW
+      - name: Configure CMake
         shell: msys2 {0}
         run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
 
-      - name: Build interpreter, package manager, installer and uninstaller
+      - name: Build ByteC, BPM, installer and uninstaller
         shell: msys2 {0}
         run: cmake --build build --parallel
 
-      - name: Verify release executables
+      - name: Verify build outputs
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          $required = @(
-            "build/ByteC.exe",
-            "build/bpm.exe",
-            "build/bytec_installer.exe",
-            "build/bytec_uninstaller.exe"
-          )
-
-          foreach ($file in $required) {
-            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-              throw "Required build output is missing: $file"
-            }
-            if ((Get-Item -LiteralPath $file).Length -le 0) {
-              throw "Build output is empty: $file"
-            }
+          $outputs = @("build/ByteC.exe","build/bpm.exe","build/bytec_installer.exe","build/bytec_uninstaller.exe")
+          foreach ($file in $outputs) {
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing output: $file" }
+            if ((Get-Item -LiteralPath $file).Length -eq 0) { throw "Empty output: $file" }
           }
 
-      - name: Run ByteC test suite
+      - name: Run ByteC tests
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           python tests/run_tests.py build/ByteC.exe
-          if ($LASTEXITCODE -ne 0) {
-            throw "ByteC test suite failed with exit code $LASTEXITCODE."
-          }
+          if ($LASTEXITCODE -ne 0) { throw "ByteC test suite failed ($LASTEXITCODE)." }
 
-      - name: Create the next alpha release and upload installer assets
+      - name: Create next alpha release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = "Stop"
-
-          $releasesJson = gh release list --limit 1000 --json tagName
-          if ($LASTEXITCODE -ne 0) {
-            throw "Could not read existing GitHub Releases."
-          }
-
-          $releases = @($releasesJson | ConvertFrom-Json)
-          $highest = 0
-          foreach ($release in $releases) {
-            if ($release.tagName -match '^alpha(\d+)$') {
-              $number = [int]$Matches[1]
-              if ($number -gt $highest) {
-                $highest = $number
-              }
+          $releaseJson = gh release list --limit 1000 --json tagName
+          if ($LASTEXITCODE -ne 0) { throw "Failed to list releases." }
+          $max = 0
+          foreach ($r in @($releaseJson | ConvertFrom-Json)) {
+            if ($r.tagName -match '^alpha(\d+)$') {
+              $n = [int]$Matches[1]
+              if ($n -gt $max) { $max = $n }
             }
           }
-
-          $next = $highest + 1
+          $next = $max + 1
           $tag = "alpha$next"
-          $title = "alpha $next"
-
-          Write-Host "Creating $title ($tag)"
-          gh release create $tag `
-            "build/bytec_installer.exe" `
-            "build/bytec_uninstaller.exe" `
-            --title $title `
-            --notes "Automated nightly Windows x64 build compiled with MinGW-w64. The installer contains ByteC, BPM and the standard-library files supported by the installer. The uninstaller is a separate executable." `
-            --prerelease
-
-          if ($LASTEXITCODE -ne 0) {
-            throw "GitHub Release creation failed."
-          }
-) {
-              throw "Malformed resource declaration: $line"
-            }
-            $actualNames += $Matches[1]
-          }
-
-          if (Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames) {
-            throw "Unexpected resource identifiers: $($actualNames -join ', ')"
-          }
-
-          Write-Host "Validated resources.rc:"
-          $writtenLines | ForEach-Object { Write-Host "  $_" }
-
-      - name: Configure CMake with MinGW
-        shell: msys2 {0}
-        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
-
-      - name: Build interpreter, package manager, installer and uninstaller
-        shell: msys2 {0}
-        run: cmake --build build --parallel
-
-      - name: Verify release executables
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          $required = @(
-            "build/ByteC.exe",
-            "build/bpm.exe",
-            "build/bytec_installer.exe",
-            "build/bytec_uninstaller.exe"
-          )
-
-          foreach ($file in $required) {
-            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-              throw "Required build output is missing: $file"
-            }
-            if ((Get-Item -LiteralPath $file).Length -le 0) {
-              throw "Build output is empty: $file"
-            }
-          }
-
-      - name: Run ByteC test suite
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          python tests/run_tests.py build/ByteC.exe
-          if ($LASTEXITCODE -ne 0) {
-            throw "ByteC test suite failed with exit code $LASTEXITCODE."
-          }
-
-      - name: Create the next alpha release and upload installer assets
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $ErrorActionPreference = "Stop"
-
-          $releasesJson = gh release list --limit 1000 --json tagName
-          if ($LASTEXITCODE -ne 0) {
-            throw "Could not read existing GitHub Releases."
-          }
-
-          $releases = @($releasesJson | ConvertFrom-Json)
-          $highest = 0
-          foreach ($release in $releases) {
-            if ($release.tagName -match '^alpha(\d+)$') {
-              $number = [int]$Matches[1]
-              if ($number -gt $highest) {
-                $highest = $number
-              }
-            }
-          }
-
-          $next = $highest + 1
-          $tag = "alpha$next"
-          $title = "alpha $next"
-
-          Write-Host "Creating $title ($tag)"
-          gh release create $tag `
-            "build/bytec_installer.exe" `
-            "build/bytec_uninstaller.exe" `
-            --title $title `
-            --notes "Automated nightly Windows x64 build compiled with MinGW-w64. The installer contains ByteC, BPM and the standard-library files supported by the installer. The uninstaller is a separate executable." `
-            --prerelease
-
-          if ($LASTEXITCODE -ne 0) {
-            throw "GitHub Release creation failed."
-          }
-) {
-              throw "Malformed resource declaration: $line"
-            }
-            $actualNames += $Matches[1]
-          }
-
-          if (Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames) {
-            throw "Unexpected resource identifiers: $($actualNames -join ', ')"
-          }
-
-          Write-Host "Validated resources.rc:"
-          $writtenLines | ForEach-Object { Write-Host "  $_" }
-
-      - name: Configure CMake with MinGW
-        shell: msys2 {0}
-        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
-
-      - name: Build interpreter, package manager, installer and uninstaller
-        shell: msys2 {0}
-        run: cmake --build build --parallel
-
-      - name: Verify release executables
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          $required = @(
-            "build/ByteC.exe",
-            "build/bpm.exe",
-            "build/bytec_installer.exe",
-            "build/bytec_uninstaller.exe"
-          )
-
-          foreach ($file in $required) {
-            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-              throw "Required build output is missing: $file"
-            }
-            if ((Get-Item -LiteralPath $file).Length -le 0) {
-              throw "Build output is empty: $file"
-            }
-          }
-
-      - name: Run ByteC test suite
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          python tests/run_tests.py build/ByteC.exe
-          if ($LASTEXITCODE -ne 0) {
-            throw "ByteC test suite failed with exit code $LASTEXITCODE."
-          }
-
-      - name: Create the next alpha release and upload installer assets
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $ErrorActionPreference = "Stop"
-
-          $releasesJson = gh release list --limit 1000 --json tagName
-          if ($LASTEXITCODE -ne 0) {
-            throw "Could not read existing GitHub Releases."
-          }
-
-          $releases = @($releasesJson | ConvertFrom-Json)
-          $highest = 0
-          foreach ($release in $releases) {
-            if ($release.tagName -match '^alpha(\d+)$') {
-              $number = [int]$Matches[1]
-              if ($number -gt $highest) {
-                $highest = $number
-              }
-            }
-          }
-
-          $next = $highest + 1
-          $tag = "alpha$next"
-          $title = "alpha $next"
-
-          Write-Host "Creating $title ($tag)"
-          gh release create $tag `
-            "build/bytec_installer.exe" `
-            "build/bytec_uninstaller.exe" `
-            --title $title `
-            --notes "Automated nightly Windows x64 build compiled with MinGW-w64. The installer contains ByteC, BPM and the standard-library files supported by the installer. The uninstaller is a separate executable." `
-            --prerelease
-
-          if ($LASTEXITCODE -ne 0) {
-            throw "GitHub Release creation failed."
-          }
-) {
-              throw "Malformed resource declaration: $line"
-            }
-            $actualNames += $Matches[1]
-          }
-
-          if (Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames) {
-            throw "Unexpected resource identifiers: $($actualNames -join ', ')"
-          }
-
-          Write-Host "Validated resources.rc:"
-          $writtenLines | ForEach-Object { Write-Host "  $_" }
-
-      - name: Configure CMake with MinGW
-        shell: msys2 {0}
-        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
-
-      - name: Build interpreter, package manager, installer and uninstaller
-        shell: msys2 {0}
-        run: cmake --build build --parallel
-
-      - name: Verify release executables
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          $required = @(
-            "build/ByteC.exe",
-            "build/bpm.exe",
-            "build/bytec_installer.exe",
-            "build/bytec_uninstaller.exe"
-          )
-
-          foreach ($file in $required) {
-            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-              throw "Required build output is missing: $file"
-            }
-            if ((Get-Item -LiteralPath $file).Length -le 0) {
-              throw "Build output is empty: $file"
-            }
-          }
-
-      - name: Run ByteC test suite
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = "Stop"
-          python tests/run_tests.py build/ByteC.exe
-          if ($LASTEXITCODE -ne 0) {
-            throw "ByteC test suite failed with exit code $LASTEXITCODE."
-          }
-
-      - name: Create the next alpha release and upload installer assets
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $ErrorActionPreference = "Stop"
-
-          $releasesJson = gh release list --limit 1000 --json tagName
-          if ($LASTEXITCODE -ne 0) {
-            throw "Could not read existing GitHub Releases."
-          }
-
-          $releases = @($releasesJson | ConvertFrom-Json)
-          $highest = 0
-          foreach ($release in $releases) {
-            if ($release.tagName -match '^alpha(\d+)$') {
-              $number = [int]$Matches[1]
-              if ($number -gt $highest) {
-                $highest = $number
-              }
-            }
-          }
-
-          $next = $highest + 1
-          $tag = "alpha$next"
-          $title = "alpha $next"
-
-          Write-Host "Creating $title ($tag)"
-          gh release create $tag `
-            "build/bytec_installer.exe" `
-            "build/bytec_uninstaller.exe" `
-            --title $title `
-            --notes "Automated nightly Windows x64 build compiled with MinGW-w64. The installer contains ByteC, BPM and the standard-library files supported by the installer. The uninstaller is a separate executable." `
-            --prerelease
-
-          if ($LASTEXITCODE -ne 0) {
-            throw "GitHub Release creation failed."
-          }
+          gh release create $tag build/bytec_installer.exe build/bytec_uninstaller.exe --title "alpha $next" --notes "Automated Windows x64 MinGW-w64 build." --prerelease
+          if ($LASTEXITCODE -ne 0) { throw "Release creation failed." }
