@@ -2824,16 +2824,16 @@ no_lib:
                 }
             }
         } else if (strcmp(command_name, "MUL") == 0) {
-            if (arg1[0] == 'a') {
-                if (arg2[0] == 'a') {
+            if (strcmp(arg1, "a") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     registres[0] *= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     registres[0] *= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     registres[0] *= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     registres[0] *= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     registres[0] *= registres[4];
                 } else {
                     char *endptr;
@@ -2845,16 +2845,16 @@ no_lib:
                     }
                     registres[0] *= put;
                 }
-            } else if (arg1[0] == 'b') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "b") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     registres[1] *= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     registres[1] *= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     registres[1] *= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     registres[1] *= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     registres[1] *= registres[4];
                 } else {
                     char *endptr;
@@ -2866,16 +2866,16 @@ no_lib:
                     }
                     registres[1] *= put;
                 }
-            } else if (arg1[0] == 'c') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "c") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     registres[2] *= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     registres[2] *= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     registres[2] *= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     registres[2] *= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     registres[2] *= registres[4];
                 } else {
                     char *endptr;
@@ -2887,16 +2887,16 @@ no_lib:
                     }
                     registres[2] *= put;
                 }
-            } else if (arg1[0] == 'd') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "d") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     registres[3] *= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     registres[3] *= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     registres[3] *= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     registres[3] *= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     registres[3] *= registres[4];
                 } else {
                     char *endptr;
@@ -2908,16 +2908,16 @@ no_lib:
                     }
                     registres[3] *= put;
                 }
-            } else if (arg1[0] == 'e') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "e") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     registres[4] *= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     registres[4] *= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     registres[4] *= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     registres[4] *= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     registres[4] *= registres[4];
                 } else {
                     char *endptr;
