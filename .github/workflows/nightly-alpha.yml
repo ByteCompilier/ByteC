@@ -158,5 +158,5 @@ jobs:
           }
           $next = $max + 1
           $tag = "alpha$next"
-          gh release create $tag build/bytec_installer.exe build/bytec_uninstaller.exe --title "alpha $next" --notes "Automated Windows x64 MinGW-w64 build." --prerelease
+          gh release create $tag build/bytec_installer.exe build/bytec_uninstaller.exe --title "alpha $next" --notes "Automated Windows x64 MinGW-w64 build." --latest
           if ($LASTEXITCODE -ne 0) { throw "Release creation failed." }
