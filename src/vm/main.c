@@ -2823,6 +2823,11 @@ no_lib:
                     registres[4] += put;
                 }
             }
+            else {
+                fclose(pfile);
+                printf("In line %d Register not found!", stroke_count);
+                return 1;
+            }
         } else if (strcmp(command_name, "MUL") == 0) {
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "a") == 0) {
@@ -2930,6 +2935,11 @@ no_lib:
                     registres[4] *= put;
                 }
             }
+            else {
+                fclose(pfile);
+                printf("In line %d Register not found!", stroke_count);
+                return 1;
+            }
         } else if (strcmp(command_name, "SUB") == 0) {
             if (arg1[0] == 'a') {
                 if (arg2[0] == 'a') {
@@ -3036,6 +3046,11 @@ no_lib:
                     }
                     registres[4] -= put;
                 }
+            }
+            else {
+                fclose(pfile);
+                printf("In line %d Register not found!", stroke_count);
+                return 1;
             }
         } else if (strcmp(command_name, "DIV") == 0) {
             if (arg1[0] == 'a') {
