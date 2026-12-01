@@ -115,7 +115,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version alpha 10!\n");
+        printf("Version nightmare alpha 11!\n");
         return 0;
     }
     if (argc < 2) {
@@ -3053,7 +3053,7 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "DIV") == 0) {
-            if (arg1[0] == 'a') {
+            if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
                         fclose(pfile);
@@ -3104,35 +3104,40 @@ no_lib:
                     }
                     registres[0] /= put;
                 }
-            } else if (arg1[0] == 'b') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "b") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] /= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] /= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     if (registres[2] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] /= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     if (registres[3] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] /= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] /= registres[4];
                 } else {

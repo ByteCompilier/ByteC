@@ -28,6 +28,7 @@ add_executable(bytec_uninstaller
 add_executable(bpm src/bpm/Bpm.c src/dictionary/dictionary.c third_party/iniparser/iniparser.c
 )
 
+
 target_link_libraries(bpm PRIVATE urlmon wininet pthread)
 add_dependencies(bytec_installer ByteC bpm)
 
