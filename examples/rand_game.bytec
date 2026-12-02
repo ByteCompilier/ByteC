@@ -1,7 +1,7 @@
 ; random numbers game
 INCLUDE .\\STD\\random.bytec
 CALL setrandom -1
-CALL random 100 1
+CALL random 1 100
 : game
 IN b
 CMP b == a
