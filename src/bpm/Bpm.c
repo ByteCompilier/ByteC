@@ -137,6 +137,7 @@ int main(int argc, char *argv[]) {
                 continue;
             }
             printf("Removing metafiles!\n");
+            remove("url");
             remove("main.zip");
             printf("Package %s successfully downloaded!\n", url);
         }
@@ -373,7 +374,6 @@ int main(int argc, char *argv[]) {
         }
         iniparser_set(ini, "library", NULL);
         iniparser_set(ini, "preprocess", NULL);
-        iniparser_set(ini, "debug", NULL);
         iniparser_set(ini, "run", NULL);
         FILE *pfile = fopen("conf.ini", "w");
         if (pfile == NULL) {
