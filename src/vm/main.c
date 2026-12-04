@@ -143,8 +143,10 @@ no_lib:
     int counter = 0;
     bool audio_mod = false;
     int8_t code_if = 0;
+    /*
     Music music[1000];
     int music_counter = 0;
+    */
     Sound sound_alias[1000] = {0};
     int sound_alias_counter = 0;
     char filename[1000] = "prep.bc";
@@ -167,7 +169,7 @@ no_lib:
         parser(command, command_name, arg1, arg2, arg3, arg4);
         stroke_count++;
         for (int i = 0; command_name[i] != '\0'; i++) {
-            command_name[i] = toupper(command_name[i]);
+            command_name[i] = (char)toupper(command_name[i]);
         }
         if (!audio_mod) {
             for (int i = 0; i < 10000; i++) {
@@ -297,7 +299,7 @@ no_lib:
 
         else if (strcmp(command_name, "__SYSCALL__->SETRANDOM") == 0) {
             if (strcmp(arg1, "default") == 0) {
-                srand(time(NULL));
+                srand((unsigned int)time(NULL));
             } else {
                 char *endptr;
                 unsigned int put = (unsigned int) strtoul(arg1, &endptr, 10);
@@ -2259,10 +2261,9 @@ no_lib:
                     status = fgets(proverka, sizeof(proverka), pfile);
 
                     if (status == NULL) {
+                        fclose(pfile);
                         printf("CALL: label not found: %s\n", arg1);
-                        stack_pointer--;
-                        fseek(pfile, return_stack[stack_pointer + 1], SEEK_SET);
-                        goto labelg;
+                        return 1;
                     }
 
                     proverka[strcspn(proverka, "\r\n")] = '\0';

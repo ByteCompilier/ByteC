@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <stdio.h>
 
-int main() {
+int main(void) {
     printf("--- Starting ByteC Uninstall Process ---\n");
 
     if (DeleteFile("C:\\Program Files\\ByteC\\bytec.exe")) {
