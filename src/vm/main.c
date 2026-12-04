@@ -3310,196 +3310,240 @@ no_lib:
                 }
             }
         } else if (strcmp(command_name, "MOD") == 0) {
-            if (arg1[0] == 'a') {
-                if (arg2[0] == 'a') {
+            if (strcmp(arg1, "a") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
                     registres[0] %= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[0] %= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     if (registres[2] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[0] %= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     if (registres[3] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[0] %= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[0] %= registres[4];
-                } else if (arg2[0] == '\0') {
-                    printf("In line %d\n", stroke_count);
-                    exit(1);
                 } else {
-                    int64_t test = strtoll(arg2, NULL, 10);
-                    if (test == 0) {
-                        printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!", stroke_count);
+                        return 1;
                     }
-                    int put = atoi(arg2);
+                    if (put == 0) {
+                        fclose(pfile);
+                        printf("In line %d Division by zero!", stroke_count);
+                        return 1;
+                    }
                     registres[0] %= put;
                 }
-            } else if (arg1[0] == 'b') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "b") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] %= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] %= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     if (registres[2] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] %= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     if (registres[3] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] %= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[1] %= registres[4];
                 } else {
-                    int64_t test = strtoll(arg2, NULL, 10);
-                    if (test == 0) {
-                        printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed!\n", stroke_count);
+                        return 1;
                     }
-                    int put = atoi(arg2);
+                    if (put == 0) {
+                        fclose(pfile);
+                        printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
                     registres[1] %= put;
                 }
-            } else if (arg1[0] == 'c') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "c") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[2] %= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[2] %= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     if (registres[2] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[2] %= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     if (registres[3] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[2] %= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[2] %= registres[4];
                 } else {
-                    int64_t test = strtoll(arg2, NULL, 10);
-                    if (test == 0) {
-                        printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d Conversation failed", stroke_count);
+                        return 1;
                     }
-                    int put = atoi(arg2);
+                    if (put == 0) {
+                        fclose(pfile);
+                        printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
                     registres[2] %= put;
                 }
-            } else if (arg1[0] == 'd') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "d") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[3] %= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[3] %= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     if (registres[2] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[3] %= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     if (registres[3] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[3] %= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[3] %= registres[4];
                 } else {
-                    int64_t test = strtoll(arg2, NULL, 10);
-                    if (test == 0) {
-                        printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                    char *endptr;
+                    int64_t put = strtoll(arg2, &endptr, 10);
+                    if (endptr == arg2 || *endptr != '\0') {
+                        fclose(pfile);
+                        printf("In line %d conversation failed!", stroke_count);
+                        return 1;
                     }
-                    int put = atoi(arg2);
+                    if (put == 0) {
+                        fclose(pfile);
+                        printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
                     registres[3] %= put;
                 }
-            } else if (arg1[0] == 'e') {
-                if (arg2[0] == 'a') {
+            } else if (strcmp(arg1, "e") == 0) {
+                if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[4] %= registres[0];
-                } else if (arg2[0] == 'b') {
+                } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[4] %= registres[1];
-                } else if (arg2[0] == 'c') {
+                } else if (strcmp(arg2, "c") == 0) {
                     if (registres[2] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[4] %= registres[2];
-                } else if (arg2[0] == 'd') {
+                } else if (strcmp(arg2, "d") == 0) {
                     if (registres[3] == 0) {
+                        fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
-                        exit(1);
+                        return 1;
                     }
                     registres[4] %= registres[3];
-                } else if (arg2[0] == 'e') {
+                } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
@@ -3508,18 +3552,17 @@ no_lib:
                     registres[4] %= registres[4];
                 } else {
                     char *endptr;
-                    int64_t test = strtoll(arg2, &endptr, 10);
+                    int64_t put = strtoll(arg2, &endptr, 10);
                     if (endptr == arg2 || *endptr != '\0') {
                         fclose(pfile);
-                        printf("In line %d Conversation failed!", stroke_count);
+                        printf("In line %d conversation failed!", stroke_count);
                         return 1;
                     }
-                    if (test == 0) {
+                    if (put == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
-                    int64_t put = atoll(arg2);
                     registres[4] %= put;
                 }
             }
