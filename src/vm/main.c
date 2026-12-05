@@ -4234,7 +4234,12 @@ no_lib:
 
         else if (strcmp(command_name, "IN") == 0) {
             int64_t number = 0;
-            scanf("%lld", &number);
+            int result = scanf("%lld", &number);
+            if (result == EOF || result == 0) {
+                fclose(pfile);
+                printf("In line %d scanf failure!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "a") == 0) {
                 registres[0] = number;
             } else if (strcmp(arg1, "b") == 0) {
