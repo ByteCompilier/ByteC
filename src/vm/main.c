@@ -2268,12 +2268,17 @@ no_lib:
 
         else if (strcmp(command_name, "CALL") == 0) {
             stack_pointer++;
-            if (stack_pointer == 10000) {
+            if (stack_pointer >= 10000 || stack_pointer < 0) {
                 fclose(pfile);
                 printf("In line %d function limit!\n", stroke_count);
                 return 1;
             }
             return_stack[stack_pointer] = ftell(pfile);
+            if (return_stack[stack_pointer] < -1) {
+                fclose(pfile);
+                printf("In line %d ftell error!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg2, "") == 0) {
                 arguments[stack_pointer][0] = 0;
                 arguments[stack_pointer][1] = 0;
@@ -2460,7 +2465,9 @@ no_lib:
                 while (x != ':') {
                     x = fgetc(pfile);
                     if (x == EOF) {
-                        goto labelg;
+                        fclose(pfile);
+                        printf("In line %d Label not found!", stroke_count);
+                        return 1;
                     }
                 }
                 fseek(pfile, 1, SEEK_CUR);
@@ -2471,7 +2478,7 @@ no_lib:
 
                     if (status == NULL) {
                         fclose(pfile);
-                        printf("CALL: label not found: %s\n", arg1);
+                        printf("In line %d Undefined behavior!\n", stroke_count);
                         return 1;
                     }
 
