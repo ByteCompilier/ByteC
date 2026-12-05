@@ -131,12 +131,12 @@ no_lib:
     }
     int64_t register_stack[STACK_SIZE][5];
     int64_t arguments[STACK_SIZE][2];
-    char command[COMMAND_SIZE]; // our command buffer
-    char command_name[COMMAND_SIZE]; //our command name var
-    char arg1[ARG1];
-    char arg2[ARG2];
-    char arg3[ARG3];
-    char arg4[ARG3];
+    char command[COMMAND_SIZE] = ""; // our command buffer
+    char command_name[COMMAND_SIZE] = ""; //our command name var
+    char arg1[ARG1] = "";
+    char arg2[ARG2] = "";
+    char arg3[ARG3] = "";
+    char arg4[ARG3] = "";
     Wave wave[1000] = {0};
     Sound sound[1000] = {0};
     int sound_counter = 0;
@@ -2236,6 +2236,11 @@ no_lib:
 
         else if (strcmp(command_name, "CALL") == 0) {
             stack_pointer++;
+            if (stack_pointer == 10000) {
+                fclose(pfile);
+                printf("In line %d function limit!\n", stroke_count);
+                return 1;
+            }
             return_stack[stack_pointer] = ftell(pfile);
             if (strcmp(arg2, "a") == 0) {
                 if (strcmp(arg3, "a") == 0) {
