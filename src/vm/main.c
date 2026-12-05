@@ -2222,7 +2222,9 @@ no_lib:
                 while (x != ':') {
                     x = fgetc(pfile);
                     if (x == EOF) {
-                        goto labelh;
+                        fclose(pfile);
+                        printf("In line %d Label not found!", stroke_count);
+                        return 1;
                     }
                 }
                 fseek(pfile, 1, SEEK_CUR);
@@ -2231,7 +2233,9 @@ no_lib:
                     char *status = 0;
                     status = fgets(proverka, sizeof(proverka), pfile);
                     if (status == NULL) {
-                        goto labelh;
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
                     }
                     proverka[strcspn(proverka, "\r\n")] = '\0';
                     if (strcmp(proverka, arg1) == 0) {
