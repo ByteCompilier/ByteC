@@ -45,7 +45,7 @@ int main(int argc, char *argv[]) {
     if (argc >= 3 && strcmp(argv[1], "--conf") == 0) {
         config = true;
         char conf_file[1000] = "";
-        if (strlen(argv[2]) > strlen(conf_file)) {
+        if (sizeof(argv[2]) > sizeof(conf_file)) {
             printf("Conf error!");
             return 1;
         }
