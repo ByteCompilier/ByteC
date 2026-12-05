@@ -75,7 +75,7 @@ int main(int argc, char *argv[]) {
             printf("Conf error!");
             return 1;
         }
-        strcpy(filename_for, array_s_s);
+        snprintf(filename_for, sizeof(filename_for), "%s", array_s_s);
         custom_build = true;
         array_s = iniparser_getstring(ini, "library:libraries", NULL);
         if (array_s == NULL) {
