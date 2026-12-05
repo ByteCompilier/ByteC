@@ -176,7 +176,7 @@ no_lib:
     while (fgets(command, COMMAND_SIZE, pfile) != NULL) {
         // input one command for testing
         int result_t = parser(command, command_name, arg1, arg2, arg3, arg4);
-        if (result_t != 5) {
+        if (result_t == EOF) {
             fclose(pfile);
             printf("In line %d Parse error!", stroke_count);
             return 1;
@@ -3008,11 +3008,6 @@ no_lib:
                 if (strcmp(arg2, "a") == 0) {
                     registres[0] += registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
-                    if ((registres[0] + registres[1]) > INT64_MAX) {
-                        fclose(pfile);
-                        printf("In line %d Undefined behavior!", stroke_count);
-                        return 1;
-                    }
                     registres[0] += registres[1];
                 } else if (strcmp(arg2, "c") == 0) {
                     registres[0] += registres[2];
