@@ -2265,21 +2265,14 @@ no_lib:
                     arguments[stack_pointer][0] = registres[0];
                     arguments[stack_pointer][1] = registres[4];
                 } else {
-                    char *endptr;
                     char *endptr2;
-                    int64_t put = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0') {
-                        fclose(pfile);
-                        printf("In line %d Conversation failed!", stroke_count);
-                        return 1;
-                    }
                     int64_t put_r = strtoll(arg3, &endptr2, 10);
                     if (endptr2 == arg3 || *endptr2 != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
                     }
-                    arguments[stack_pointer][0] = put;
+                    arguments[stack_pointer][0] = registres[0];
                     arguments[stack_pointer][1] = put_r;
                 }
             } else if (strcmp(arg2, "b") == 0) {
@@ -2299,21 +2292,14 @@ no_lib:
                     arguments[stack_pointer][0] = registres[1];
                     arguments[stack_pointer][1] = registres[4];
                 } else {
-                    char *endptr;
                     char *endptr2;
-                    int64_t put = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0') {
-                        fclose(pfile);
-                        printf("In line %d Conversation failed!", stroke_count);
-                        return 1;
-                    }
                     int64_t put_r = strtoll(arg3, &endptr2, 10);
                     if (endptr2 == arg3 || *endptr2 != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
                     }
-                    arguments[stack_pointer][0] = put;
+                    arguments[stack_pointer][0] = registres[1];
                     arguments[stack_pointer][1] = put_r;
                 }
             } else if (strcmp(arg2, "c") == 0) {
@@ -2333,21 +2319,14 @@ no_lib:
                     arguments[stack_pointer][0] = registres[2];
                     arguments[stack_pointer][1] = registres[4];
                 } else {
-                    char *endptr;
                     char *endptr2;
-                    int64_t put = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0') {
-                        fclose(pfile);
-                        printf("In line %d Conversation failed!", stroke_count);
-                        return 1;
-                    }
                     int64_t put_r = strtoll(arg3, &endptr2, 10);
                     if (endptr2 == arg3 || *endptr2 != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
                     }
-                    arguments[stack_pointer][0] = put;
+                    arguments[stack_pointer][0] = registres[2];
                     arguments[stack_pointer][1] = put_r;
                 }
             } else if (strcmp(arg2, "d") == 0) {
@@ -2367,21 +2346,14 @@ no_lib:
                     arguments[stack_pointer][0] = registres[3];
                     arguments[stack_pointer][1] = registres[4];
                 } else {
-                    char *endptr;
                     char *endptr2;
-                    int64_t put = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0') {
-                        fclose(pfile);
-                        printf("In line %d Conversation failed!", stroke_count);
-                        return 1;
-                    }
                     int64_t put_r = strtoll(arg3, &endptr2, 10);
                     if (endptr2 == arg3 || *endptr2 != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
                     }
-                    arguments[stack_pointer][0] = put;
+                    arguments[stack_pointer][0] = registres[3];
                     arguments[stack_pointer][1] = put_r;
                 }
             } else if (strcmp(arg2, "e") == 0) {
@@ -2401,21 +2373,14 @@ no_lib:
                     arguments[stack_pointer][0] = registres[4];
                     arguments[stack_pointer][1] = registres[4];
                 } else {
-                    char *endptr;
                     char *endptr2;
-                    int64_t put = strtoll(arg2, &endptr, 10);
-                    if (endptr == arg2 || *endptr != '\0') {
-                        fclose(pfile);
-                        printf("In line %d Conversation failed!", stroke_count);
-                        return 1;
-                    }
                     int64_t put_r = strtoll(arg3, &endptr2, 10);
                     if (endptr2 == arg3 || *endptr2 != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
                     }
-                    arguments[stack_pointer][0] = put;
+                    arguments[stack_pointer][0] = registres[4];
                     arguments[stack_pointer][1] = put_r;
                 }
             } else {
@@ -2486,6 +2451,11 @@ no_lib:
             }
         labelg:;
         } else if (strcmp(command_name, "ARG") == 0) {
+            if (stack_pointer < 0 || stack_pointer >= 10000) {
+                fclose(pfile);
+                printf("In line %d Invalid stack pointer!\n", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "1") == 0) {
                     registres[0] = arguments[stack_pointer][0];
@@ -2501,24 +2471,40 @@ no_lib:
                     registres[1] = arguments[stack_pointer][0];
                 } else if (strcmp(arg2, "2") == 0) {
                     registres[1] = arguments[stack_pointer][1];
+                } else {
+                    fclose(pfile);
+                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    return 1;
                 }
             } else if (strcmp(arg1, "c") == 0) {
                 if (strcmp(arg2, "1") == 0) {
                     registres[2] = arguments[stack_pointer][0];
                 } else if (strcmp(arg2, "2") == 0) {
                     registres[2] = arguments[stack_pointer][1];
+                } else {
+                    fclose(pfile);
+                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    return 1;
                 }
             } else if (strcmp(arg1, "d") == 0) {
                 if (strcmp(arg2, "1") == 0) {
                     registres[3] = arguments[stack_pointer][0];
                 } else if (strcmp(arg2, "2") == 0) {
                     registres[3] = arguments[stack_pointer][1];
+                } else {
+                    fclose(pfile);
+                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    return 1;
                 }
             } else if (strcmp(arg1, "e") == 0) {
                 if (strcmp(arg2, "1") == 0) {
                     registres[4] = arguments[stack_pointer][0];
                 } else if (strcmp(arg2, "2") == 0) {
                     registres[4] = arguments[stack_pointer][1];
+                } else {
+                    fclose(pfile);
+                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    return 1;
                 }
             } else {
                 fclose(pfile);
@@ -2538,6 +2524,11 @@ no_lib:
             else if (strcmp(arg1, "c") == 0) return_register = 2;
             else if (strcmp(arg1, "d") == 0) return_register = 3;
             else if (strcmp(arg1, "e") == 0) return_register = 4;
+            else {
+                fclose(pfile);
+                printf("In line %d register not found!\n", stroke_count);
+                return 1;
+            }
             long long value = registres[return_register];
             for (int i = 0; i < 5; i++) {
                 registres[i] = register_stack[stack_pointer][i];
