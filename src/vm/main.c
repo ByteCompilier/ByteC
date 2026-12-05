@@ -2274,7 +2274,7 @@ no_lib:
                 return 1;
             }
             return_stack[stack_pointer] = ftell(pfile);
-            if (return_stack[stack_pointer] < -1) {
+            if (return_stack[stack_pointer] == -1) {
                 fclose(pfile);
                 printf("In line %d ftell error!", stroke_count);
                 return 1;
@@ -2470,7 +2470,12 @@ no_lib:
                         return 1;
                     }
                 }
-                fseek(pfile, 1, SEEK_CUR);
+                int result = fseek(pfile, 1, SEEK_CUR);
+                if (result != 0) {
+                    fclose(pfile);
+                    printf("in line %d fseek error!", stroke_count);
+                    return 1;
+                }
                 for (int i = 0; 1 == 1; i++) {
                     char proverka[100];
                     char *status = 0;
