@@ -3813,7 +3813,7 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
-                    if (registres[3] == INT64_MIN && registres[2] == -1) {
+                    if (registres[1] == INT64_MIN && registres[2] == -1) {
                         fclose(pfile);
                         printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
