@@ -2345,6 +2345,12 @@ no_lib:
                     arguments[stack_pointer][1] = put_r;
                 }
             } else if (strcmp(arg2, "d") == 0) {
+                if (strcmp(arg2, "") == 0) {
+                    goto no_arg;
+                }
+                if (strcmp(arg3, "") == 0) {
+                    strcpy(arg3, "0");
+                }
                 if (strcmp(arg3, "a") == 0) {
                     arguments[stack_pointer][0] = registres[3];
                     arguments[stack_pointer][1] = registres[0];
@@ -2442,6 +2448,7 @@ no_lib:
                 }
                 arguments[stack_pointer][0] = put;
             }
+            no_arg:
             for (int i = 0; i < 5; i++) {
                 register_stack[stack_pointer][i] = registres[i];
             }
