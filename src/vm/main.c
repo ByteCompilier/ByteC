@@ -2055,7 +2055,7 @@ no_lib:
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'ck') {
+                    } else if (arg3[0] == 'c') {
                         if (registres[4] != registres[2]) {
                             code_if = 1;
                         } else {
