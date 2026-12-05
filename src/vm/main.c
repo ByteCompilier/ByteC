@@ -3806,16 +3806,16 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
-                     if (registres[1] == INT64_MIN && registres[1] == -1) {
-                        fclose(pfile);
-                        printf("In line %d Undefined Behavior!", stroke_count);
-                        return 1;
-                    }
                     registres[1] %= registres[1];
                 } else if (strcmp(arg2, "c") == 0) {
                     if (registres[2] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[3] == INT64_MIN && registres[2] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[1] %= registres[2];
