@@ -115,7 +115,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version nightmare alpha 12!\n");
+        printf("Version nightmare alpha 13!\n");
         return 0;
     }
     if (argc < 2) {
