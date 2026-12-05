@@ -176,11 +176,11 @@ no_lib:
     while (fgets(command, COMMAND_SIZE, pfile) != NULL) {
         // input one command for testing
         int result_t = parser(command, command_name, arg1, arg2, arg3, arg4);
-        if (result_t == EOF) {
+        /*if (result_t == EOF) {
             fclose(pfile);
             printf("In line %d Parse error!", stroke_count);
             return 1;
-        }
+        }*/
         stroke_count++;
         for (int i = 0; command_name[i] != '\0'; i++) {
             command_name[i] = (char)toupper(command_name[i]);
