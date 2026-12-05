@@ -3930,6 +3930,11 @@ no_lib:
 
         else if (strcmp(command_name, "MODULE") == 0) {
             modules_size++;
+            if (modules_size >= 10000) {
+                fclose(pfile);
+                printf("In line %d Module error!", stroke_count);
+                return 1;
+            }
             strcpy(modules[modules_size], arg1);
         }
 
