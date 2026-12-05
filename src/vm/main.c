@@ -2243,6 +2243,8 @@ no_lib:
             }
             return_stack[stack_pointer] = ftell(pfile);
             if (strcmp(arg2, "") == 0) {
+                arguments[stack_pointer][0] = 0;
+                arguments[stack_pointer][1] = 0;
                 goto no_arg;
             }
             if (strcmp(arg3, "") == 0) {
@@ -3953,6 +3955,7 @@ no_lib:
         arg3[0] = '\0';
         command_name[0] = '\0';
         command[0] = '\0';
+        arg4[0] = '\0';
     }
     fclose(pfile);
     pfile = NULL;
