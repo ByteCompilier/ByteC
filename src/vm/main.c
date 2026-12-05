@@ -175,7 +175,12 @@ no_lib:
     //if file opened successfully
     while (fgets(command, COMMAND_SIZE, pfile) != NULL) {
         // input one command for testing
-        parser(command, command_name, arg1, arg2, arg3, arg4);
+        int result_t = parser(command, command_name, arg1, arg2, arg3, arg4);
+        if (result_t != 5) {
+            fclose(pfile);
+            printf("In line %d Parse error!", stroke_count);
+            return 1;
+        }
         stroke_count++;
         for (int i = 0; command_name[i] != '\0'; i++) {
             command_name[i] = (char)toupper(command_name[i]);
@@ -1162,7 +1167,13 @@ no_lib:
                             code_if = 0;
                         }
                     } else {
-                        int put = atoll(arg3);
+                        char *endptr;
+                        int64_t put = (long long) strtoll(arg3, &endptr, 10);
+                        if (endptr == arg3 || *endptr != '\0') {
+                            fclose(pfile);
+                            printf("In line %d Conversation failed!", stroke_count);
+                            return 1;
+                        }
                         if (registres[2] > put) {
                             code_if = 1;
                         } else {
@@ -2997,6 +3008,11 @@ no_lib:
                 if (strcmp(arg2, "a") == 0) {
                     registres[0] += registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
+                    if ((registres[0] + registres[1]) > INT64_MAX) {
+                        fclose(pfile);
+                        printf("In line %d Undefined behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[0] += registres[1];
                 } else if (strcmp(arg2, "c") == 0) {
                     registres[0] += registres[2];
