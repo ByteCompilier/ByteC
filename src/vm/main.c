@@ -2580,7 +2580,12 @@ no_lib:
                 registres[i] = register_stack[stack_pointer][i];
             }
             registres[return_register] = value;
-            fseek(pfile, return_stack[stack_pointer], SEEK_SET);
+            int result = fseek(pfile, return_stack[stack_pointer], SEEK_SET);
+            if (result != 0) {
+                fclose(pfile);
+                printf("In line %d fseek error", stroke_count);
+                return 1;
+            }
             return_stack[stack_pointer] = 0;
             for (int i = 0; i < 5; i++) {
                 register_stack[stack_pointer][i] = 0;
