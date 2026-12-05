@@ -2161,10 +2161,10 @@ no_lib:
                         char proverka[100];
                         char *status = 0;
                         status = fgets(proverka, sizeof(proverka), pfile);
-                        proverka[strcspn(proverka, "\r\n")] = '\0';
                         if (status == NULL) {
                             goto exitg;
                         }
+                        proverka[strcspn(proverka, "\r\n")] = '\0';
                         if (strcmp(proverka, arg1) == 0) {
                             goto exitg;
                         } else {
@@ -2182,7 +2182,9 @@ no_lib:
                     while (x != ':') {
                         x = fgetc(pfile);
                         if (x == EOF) {
-                            goto hug;
+                            fclose(pfile);
+                            printf("In line %d Label not found!", stroke_count);
+                            return 1;
                         }
                     }
                     fseek(pfile, 1, SEEK_CUR);
@@ -2190,10 +2192,12 @@ no_lib:
                         char proverka[100];
                         char *status = 0;
                         status = fgets(proverka, sizeof(proverka), pfile);
-                        proverka[strcspn(proverka, "\r\n")] = '\0';
                         if (status == NULL) {
-                            goto hug;
+                            fclose(pfile);
+                            printf("In line %d UB!", stroke_count);
+                            return 1;
                         }
+                        proverka[strcspn(proverka, "\r\n")] = '\0';
                         if (strcmp(proverka, arg1) == 0) {
                             goto hug;
                         } else {
