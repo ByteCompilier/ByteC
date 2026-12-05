@@ -3331,11 +3331,6 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
-                    if (registres[0] == INT64_MIN && registres[0] == -1) {
-                        fclose(pfile);
-                        printf("In line %d Undefined Behavior!", stroke_count);
-                        return 1;
-                    }
                     registres[0] /= registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
@@ -3367,11 +3362,21 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[0] == INT64_MIN && registres[3] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[0] /= registres[3];
                 } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[0] == INT64_MIN && registres[4] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[0] /= registres[4];
@@ -3388,6 +3393,11 @@ no_lib:
                         printf("In line %d Division by zero!", stroke_count);
                         return 1;
                     }
+                    if (registres[0] == INT64_MIN && put == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[0] /= put;
                 }
             } else if (strcmp(arg1, "b") == 0) {
@@ -3395,6 +3405,11 @@ no_lib:
                     if (registres[0] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[1] == INT64_MIN && registres[0] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[1] /= registres[0];
@@ -3411,6 +3426,11 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[1] == INT64_MIN && registres[2] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[1] /= registres[2];
                 } else if (strcmp(arg2, "d") == 0) {
                     if (registres[3] == 0) {
@@ -3418,11 +3438,21 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[1] == INT64_MIN && registres[3] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[1] /= registres[3];
                 } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[1] == INT64_MIN && registres[4] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[1] /= registres[4];
@@ -3439,6 +3469,11 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[1] == INT64_MIN && put == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[1] /= put;
                 }
             } else if (strcmp(arg1, "c") == 0) {
@@ -3448,11 +3483,21 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[2] == INT64_MIN && registres[0] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[2] /= registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[2] == INT64_MIN && registres[1] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[2] /= registres[1];
@@ -3469,11 +3514,21 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[2] == INT64_MIN && registres[3] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[2] /= registres[3];
                 } else if (strcmp(arg2, "e") == 0) {
                     if (registres[4] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[2] == INT64_MIN && registres[4] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[2] /= registres[4];
@@ -3490,6 +3545,11 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[2] == INT64_MIN && put == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[2] /= put;
                 }
             } else if (strcmp(arg1, "d") == 0) {
@@ -3499,6 +3559,11 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[3] == INT64_MIN && registres[0] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[3] /= registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
@@ -3506,11 +3571,21 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[3] == INT64_MIN && registres[1] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[3] /= registres[1];
                 } else if (strcmp(arg2, "c") == 0) {
                     if (registres[2] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[3] == INT64_MIN && registres[2] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[3] /= registres[2];
@@ -3527,6 +3602,11 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[3] == INT64_MIN && registres[4] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[3] /= registres[4];
                 } else {
                     char *endptr;
@@ -3541,6 +3621,11 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[3] == INT64_MIN && put == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[3] /= put;
                 }
             } else if (strcmp(arg1, "e") == 0) {
@@ -3550,11 +3635,21 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[4] == INT64_MIN && registres[0] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[4] /= registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
                     if (registres[1] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[4] == INT64_MIN && registres[1] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[4] /= registres[1];
@@ -3564,11 +3659,21 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
+                    if (registres[4] == INT64_MIN && registres[2] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
+                        return 1;
+                    }
                     registres[4] /= registres[2];
                 } else if (strcmp(arg2, "d") == 0) {
                     if (registres[3] == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[4] == INT64_MIN && registres[3] == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[4] /= registres[3];
@@ -3590,6 +3695,11 @@ no_lib:
                     if (put == 0) {
                         fclose(pfile);
                         printf("In line %d division by zero!\n", stroke_count);
+                        return 1;
+                    }
+                    if (registres[4] == INT64_MIN && put == -1) {
+                        fclose(pfile);
+                        printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
                     }
                     registres[4] /= put;
