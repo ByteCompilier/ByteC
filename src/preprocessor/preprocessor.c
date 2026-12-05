@@ -11,11 +11,16 @@ int preprocess_file(const char *input) {
     char file_prep[10000] = "";
     char buffer_k[10000] = "";
     char buffer[256] = "";
-    char command[256];
-    char arg1[256];
-    char arg2[256];
-    char arg3[256];
+    char command[256] = "";
+    char arg1[256] = "";
+    char arg2[256] = "";
+    char arg3[256] = "";
     FILE *fp_lib = fopen("prep.bc", "w+");
+    if (fp_lib == NULL) {
+        fclose(fp);
+        printf("Error opening file\n");
+        return 1;
+    }
     while (fgets(buffer, sizeof(buffer), fp) != NULL) {
         sscanf(buffer, "%s %s %s %s", command, arg1, arg2, arg3);
         if (strcmp(command, "INCLUDE") == 0) {

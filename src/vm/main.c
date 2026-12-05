@@ -45,6 +45,10 @@ int main(int argc, char *argv[]) {
     if (argc >= 3 && strcmp(argv[1], "--conf") == 0) {
         config = true;
         char conf_file[1000] = "";
+        if (strlen(argv[2]) > strlen(conf_file)) {
+            printf("Conf error!");
+            return 1;
+        }
         strcpy(conf_file, argv[2]);
         dictionary *ini = iniparser_load(conf_file);
         if (ini == NULL) {
@@ -3564,6 +3568,11 @@ no_lib:
                     registres[4] /= put;
                 }
             }
+            else {
+                fclose(pfile);
+                printf("In line %d Register not found!" ,stroke_count);
+                return 1;
+            }
         } else if (strcmp(command_name, "MOD") == 0) {
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "a") == 0) {
@@ -3820,6 +3829,11 @@ no_lib:
                     }
                     registres[4] %= put;
                 }
+            }
+            else {
+                fclose(pfile);
+                printf("In line %d Register not found!" ,stroke_count);
+                return 1;
             }
         } else if (strcmp(command_name, "NEG") == 0) {
             if (strcmp(arg1, "a") == 0) {
