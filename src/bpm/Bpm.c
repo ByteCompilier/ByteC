@@ -389,7 +389,7 @@ int main(int argc, char *argv[]) {
         return 0;
     } else if (strcmp(argv[1], "search") == 0 && argc == 3) {
         char url[1024] = "";
-        if (sizeof(argv[2]) > 1023) {
+        if (strlen(argv[2]) > 1023) {
             printf("Big package name");
             return 1;
         }
