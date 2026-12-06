@@ -1,4 +1,4 @@
-name: ByteC Nightly Alpha Release
+name: ByteC Nightly Beta Release
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bytec-nightly-alpha
+  group: bytec-nightly-beta
   cancel-in-progress: false
 
 jobs:
@@ -141,7 +141,7 @@ jobs:
           python tests/run_tests.py build/ByteC.exe
           if ($LASTEXITCODE -ne 0) { throw "ByteC test suite failed ($LASTEXITCODE)." }
 
-      - name: Create next alpha release
+      - name: Create next beta release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -151,12 +151,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Failed to list releases." }
           $max = 0
           foreach ($r in @($releaseJson | ConvertFrom-Json)) {
-            if ($r.tagName -match '^alpha(\d+)$') {
+            if ($r.tagName -match '^beta(\d+)$') {
               $n = [int]$Matches[1]
               if ($n -gt $max) { $max = $n }
             }
           }
           $next = $max + 1
-          $tag = "alpha$next"
-          gh release create $tag build/bytec_installer.exe build/bytec_uninstaller.exe --title "alpha $next" --notes "Automated Windows x64 MinGW-w64 build." --latest
+          $tag = "beta$next"
+          gh release create $tag build/bytec_installer.exe build/bytec_uninstaller.exe --title "beta $next" --notes "Automated Windows x64 MinGW-w64 build." --latest
           if ($LASTEXITCODE -ne 0) { throw "Release creation failed." }
