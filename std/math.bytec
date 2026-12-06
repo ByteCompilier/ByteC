@@ -48,12 +48,11 @@ JIT true_max
 JIF false_max
 
 : true_max
-MOV b a
+MOV a b
 RET a
 
 : false_max
 RET a
-
 ; sign function
 
 : sign
