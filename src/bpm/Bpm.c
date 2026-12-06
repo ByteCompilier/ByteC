@@ -13,7 +13,7 @@
 #include "../../third_party/iniparser/iniparser.h"
 
 static int ignore_iniparser_errors(const char *format, ...) {
-    (void)format;
+    (void) format;
     return 0;
 }
 
@@ -198,18 +198,18 @@ int main(int argc, char *argv[]) {
                 printf("Package %s remove failed!\n", name);
                 continue;
             }
-            dictionary* ini = iniparser_load(".\\libs\\.parsed_version");
+            dictionary *ini = iniparser_load(".\\libs\\.parsed_version");
             if (ini == NULL) {
                 printf("Package %s successfully removed!\n", name);
                 return 0;
             }
-            FILE * fp = fopen(".\\libs\\.parsed_version", "w");
+            FILE *fp = fopen(".\\libs\\.parsed_version", "w");
             if (fp == NULL) {
                 printf("File open error!\n");
                 return 1;
             }
             char final_c[1024] = "";
-            snprintf(final_c, sizeof(final_c), ":%s",name);
+            snprintf(final_c, sizeof(final_c), ":%s", name);
             iniparser_unset(ini, final_c);
             iniparser_dump_ini(ini, fp);
             fclose(fp);
@@ -217,8 +217,8 @@ int main(int argc, char *argv[]) {
             printf("Package %s successfully removed!\n", name);
         }
         return 0;
-    }else if (argc >= 2 && strcmp(argv[1], "update") == 0) {
-        dictionary* ini = iniparser_load(".\\libs\\.parsed_version");
+    } else if (argc >= 2 && strcmp(argv[1], "update") == 0) {
+        dictionary *ini = iniparser_load(".\\libs\\.parsed_version");
         if (ini == NULL) {
             printf("Can't update no libraries found!\n");
             return 1;
@@ -235,11 +235,11 @@ int main(int argc, char *argv[]) {
         const char *packages[1024];
         iniparser_getseckeys(ini, "", packages);
         for (int i = 0; i < nkeys; i++) {
-            const char *package = packages[i] +1;
+            const char *package = packages[i] + 1;
             const char *local_ver = iniparser_getstring(ini, packages[i], NULL);
             char url[1024] = "";
             char url2[1024] = "https://raw.githubusercontent.com/bytecompilier/BPM-registry/main/";
-            snprintf(url, sizeof(url), "%s%s",url2, package);
+            snprintf(url, sizeof(url), "%s%s", url2, package);
             DeleteUrlCacheEntryA(url);
             HRESULT result_a = URLDownloadToFileA(NULL, url, "url", 0, NULL);
             if (FAILED(result_a)) {
@@ -247,7 +247,7 @@ int main(int argc, char *argv[]) {
                 remove("url");
                 continue;
             }
-            dictionary* inih = iniparser_load("url");
+            dictionary *inih = iniparser_load("url");
             if (inih == NULL) {
                 printf("Can't load url!\n");
                 remove("url");
@@ -295,8 +295,7 @@ int main(int argc, char *argv[]) {
                 iniparser_set(ini, packages[i], server_version);
                 printf("Package %s successfully updated to %s!\n", package, server_version);
                 remove("main.zip");
-            }
-            else {
+            } else {
                 printf("Package %s is already up to date (%s).\n", package, local_ver);
             }
             iniparser_freedict(inih);
@@ -309,8 +308,7 @@ int main(int argc, char *argv[]) {
         }
         iniparser_freedict(ini);
         return 0;
-    }
-    else if (strcmp(argv[1], "help") == 0 && argc == 2) {
+    } else if (strcmp(argv[1], "help") == 0 && argc == 2) {
         DWORD m = 0;
         HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
         if (GetConsoleMode(h, &m)) SetConsoleMode(h, m | 0x0004);
@@ -320,8 +318,10 @@ int main(int argc, char *argv[]) {
         printf("  bpm \033[1;32m<command>\033[0m \033[90m[arguments]\033[0m\n\n");
 
         printf("\033[1;33mCommands:\033[0m\n");
-        printf("  \033[1;32minstall\033[0m \033[90m<pkg1> [pkg2 ...]\033[0m     Install one or more packages from registry\n");
-        printf("  \033[1;32mremove\033[0m  \033[90m<pkg1> [pkg2 ...]\033[0m     Remove installed packages (use -y to skip prompt)\n");
+        printf(
+            "  \033[1;32minstall\033[0m \033[90m<pkg1> [pkg2 ...]\033[0m     Install one or more packages from registry\n");
+        printf(
+            "  \033[1;32mremove\033[0m  \033[90m<pkg1> [pkg2 ...]\033[0m     Remove installed packages (use -y to skip prompt)\n");
         printf("  \033[1;32mupdate\033[0m                        Update all installed packages to latest versions\n");
         printf("  \033[1;32mlist\033[0m                          Show all installed packages and versions\n");
         printf("  \033[1;32mhelp\033[0m                          Show this help message\n\n");
@@ -331,12 +331,11 @@ int main(int argc, char *argv[]) {
         printf("  \033[90mbpm remove add -y\033[0m\n");
         printf("  \033[90mbpm update\033[0m\n");
         printf("  \033[90mbpm list\033[0m\n");
-    }
-    else if (strcmp(argv[1], "list") == 0 && argc == 2) {
+    } else if (strcmp(argv[1], "list") == 0 && argc == 2) {
         DWORD m = 0;
         HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
         if (GetConsoleMode(h, &m)) SetConsoleMode(h, m | 0x0004);
-        dictionary* ini = iniparser_load(".\\libs\\.parsed_version");
+        dictionary *ini = iniparser_load(".\\libs\\.parsed_version");
         if (ini == NULL) {
             printf("No packages installed!\n");
             return 0;
@@ -362,12 +361,11 @@ int main(int argc, char *argv[]) {
 
         iniparser_freedict(ini);
         return 0;
-    }
-    else if (strcmp(argv[1], "init") == 0 && argc >= 2) {
+    } else if (strcmp(argv[1], "init") == 0 && argc >= 2) {
         system("mkdir .\\libs 2>nul");
         system("type nul > .\\libs\\.parsed_version 2>nul");
         system("type nul > conf.ini 2>nul");
-        dictionary* ini = iniparser_load("conf.ini");
+        dictionary *ini = iniparser_load("conf.ini");
         if (ini == NULL) {
             printf("Failed to load conf.ini\n");
             return 1;
@@ -385,5 +383,8 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
         printf("Successfully initialised project!\n");
         return 0;
+    } else {
+        printf("Unknown command line arguments!\n");
+        return 1;
     }
 }

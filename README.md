@@ -170,8 +170,6 @@ All standard-library functions that return a value place that result in register
 ### Syscall
 * `__syscall__->SETRANDOM` — SRAND but in ByteC!
 * `__syscall__->RANDOM` — RAND but in ByteC!
-> [!CAUTION] 
-> Syscalls are not safe and not be tested! NOT use these! Use random.bytec standart library functions!
 
 ---
 
@@ -186,6 +184,11 @@ All standard-library functions that return a value place that result in register
    bytec <filename> # To compile and execute your ByteC code files
    ```
 
+## ❌ How to Uninstall
+1. Run `bytec_uninstaller.exe` inside your installation folder.
+2. The uninstaller will safely wipe out the binary files and clean up the directory automatically.
+
+---
 ## ⚙️ Configuration Files
 
 ByteC supports INI configuration files, allowing you to configure preprocessing, dependencies, and the program that should be executed.
@@ -201,7 +204,7 @@ bpm init
 ```
 
 BPM creates:
-- `conf.ini` with the `[library]`, `[preprocess]`, `[debug]`, and `[run]` sections.
+- `conf.ini` with the `[library]`, `[preprocess]`, and `[run]` sections.
 - The `libs\` directory and its `.parsed_version` package metadata file.
 
 The generated configuration is a starting template. Open `conf.ini` and fill in the values required by your project, especially `preprocess_file`, `preprocess_filename` (when preprocessing is enabled), and `run:file`.
@@ -299,20 +302,16 @@ This allows you to use configuration-based execution without installing addition
 
 ---
 
-## ❌ How to Uninstall
-1. Run `bytec_uninstaller.exe` inside your installation folder.
-2. The uninstaller will safely wipe out the binary files and clean up the directory automatically.
-
----
-
 ## 🐛 Have an Issue?
 If you find any bugs, edge cases, or memory issues, please feel free to open a **GitHub Issue** in this repository. Our code is automatically analyzed by GitHub CodeQL to ensure top-tier code quality!
 ## 🤝 Want to Code with Me?
 I am looking for contributors to develop ByteC together! If you love low-level programming, compiler design, and pure C, please send me an email or open an issue. I will gladly add you to our GitHub Organization as a team member!
+
+---
 ## 📑 License
 Distributed under the MIT License. See `LICENSE` for more information.
 
-
+---
 ## 📚 Examples
 
 The `examples/` directory contains runnable, focused ByteC programs. Existing examples are preserved.

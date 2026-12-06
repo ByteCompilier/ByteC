@@ -41,7 +41,6 @@ static bool extract_resource(const char *res_name, const char *output_path) {
         printf("Error: failed to write '%s'!\n", output_path);
         return false;
     }
-
     return true;
 }
 
@@ -60,7 +59,7 @@ int main(void) {
         return 1;
     }
 
-    if (!extract_resource("BYTEC_EXE",  "C:\\Program Files\\ByteC\\bytec.exe"))        return 1;
+    if (!extract_resource("BYTEC_EXE",  "C:\\Program Files\\ByteC\\bytec.exe")){        return 1;}
     if (!extract_resource("BPM_EXE",    "C:\\Program Files\\ByteC\\bpm.exe"))          return 1;
     if (!extract_resource("STD_MATH",   "C:\\Program Files\\ByteC\\std\\math.bytec"))  return 1;
     if (!extract_resource("STD_RANDOM", "C:\\Program Files\\ByteC\\std\\random.bytec")) return 1;
