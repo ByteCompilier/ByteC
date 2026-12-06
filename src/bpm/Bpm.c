@@ -323,14 +323,18 @@ int main(int argc, char *argv[]) {
         printf(
             "  \033[1;32mremove\033[0m  \033[90m<pkg1> [pkg2 ...]\033[0m     Remove installed packages (use -y to skip prompt)\n");
         printf("  \033[1;32mupdate\033[0m                        Update all installed packages to latest versions\n");
-        printf("  \033[1;32mlist\033[0m                          Show all installed packages and versions\n");
+        printf("  \033[1;32mlist\033[0m                          Show all installed packages and versions\n"
+            "  \033[1;32minit\033[0m                          Initialize ByteC project\n"
+            "  \033[1;32msearch\033[0m  \033[90m<pkg>                 \033[0mSearch ByteC package\n");
         printf("  \033[1;32mhelp\033[0m                          Show this help message\n\n");
 
         printf("\033[1;33mExamples:\033[0m\n");
         printf("  \033[90mbpm install add std\033[0m\n");
         printf("  \033[90mbpm remove add -y\033[0m\n");
         printf("  \033[90mbpm update\033[0m\n");
-        printf("  \033[90mbpm list\033[0m\n");
+        printf("  \033[90mbpm list\033[0m\n"
+            "  \033[90mbpm init\033[0m\n"
+            "  \033[90mbpm search\033[0m\n");
     } else if (strcmp(argv[1], "list") == 0 && argc == 2) {
         DWORD m = 0;
         HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -383,10 +387,17 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
         printf("Successfully initialised project!\n");
         return 0;
-    }
-    else if (strcmp(argv[1], "search") == 0 && argc == 3) {
+    } else if (strcmp(argv[1], "search") == 0 && argc == 3) {
         char url[1024] = "";
+        if (sizeof(argv[2]) > 1023) {
+            printf("Big package name");
+            return 1;
+        }
         snprintf(url, sizeof(url), "%s", argv[2]);
+        if (strcmp(url, "") == 0) {
+            printf("Unknown package name");
+            return 1;
+        }
         for (int i = 0; url[i] != '\0'; i++) {
             if (url[i] == '&' || url[i] == '\"' || url[i] == '|' || url[i] == ';' || url[i] == '/' || url[i] == '\\'
                 ||
@@ -421,14 +432,14 @@ int main(int argc, char *argv[]) {
         }
         const char *author = iniparser_getstring(ini, ":author", NULL);
         if (author == NULL) {
-            printf("No version found!\n");
+            printf("No author found!\n");
             remove("search_lib");
             iniparser_freedict(ini);
             return 1;
         }
         const char *description = iniparser_getstring(ini, ":description", NULL);
         if (description == NULL) {
-            printf("No version found!\n");
+            printf("No description found!\n");
             remove("search_lib");
             iniparser_freedict(ini);
             return 1;
@@ -437,8 +448,7 @@ int main(int argc, char *argv[]) {
         remove("search_lib");
         iniparser_freedict(ini);
         return 0;
-    }
-    else {
+    } else {
         printf("Unknown command line arguments!\n");
         return 1;
     }
