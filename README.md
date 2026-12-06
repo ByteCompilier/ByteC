@@ -15,6 +15,7 @@ Since ByteC emulates an 64-bit architecture, it operates with strict hardware-li
 * `SUB <reg> <val/reg>` — Subtract a value or register content from the target register.
 * `MUL <reg> <val/reg>` — Multiply the target register by a value or another register.
 * `DIV <reg> <val/reg>` — Divide the target register by a value or another register.
+* `MOD <reg> <val/reg>` — Store the remainder after dividing the target register by an integer value or another register. The divisor must not be zero. (Example: `MOD a 5` or `MOD a b`).
 * `NEG <reg>` — Negate the number inside the specified register (makes it negative).
 * `PR <reg>` — Print the current register value to the screen/terminal.
 * `JMP <label>` — Jump to label.
@@ -93,6 +94,78 @@ AUDIO_CLOSE
 | `AUDIO_SET_SOUND_PAN <index> <pan>` | Set stereo pan from -1.0 (left) to 1.0 (right). |
 
 Wave and Sound resources use separate index lists starting at `0`. Sound aliases have their own list and must be released with `AUDIO_UNLOAD_SOUND_ALIAS`. Unload resources when finished and close the audio device before exiting.
+
+### Standard Library
+
+ByteC's standard library is distributed as source files in the `std/` directory. Use `INCLUDE` to load a library file, then call its functions with `CALL`.
+
+#### Math — `std/math.bytec`
+
+Include it with:
+
+```bytec
+INCLUDE .\\std\\math.bytec
+```
+
+| Function | Arguments | Description |
+| :--- | :--- | :--- |
+| `abs` | `value` | Returns the absolute value of an integer. |
+| `min` | `first, second` | Returns the smaller of two integers. |
+| `max` | `first, second` | Returns the larger of two integers. |
+| `sign` | `value` | Returns `-1` for a negative value, `0` for zero, or `1` for a positive value. |
+| `pow` | `base, exponent` | Raises an integer base to a non-negative integer exponent using integer multiplication. |
+
+Example:
+
+```bytec
+INCLUDE .\\std\\math.bytec
+
+CALL abs -42
+PR a
+
+CALL max 12 30
+PR a
+
+CALL pow 2 8
+PR a
+```
+
+#### Random — `std/random.bytec`
+
+Include it with:
+
+```bytec
+INCLUDE .\\std\\random.bytec
+```
+
+| Function | Arguments | Description |
+| :--- | :--- | :--- |
+| `setrandom` | `seed` | Sets the random-number seed. Pass `-1` to seed from the current time. Returns `0`. |
+| `random` | `minimum, maximum` | Returns a random integer in the inclusive range. The maximum must be positive and the minimum must not exceed it. |
+| `random_bool` | — | Returns either `0` or `1`. |
+| `random_sign` | — | Returns either `-1` or `1` (never zero). |
+| `random_bit` | — | Returns `0` or `1`. |
+| `random_digit` | — | Returns an integer from `0` to `9`. |
+| `random_percent` | — | Returns an integer from `0` to `100`. |
+| `random_byte` | — | Returns an integer from `0` to `255`. |
+| `random_positive` | `minimum, maximum` | Returns a positive integer in the requested range. Returns `0` if the bounds cannot describe a positive range. |
+| `random_negative` | `minimum, maximum` | Repeatedly generates values in the requested range until it gets a negative integer. The minimum must be negative. |
+| `random_nonzero` | `minimum, maximum` | Repeatedly generates values in the requested range until it gets a non-zero integer. The range must contain at least one non-zero value. |
+
+Example:
+
+```bytec
+INCLUDE .\\std\\random.bytec
+
+CALL setrandom -1
+CALL random 1 100
+PR a
+
+CALL random_bool
+PR a
+```
+
+All standard-library functions that return a value place that result in register `a`. The random functions use ByteC's built-in random syscall internally.
 
 ### Syscall
 * `__syscall__->SETRANDOM` — SRAND but in ByteC!
