@@ -385,11 +385,21 @@ int main(int argc, char *argv[]) {
         return 0;
     }
     else if (strcmp(argv[1], "search") == 0 && argc == 3) {
-        char library[1024] = "";
-        snprintf(library, sizeof(library), "%s", argv[2]);
+        char url[1024] = "";
+        snprintf(url, sizeof(url), "%s", argv[2]);
+        for (int i = 0; url[i] != '\0'; i++) {
+            if (url[i] == '&' || url[i] == '\"' || url[i] == '|' || url[i] == ';' || url[i] == '/' || url[i] == '\\'
+                ||
+                url[i] == '.' || url[i] == '%' || url[i] == '<' || url[i] == '>' || url[i] == '(' || url[i] == ')'
+                ||
+                url[i] == '^' || url[i] == '!') {
+                printf("Unknown symbol '%c'!\n", url[i]);
+                return 1;
+            }
+        }
         char repo[1024] = "https://raw.githubusercontent.com/ByteCompilier/BPM-registry/main/";
         char final[1024] = "";
-        snprintf(final, sizeof(final), "%s%s", repo, library);
+        snprintf(final, sizeof(final), "%s%s", repo, url);
         DeleteUrlCacheEntryA(final);
         HRESULT result = URLDownloadToFileA(NULL, final, "search_lib", 0, NULL);
         if (FAILED(result)) {
@@ -402,11 +412,28 @@ int main(int argc, char *argv[]) {
             remove("search_lib");
             return 1;
         }
-        const char *string_url = iniparser_getstring(ini, ":url", NULL);
         const char *version = iniparser_getstring(ini, ":version", NULL);
+        if (version == NULL) {
+            printf("No version found!\n");
+            remove("search_lib");
+            iniparser_freedict(ini);
+            return 1;
+        }
         const char *author = iniparser_getstring(ini, ":author", NULL);
+        if (author == NULL) {
+            printf("No version found!\n");
+            remove("search_lib");
+            iniparser_freedict(ini);
+            return 1;
+        }
         const char *description = iniparser_getstring(ini, ":description", NULL);
-        printf("Found package %s version %s by %s! \nDescription: %s", library, version, author, description);
+        if (description == NULL) {
+            printf("No version found!\n");
+            remove("search_lib");
+            iniparser_freedict(ini);
+            return 1;
+        }
+        printf("Found package %s version %s by %s! \nDescription: %s", url, version, author, description);
         remove("search_lib");
         iniparser_freedict(ini);
         return 0;
