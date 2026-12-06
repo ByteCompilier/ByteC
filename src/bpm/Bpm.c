@@ -217,7 +217,7 @@ int main(int argc, char *argv[]) {
             printf("Package %s successfully removed!\n", name);
         }
         return 0;
-    } else if (argc >= 2 && strcmp(argv[1], "update") == 0) {
+    } else if (argc == 2 && strcmp(argv[1], "update") == 0) {
         dictionary *ini = iniparser_load(".\\libs\\.parsed_version");
         if (ini == NULL) {
             printf("Can't update no libraries found!\n");
@@ -361,7 +361,7 @@ int main(int argc, char *argv[]) {
 
         iniparser_freedict(ini);
         return 0;
-    } else if (strcmp(argv[1], "init") == 0 && argc >= 2) {
+    } else if (strcmp(argv[1], "init") == 0 && argc == 2) {
         system("mkdir .\\libs 2>nul");
         system("type nul > .\\libs\\.parsed_version 2>nul");
         system("type nul > conf.ini 2>nul");
@@ -383,7 +383,35 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
         printf("Successfully initialised project!\n");
         return 0;
-    } else {
+    }
+    else if (strcmp(argv[1], "search") == 0 && argc == 3) {
+        char library[1024] = "";
+        snprintf(library, sizeof(library), "%s", argv[2]);
+        char repo[1024] = "https://raw.githubusercontent.com/ByteCompilier/BPM-registry/main/";
+        char final[1024] = "";
+        snprintf(final, sizeof(final), "%s%s", repo, library);
+        DeleteUrlCacheEntryA(final);
+        HRESULT result = URLDownloadToFileA(NULL, final, "search_lib", 0, NULL);
+        if (FAILED(result)) {
+            printf("Package not found or connection error e.t.c.!\n");
+            return 1;
+        }
+        dictionary *ini = iniparser_load("search_lib");
+        if (ini == NULL) {
+            printf("Load failed!\n");
+            remove("search_lib");
+            return 1;
+        }
+        const char *string_url = iniparser_getstring(ini, ":url", NULL);
+        const char *version = iniparser_getstring(ini, ":version", NULL);
+        const char *author = iniparser_getstring(ini, ":author", NULL);
+        const char *description = iniparser_getstring(ini, ":description", NULL);
+        printf("Found package %s version %s by %s! \nDescription: %s", library, version, author, description);
+        remove("search_lib");
+        iniparser_freedict(ini);
+        return 0;
+    }
+    else {
         printf("Unknown command line arguments!\n");
         return 1;
     }
