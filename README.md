@@ -360,6 +360,8 @@ bytec examples\\count_loop.bytec
 | `bpm list` | Display all installed packages and their local versions |
 | `bpm init` | Initialize a project by creating a starter `conf.ini` and the local `libs/` package directory/metadata file |
 | `bpm help` | Show the colored CLI help menu |
+| `bpm search <pkg>`       | Search ByteC package in BPM-registry                           |
+
 
 ### Examples
 
@@ -375,6 +377,9 @@ bpm update
 
 :: Initialize a new project (creates conf.ini and libs/)
 bpm init
+
+:: Search packages
+bpm search std
 
 :: Remove libraries without confirmation prompts
 bpm remove add std -y
