@@ -181,6 +181,12 @@ no_lib:
         if (strcmp(command_name, "\n") == 0 || strcmp(command_name, " ") == 0 || strcmp(command_name, "") == 0 ||
              strcmp(command_name, ":") == 0 || strcmp(command_name, ";") == 0 || strcmp(command_name, "INCLUDE") ==
              0) {
+            command_name[0] = '\0';
+            command[0] = '\0';
+            arg1[0] = '\0';
+            arg2[0] = '\0';
+            arg3[0] = '\0';
+            arg4[0] = '\0';
             continue;
         }
         if (result_t == EOF) {
