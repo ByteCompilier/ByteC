@@ -21,12 +21,12 @@ jobs:
       - name: Welcome on first issue or pull request
         uses: actions/first-interaction@v3
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: |
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: |
             👋 Thanks for opening your first issue in **ByteC**!
 
             We appreciate your interest in the project. Please provide any additional details requested by the issue template so we can investigate it.
-          pr-message: |
+          pr_message: |
             🎉 Thanks for your first pull request to **ByteC**!
 
             We appreciate your contribution. The maintainers will review your changes when they can. Please make sure the relevant tests pass and the documentation is updated when needed.
