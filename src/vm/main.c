@@ -25,7 +25,7 @@
 #define ARG2 50//our command second argument
 #define ARG3 50
 #define STACK_SIZE 10000
-#define ARG_SIZE 50
+#define ARG_SIZE 50 
 
 static int ignore_iniparser_errors(const char *format, ...) {
     (void) format;
@@ -124,7 +124,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version nightmare alpha 13!\n");
+        printf("Version nightmare beta 2!\n");
         return 0;
     }
     if (argc < 2) {
