@@ -3,7 +3,7 @@ name: ByteC Nightly Beta Release
 on:
   schedule:
     # 00:00 Armenia time (UTC+4)
-    - cron: "17 20 * * *"
+    - cron: "17 0 * * *"
   workflow_dispatch:
 
 permissions:
