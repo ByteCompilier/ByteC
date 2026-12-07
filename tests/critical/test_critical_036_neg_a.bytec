@@ -1,0 +1,5 @@
+; Critical regression test 036: neg a
+; @expect-output: -10
+MOV a 10
+NEG a
+PR a

@@ -1,0 +1,5 @@
+; Critical regression test 083: std sign negative
+; @expect-output: -1
+INCLUDE .\STD\math.bytec
+CALL sign -9
+PR a

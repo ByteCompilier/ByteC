@@ -1,0 +1,4 @@
+; Critical regression test 094: error arg outside function
+; @expect-exit: nonzero
+; @expect-error: Invalid stack pointer
+ARG a 1

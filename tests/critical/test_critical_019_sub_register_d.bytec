@@ -1,0 +1,6 @@
+; Critical regression test 019: sub register d
+; @expect-output: 7
+MOV d 10
+MOV a 3
+SUB d a
+PR d

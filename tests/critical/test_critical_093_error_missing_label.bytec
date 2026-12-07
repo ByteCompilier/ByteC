@@ -1,0 +1,4 @@
+; Critical regression test 093: error missing label
+; @expect-exit: nonzero
+; @expect-error: Label not found
+JMP label_that_does_not_exist

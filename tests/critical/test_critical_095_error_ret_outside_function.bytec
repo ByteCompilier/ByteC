@@ -1,0 +1,4 @@
+; Critical regression test 095: error ret outside function
+; @expect-exit: nonzero
+; @expect-error: invalid stack_pointer
+RET a

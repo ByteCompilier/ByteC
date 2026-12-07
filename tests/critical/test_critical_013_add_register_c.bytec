@@ -1,0 +1,6 @@
+; Critical regression test 013: add register c
+; @expect-output: 13
+MOV c 10
+MOV a 3
+ADD c a
+PR c

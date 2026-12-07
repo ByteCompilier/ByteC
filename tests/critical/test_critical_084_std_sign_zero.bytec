@@ -1,0 +1,5 @@
+; Critical regression test 084: std sign zero
+; @expect-output: 0
+INCLUDE .\STD\math.bytec
+CALL sign 0
+PR a

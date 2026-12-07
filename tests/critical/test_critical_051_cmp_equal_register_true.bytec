@@ -1,0 +1,6 @@
+; Critical regression test 051: cmp equal register true
+; @expect-output: 1
+MOV a 7
+MOV b 7
+CMP a == b
+PR ZS
