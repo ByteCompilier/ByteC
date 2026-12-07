@@ -1,0 +1,8 @@
+; Critical regression test 100: instruction case and printstr
+; @expect-output: 15,42
+; @expect-contains: ByteC Beta 2
+mOv a 10
+aDd a 5
+pR a
+PRINTSTR ByteC Beta 2
+PR 42

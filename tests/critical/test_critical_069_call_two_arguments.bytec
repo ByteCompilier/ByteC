@@ -1,0 +1,11 @@
+; Critical regression test 069: call two arguments
+; @expect-output: 42
+CALL sum 17 25
+PR a
+JMP finish
+: sum
+ARG a 1
+ARG b 2
+ADD a b
+RET a
+: finish

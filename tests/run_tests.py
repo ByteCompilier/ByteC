@@ -43,7 +43,7 @@ def check_test(executable: Path, test_path: Path) -> tuple[bool, str]:
     if not expected:
         return False, "missing expectation; add an @expect-* directive"
 
-    allowed = {"output", "range", "exit", "error"}
+    allowed = {"output", "range", "exit", "error", "contains"}
     unknown = set(expected) - allowed
     if unknown:
         return False, "unknown expectation(s): " + ", ".join(sorted(unknown))
@@ -111,6 +111,9 @@ def check_test(executable: Path, test_path: Path) -> tuple[bool, str]:
                 problems.append(f"expected diagnostic matching /{expected['error']}/")
         except re.error as exc:
             problems.append(f"invalid @expect-error regular expression: {exc}")
+
+    if "contains" in expected and expected["contains"] not in output:
+        problems.append(f"expected output to contain {expected['contains']!r}")
 
     if problems:
         details = "\n".join(f"      {problem}" for problem in problems)

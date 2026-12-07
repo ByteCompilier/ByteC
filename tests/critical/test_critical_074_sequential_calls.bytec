@@ -1,0 +1,14 @@
+; Critical regression test 074: sequential calls
+; @expect-output: 10,20
+CALL first 0 0
+PR a
+CALL second 0 0
+PR a
+JMP finish
+: first
+MOV a 10
+RET a
+: second
+MOV a 20
+RET a
+: finish

@@ -1,0 +1,6 @@
+; Critical regression test 023: mul register c
+; @expect-output: 30
+MOV c 10
+MOV a 3
+MUL c a
+PR c

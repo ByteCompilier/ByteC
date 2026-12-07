@@ -1,0 +1,4 @@
+; Critical regression test 098: int64 maximum
+; @expect-output: 9223372036854775807
+MOV a 9223372036854775807
+PR a

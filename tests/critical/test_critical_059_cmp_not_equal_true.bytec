@@ -1,0 +1,5 @@
+; Critical regression test 059: cmp not equal true
+; @expect-output: 1
+MOV a 5
+CMP a != 4
+PR ZS

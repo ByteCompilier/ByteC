@@ -1,0 +1,5 @@
+; Critical regression test 038: neg c
+; @expect-output: -10
+MOV c 10
+NEG c
+PR c

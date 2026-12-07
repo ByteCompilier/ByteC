@@ -1,0 +1,5 @@
+; Critical regression test 052: cmp equal literal false
+; @expect-output: 0
+MOV a 7
+CMP a == 8
+PR ZS

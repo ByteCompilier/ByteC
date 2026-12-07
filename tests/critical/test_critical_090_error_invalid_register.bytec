@@ -1,0 +1,4 @@
+; Critical regression test 090: error invalid register
+; @expect-exit: nonzero
+; @expect-error: Syntax Error
+MOV z 1

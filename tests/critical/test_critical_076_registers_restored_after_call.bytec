@@ -1,0 +1,12 @@
+; Critical regression test 076: registers restored after call
+; @expect-output: 99,7
+MOV b 99
+CALL change_registers 0 0
+PR b
+PR a
+JMP finish
+: change_registers
+MOV b 1
+MOV a 7
+RET a
+: finish

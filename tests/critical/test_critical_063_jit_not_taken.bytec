@@ -1,0 +1,11 @@
+; Critical regression test 063: jit not taken
+; @expect-output: 99
+MOV a 5
+CMP a == 0
+JIT target
+MOV a 99
+JMP finish
+: target
+MOV a 10
+: finish
+PR a

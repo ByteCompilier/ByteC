@@ -1,0 +1,6 @@
+; Critical regression test 030: div register e
+; @expect-output: 4
+MOV e 12
+MOV a 3
+DIV e a
+PR e

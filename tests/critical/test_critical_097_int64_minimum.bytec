@@ -1,0 +1,4 @@
+; Critical regression test 097: int64 minimum
+; @expect-output: -9223372036854775808
+MOV a -9223372036854775808
+PR a

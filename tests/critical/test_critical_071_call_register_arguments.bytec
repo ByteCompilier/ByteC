@@ -1,0 +1,13 @@
+; Critical regression test 071: call register arguments
+; @expect-output: 42
+MOV b 17
+MOV c 25
+CALL sum b c
+PR a
+JMP finish
+: sum
+ARG a 1
+ARG b 2
+ADD a b
+RET a
+: finish
