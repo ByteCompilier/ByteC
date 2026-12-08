@@ -1,0 +1,6 @@
+; Critical regression test 211: mul case 21
+; @expect-output: -38
+MOV a -19
+MOV c 2
+MUL a c
+PR a

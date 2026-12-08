@@ -1,0 +1,5 @@
+; Critical regression test 600: error modulo by zero 20
+; @expect-exit: nonzero
+; @expect-error: Modulo by zero
+MOV d 0
+MOD d 0

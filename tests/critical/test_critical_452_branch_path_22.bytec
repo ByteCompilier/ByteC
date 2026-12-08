@@ -1,0 +1,11 @@
+; Critical regression test 452: branch path 22
+; @expect-output: 0
+MOV a 7
+MOV b 8
+CMP a != b
+JIT selected
+PR 0
+JMP end
+: selected
+PR 1
+: end

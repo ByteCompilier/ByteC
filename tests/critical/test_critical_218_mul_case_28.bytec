@@ -1,0 +1,6 @@
+; Critical regression test 218: mul case 28
+; @expect-output: -381
+MOV c 127
+MOV e -3
+MUL c e
+PR c

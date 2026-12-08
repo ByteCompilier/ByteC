@@ -1,0 +1,6 @@
+; Critical regression test 235: div exact case 05
+; @expect-output: -17
+MOV e -85
+MOV c 5
+DIV e c
+PR e

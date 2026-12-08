@@ -1,0 +1,6 @@
+; Critical regression test 231: div exact case 01
+; @expect-output: -999
+MOV a -999
+MOV d 1
+DIV a d
+PR a

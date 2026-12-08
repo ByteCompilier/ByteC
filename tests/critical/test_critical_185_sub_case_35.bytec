@@ -1,0 +1,6 @@
+; Critical regression test 185: sub case 35
+; @expect-output: -2147487744
+MOV e -2147483648
+MOV d 4096
+SUB e d
+PR e

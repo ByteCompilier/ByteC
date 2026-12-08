@@ -1,0 +1,11 @@
+; Critical regression test 420: cmp le 10
+; @expect-output: 0
+MOV a 5
+MOV b 1
+CMP a <= b
+JIT yes
+PR 0
+JMP done
+: yes
+PR 1
+: done

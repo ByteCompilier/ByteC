@@ -1,0 +1,11 @@
+; Critical regression test 463: call two args 03
+; @expect-output: -33
+CALL add_values -36 3
+PR a
+JMP finish
+: add_values
+ARG a 1
+ARG b 2
+ADD a b
+RET a
+: finish

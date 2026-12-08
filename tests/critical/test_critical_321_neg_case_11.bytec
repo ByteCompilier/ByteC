@@ -1,0 +1,5 @@
+; Critical regression test 321: neg case 11
+; @expect-output: 0
+MOV a 0
+NEG a
+PR a

@@ -1,0 +1,4 @@
+; Critical regression test 593: error invalid integer 13
+; @expect-exit: nonzero
+; @expect-error: Syntax Error
+MOV a 12x

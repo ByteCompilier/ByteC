@@ -1,0 +1,6 @@
+; Critical regression test 223: mul case 33
+; @expect-output: 13
+MOV c -1
+MOV e -13
+MUL c e
+PR c

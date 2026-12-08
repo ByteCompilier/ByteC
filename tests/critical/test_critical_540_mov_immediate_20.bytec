@@ -1,0 +1,4 @@
+; Critical regression test 540: mov immediate 20
+; @expect-output: -42
+MOV e -42
+PR e

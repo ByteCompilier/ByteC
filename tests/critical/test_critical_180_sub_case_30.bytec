@@ -1,0 +1,6 @@
+; Critical regression test 180: sub case 30
+; @expect-output: 258
+MOV e 333
+MOV d 75
+SUB e d
+PR e

@@ -1,0 +1,11 @@
+; Critical regression test 395: cmp lt 05
+; @expect-output: 1
+MOV a 7
+MOV b 13
+CMP a < b
+JIT yes
+PR 0
+JMP done
+: yes
+PR 1
+: done

@@ -1,0 +1,6 @@
+; Critical regression test 196: mul case 06
+; @expect-output: 93
+MOV a 3
+MOV c 31
+MUL a c
+PR a

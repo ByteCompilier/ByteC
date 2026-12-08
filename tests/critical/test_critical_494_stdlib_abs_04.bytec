@@ -1,0 +1,5 @@
+; Critical regression test 494: stdlib abs 04
+; @expect-output: 40
+INCLUDE .\STD\math.bytec
+CALL abs -40
+PR a

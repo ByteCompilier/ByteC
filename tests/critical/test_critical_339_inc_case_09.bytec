@@ -1,0 +1,5 @@
+; Critical regression test 339: inc case 09
+; @expect-output: 2147483648
+MOV d 2147483647
+INC d
+PR d

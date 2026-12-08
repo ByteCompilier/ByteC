@@ -1,0 +1,11 @@
+; Critical regression test 372: cmp eq 02
+; @expect-output: 0
+MOV a -2
+MOV b 3
+CMP a == b
+JIT yes
+PR 0
+JMP done
+: yes
+PR 1
+: done

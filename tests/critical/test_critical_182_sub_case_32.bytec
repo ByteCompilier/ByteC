@@ -1,0 +1,6 @@
+; Critical regression test 182: sub case 32
+; @expect-output: 4294967295
+MOV b 2147483647
+MOV b -2147483648
+SUB b b
+PR b

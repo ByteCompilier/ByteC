@@ -1,0 +1,6 @@
+; Critical regression test 164: sub case 14
+; @expect-output: 338
+MOV d 333
+MOV e -5
+SUB d e
+PR d

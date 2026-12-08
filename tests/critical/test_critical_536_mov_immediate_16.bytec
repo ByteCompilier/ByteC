@@ -1,0 +1,4 @@
+; Critical regression test 536: mov immediate 16
+; @expect-output: -4294967295
+MOV a -4294967295
+PR a

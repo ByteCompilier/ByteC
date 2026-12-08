@@ -1,0 +1,5 @@
+; Critical regression test 514: stdlib sign 24
+; @expect-output: 1
+INCLUDE .\STD\math.bytec
+CALL sign 1
+PR a

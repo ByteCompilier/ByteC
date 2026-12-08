@@ -1,0 +1,4 @@
+; Critical regression test 532: mov immediate 12
+; @expect-output: -2147483648
+MOV b -2147483648
+PR b

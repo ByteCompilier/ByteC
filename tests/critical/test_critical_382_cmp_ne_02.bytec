@@ -1,0 +1,11 @@
+; Critical regression test 382: cmp ne 02
+; @expect-output: 1
+MOV a -2
+MOV b 0
+CMP a != b
+JIT yes
+PR 0
+JMP done
+: yes
+PR 1
+: done

@@ -1,0 +1,6 @@
+; Critical regression test 158: sub case 08
+; @expect-output: 2147483630
+MOV c 2147483647
+MOV a 17
+SUB c a
+PR c

@@ -1,0 +1,6 @@
+; Critical regression test 154: sub case 04
+; @expect-output: 5
+MOV d 0
+MOV e -5
+SUB d e
+PR d

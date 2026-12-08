@@ -1,0 +1,6 @@
+; Critical regression test 225: mul case 35
+; @expect-output: 17
+MOV e 1
+MOV b 17
+MUL e b
+PR e

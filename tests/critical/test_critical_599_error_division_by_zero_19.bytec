@@ -1,0 +1,5 @@
+; Critical regression test 599: error division by zero 19
+; @expect-exit: nonzero
+; @expect-error: Division by zero
+MOV c 0
+DIV c 0

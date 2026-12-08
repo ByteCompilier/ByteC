@@ -1,0 +1,6 @@
+; Critical regression test 209: mul case 19
+; @expect-output: 17408
+MOV d 1024
+MOV a 17
+MUL d a
+PR d

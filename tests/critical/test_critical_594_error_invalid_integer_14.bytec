@@ -1,0 +1,4 @@
+; Critical regression test 594: error invalid integer 14
+; @expect-exit: nonzero
+; @expect-error: Syntax Error
+MOV b --5

@@ -1,0 +1,6 @@
+; Critical regression test 236: div exact case 06
+; @expect-output: 0
+MOV a 0
+MOV d 7
+DIV a d
+PR a

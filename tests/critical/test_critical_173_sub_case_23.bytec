@@ -1,0 +1,6 @@
+; Critical regression test 173: sub case 23
+; @expect-output: 93
+MOV c -7
+MOV a -100
+SUB c a
+PR c

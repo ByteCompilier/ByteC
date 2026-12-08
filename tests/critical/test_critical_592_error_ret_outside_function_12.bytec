@@ -1,0 +1,4 @@
+; Critical regression test 592: error ret outside function 12
+; @expect-exit: nonzero
+; @expect-error: RET
+RET a

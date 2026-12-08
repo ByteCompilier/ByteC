@@ -1,0 +1,4 @@
+; Critical regression test 589: error missing label 09
+; @expect-exit: nonzero
+; @expect-error: Label not found
+JMP absent_one

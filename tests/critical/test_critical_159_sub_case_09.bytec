@@ -1,0 +1,6 @@
+; Critical regression test 159: sub case 09
+; @expect-output: -2147483634
+MOV d 13
+MOV e 2147483647
+SUB d e
+PR d
