@@ -1,0 +1,6 @@
+; Critical test 101: adding zero leaves the destination unchanged
+; @expect-output: 37
+MOV a 37
+MOV b 0
+ADD a b
+PR a
