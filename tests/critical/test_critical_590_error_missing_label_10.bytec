@@ -1,4 +1,4 @@
 ; Critical regression test 590: error missing label 10
 ; @expect-exit: nonzero
 ; @expect-error: Label not found
-JIT absent_two
+JMP absent_two
