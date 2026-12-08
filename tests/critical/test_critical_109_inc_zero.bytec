@@ -1,0 +1,5 @@
+; Critical test 109: incrementing zero
+; @expect-output: 1
+MOV a 0
+INC a
+PR a
