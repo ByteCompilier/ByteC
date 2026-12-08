@@ -1,0 +1,6 @@
+; Critical test 102: addition with a negative right operand
+; @expect-output: 7
+MOV a 19
+MOV b -12
+ADD a b
+PR a
