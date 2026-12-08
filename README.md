@@ -1,7 +1,7 @@
 # ByteC 🚀
 
 <div align="center">
-  <img src="assets/bytec-rc1-this-week.svg" alt="ByteC 1.0 RC1 — Release Candidate 1, This Week!" width="100%">
+  <img src="assets/bytec-rc1-this-week.svg" alt="ByteC 1.0 RC1 — Officially Released" width="100%">
 </div>
 
 ByteC is a lightweight low-level programming language that emulates a custom virtual 64-bit processor. The entire toolchain (compiler, interpreter, installer, and uninstaller) is written in pure C11 for maximum performance and zero dependencies.
