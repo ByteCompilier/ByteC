@@ -1,0 +1,6 @@
+; Critical test 103: subtracting zero leaves the destination unchanged
+; @expect-output: -41
+MOV a -41
+MOV b 0
+SUB a b
+PR a
