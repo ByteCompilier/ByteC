@@ -1,4 +1,4 @@
 ; Critical regression test 595: error invalid register 15
 ; @expect-exit: nonzero
-; @expect-error: Syntax Error
+; @expect-error: Register not found
 INC x
