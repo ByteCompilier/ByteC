@@ -1,6 +1,6 @@
 ; Critical regression test 172: sub case 22
 ; @expect-output: 2147483981
-MOV b 333
+MOV a 333
 MOV b -2147483648
-SUB b b
-PR b
+SUB a b
+PR a
