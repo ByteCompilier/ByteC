@@ -1,0 +1,6 @@
+; Critical test 104: subtracting a negative operand
+; @expect-output: 31
+MOV a 14
+MOV b -17
+SUB a b
+PR a
