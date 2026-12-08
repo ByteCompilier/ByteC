@@ -1,30 +1,39 @@
 # ByteC tests
 
-This directory contains small ByteC programs grouped by the component they exercise.
+This directory contains ByteC source tests and a generated critical arithmetic matrix.
 
-## Directories
+## Directories and files
 
 - `vm/` — arithmetic, registers, comparisons, jumps, calls, and argument passing.
 - `std/` — programs that include and exercise files from `../std`.
-- `errors/` — negative inputs that should be run separately to inspect error handling.
+- `errors/` — negative inputs that verify error handling.
+- `critical/` — numbered critical regression tests.
+- `critical_matrix.py` — generates 500 additional deterministic arithmetic boundary cases covering `ADD`, `SUB`, `MUL`, `DIV`, and `MOD`.
+- `run_tests.py` — discovers source tests and executes the generated matrix.
 
-## Running a test
+## Running the complete suite
 
-Run a file with the ByteC executable, for example:
+From the repository root:
 
 ```cmd
-bytec tests\\vm\\test_add.bytec
-bytec tests\\vm\\test_call.bytec
-bytec tests\\std\\test_math_abs.bytec
+python tests/run_tests.py path\to\ByteC.exe
 ```
 
-Run negative tests one at a time. A process crash is not a successful error-handling result.
+Each test runs in a separate ByteC process. Generated test files are temporary and are removed automatically after the run.
+
+You can also run an individual source test:
+
+```cmd
+bytec tests\vm\test_add.bytec
+bytec tests\vm\test_call.bytec
+bytec tests\std\test_math_abs.bytec
+```
 
 ## Notes
 
 - Labels use the ByteC syntax `: label_name` (colon, one space, then the label name).
 - The test programs are independent; run each file in a fresh process.
-- Expected output is recorded in comments where it is deterministic.
+- Expected output is recorded in comments using `@expect-*` directives.
 - Random-number tests must be checked by range, not by comparing against one fixed output.
-- `test_math_min_max.bytec` is also a regression check: the current `../std` implementation of `max` appears to return the first argument for the tested input, so its expected second output may currently fail.
-- These are source-level test cases, not yet an automated test runner. They have been added to the repository but have not been executed against a Windows ByteC binary in this environment.
+- The generated arithmetic matrix avoids signed-overflow inputs and uses non-zero divisors.
+- A process crash is a test failure, not a successful error-handling result.
