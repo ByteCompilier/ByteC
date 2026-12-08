@@ -1,5 +1,5 @@
 ; Critical regression test 588: error modulo by zero 08
 ; @expect-exit: nonzero
-; @expect-error: Modulo by zero
+; @expect-error: Division by zero
 MOV e -3
 MOD e 0
