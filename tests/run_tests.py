@@ -11,14 +11,14 @@ from critical_matrix import generated_critical_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_ROOT = ROOT / "tests"
-INTEGER_LINE = re.compile(r"^-?\\d+$")
+INTEGER_LINE = re.compile(r"^-?\d+$")
 
 
 def read_expectations(test_path: Path) -> dict:
     text = test_path.read_text(encoding="utf-8")
     expectations = {}
     for line in text.splitlines():
-        match = re.match(r"^\\s*;\\s*@expect-([a-z-]+)\\s*:\\s*(.*?)\\s*$", line, re.IGNORECASE)
+        match = re.match(r"^\s*;\s*@expect-([a-z-]+)\s*:\s*(.*?)\s*$", line, re.IGNORECASE)
         if match:
             key = match.group(1).lower()
             if key in expectations:
@@ -66,7 +66,7 @@ def check_test(executable: Path, test_path: Path) -> tuple[bool, str]:
         output = exc.stdout or ""
         if isinstance(output, bytes):
             output = output.decode(errors="replace")
-        return False, "execution timed out after 20 seconds\\n" + output
+        return False, "execution timed out after 20 seconds\n" + output
     except OSError as exc:
         return False, f"could not start ByteC: {exc}"
     finally:
@@ -97,7 +97,7 @@ def check_test(executable: Path, test_path: Path) -> tuple[bool, str]:
                 problems.append(f"expected numeric output {wanted}, got {actual_numbers}")
 
     if "range" in expected:
-        match = re.fullmatch(r"(-?\\d+)\\s*\\.\\.\\s*(-?\\d+)", expected["range"])
+        match = re.fullmatch(r"(-?\d+)\s*\.\.\s*(-?\d+)", expected["range"])
         if not match:
             problems.append("invalid @expect-range; use MIN..MAX")
         else:
@@ -119,9 +119,9 @@ def check_test(executable: Path, test_path: Path) -> tuple[bool, str]:
         problems.append(f"expected output to contain {expected['contains']!r}")
 
     if problems:
-        details = "\\n".join(f"      {problem}" for problem in problems)
+        details = "\n".join(f"      {problem}" for problem in problems)
         if output.strip():
-            details += "\\n      program output:\\n" + "\\n".join(
+            details += "\n      program output:\n" + "\n".join(
                 f"        {line}" for line in output.rstrip().splitlines()
             )
         return False, details
@@ -182,7 +182,7 @@ def main() -> int:
                 print(details)
                 failed += 1
 
-    print(f"\\nResults: {passed} passed, {failed} failed, 0 skipped")
+    print(f"\nResults: {passed} passed, {failed} failed, 0 skipped")
     return 1 if failed else 0
 
 
