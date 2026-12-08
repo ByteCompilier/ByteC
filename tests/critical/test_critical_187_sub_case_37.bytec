@@ -1,6 +1,6 @@
 ; Critical regression test 187: sub case 37
 ; @expect-output: 9001
-MOV b 9001
+MOV a 9001
 MOV b 0
-SUB b b
-PR b
+SUB a b
+PR a
