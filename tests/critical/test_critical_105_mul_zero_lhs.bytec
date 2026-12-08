@@ -1,0 +1,6 @@
+; Critical test 105: multiplying by zero when zero is the destination
+; @expect-output: 0
+MOV a 0
+MOV b -987654
+MUL a b
+PR a
