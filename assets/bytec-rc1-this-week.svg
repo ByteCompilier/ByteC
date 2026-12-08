@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
-<title id="title">ByteC 1.0 RC1 — This Week</title>
-<desc id="desc">An animated futuristic ByteC release candidate announcement.</desc>
+<title id="title">ByteC 1.0 RC1 — Officially Released</title>
+<desc id="desc">An animated announcement celebrating the official release of ByteC 1.0 RC1.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071329"/><stop offset=".55" stop-color="#111044"/><stop offset="1" stop-color="#250b3e"/></linearGradient>
   <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67f4ff"/><stop offset="1" stop-color="#2487ff"/></linearGradient>
@@ -33,8 +33,8 @@
   <rect x="105" y="270" width="650" height="105" rx="16" fill="none" stroke="url(#hot)" stroke-width="3" filter="url(#glow)">
     <animate attributeName="stroke-opacity" values=".45;1;.45" dur="1.6s" repeatCount="indefinite"/>
   </rect>
-  <text x="430" y="344" font-size="72" font-weight="900" letter-spacing="2" fill="url(#hot)" filter="url(#glow)">THIS WEEK!</text>
-  <text x="430" y="420" font-size="23" fill="#d6eaff" letter-spacing="2">A NEW MILESTONE IS ALMOST HERE.</text>
+  <text x="430" y="344" font-size="66" font-weight="900" letter-spacing="2" fill="url(#hot)" filter="url(#glow)">RELEASED!</text>
+  <text x="430" y="420" font-size="23" fill="#d6eaff" letter-spacing="2">BYTEC 1.0 RC1 IS NOW AVAILABLE.</text>
 </g>
 <g transform="translate(930 205)" filter="url(#glow)">
   <g>
@@ -51,7 +51,7 @@
 </g>
 <g transform="translate(840 425)">
   <rect x="0" y="0" width="300" height="46" rx="23" fill="#061c36" stroke="#20dcff" stroke-width="2"/>
-  <text x="150" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="800" letter-spacing="3" fill="#6ff7ff">STAY TUNED</text>
+  <text x="150" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="800" letter-spacing="3" fill="#6ff7ff">NOW AVAILABLE</text>
   <circle cx="22" cy="23" r="5" fill="#ffbd4b"><animate attributeName="opacity" values=".2;1;.2" dur="1s" repeatCount="indefinite"/></circle>
   <circle cx="278" cy="23" r="5" fill="#ffbd4b"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>
 </g>
