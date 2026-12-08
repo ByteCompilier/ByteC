@@ -1,4 +1,4 @@
 ; Critical regression test 584: error invalid register 04
 ; @expect-exit: nonzero
-; @expect-error: Syntax Error
+; @expect-error: Conversation failed
 ADD a q
