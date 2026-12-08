@@ -1,0 +1,6 @@
+; Critical test 107: exact division producing a negative result
+; @expect-output: -13
+MOV a -156
+MOV b 12
+DIV a b
+PR a
