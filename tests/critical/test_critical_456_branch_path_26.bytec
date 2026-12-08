@@ -2,7 +2,7 @@
 ; @expect-output: 0
 MOV a 11
 MOV b 12
-CMP a != b
+CMP a == b
 JIT selected
 PR 0
 JMP end
