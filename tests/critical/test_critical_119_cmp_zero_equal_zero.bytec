@@ -1,0 +1,11 @@
+; Critical test 119: zero compares equal to zero
+; @expect-output: 1
+MOV a 0
+MOV b 0
+CMP a == b
+JIT equal
+PR 0
+JMP finish
+: equal
+PR 1
+: finish
