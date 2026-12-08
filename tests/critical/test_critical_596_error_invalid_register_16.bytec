@@ -1,4 +1,4 @@
 ; Critical regression test 596: error invalid register 16
 ; @expect-exit: nonzero
-; @expect-error: Syntax Error
+; @expect-error: Register not found
 NEG y
