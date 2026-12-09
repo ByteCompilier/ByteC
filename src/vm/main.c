@@ -2897,6 +2897,11 @@ no_lib:
             sound_alias[sound_alias_counter] = LoadSoundAlias(sound[index]);
             sound_alias_counter++;
         } else if (strcmp(command_name, "AUDIO_UNLOAD_SOUND_ALIAS") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
@@ -2917,6 +2922,11 @@ no_lib:
             sound_alias_counter--;
             sound_alias[sound_alias_counter] = (Sound){0};
         } else if (strcmp(command_name, "AUDIO_EXPORT_WAVE") == 0 && audio_mod) {
+            if (strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
@@ -2938,6 +2948,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "AUDIO_EXPORT_WAVE_AS_CODE") == 0 && audio_mod) {
+            if (strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
@@ -2959,6 +2974,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "AUDIO_STOP_SOUND") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -2969,6 +2989,11 @@ no_lib:
             }
             StopSound(sound[index]);
         } else if (strcmp(command_name, "AUDIO_PAUSE_SOUND") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -2979,6 +3004,11 @@ no_lib:
             }
             PauseSound(sound[index]);
         } else if (strcmp(command_name, "AUDIO_RESUME_SOUND") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -2989,6 +3019,11 @@ no_lib:
             }
             ResumeSound(sound[index]);
         } else if (strcmp(command_name, "AUDIO_IS_SOUND_PLAYING") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -3004,6 +3039,11 @@ no_lib:
                 registres[0] = 0;
             }
         } else if (strcmp(command_name, "AUDIO_IS_SOUND_VALID") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -3019,6 +3059,11 @@ no_lib:
                 registres[0] = 0;
             }
         } else if (strcmp(command_name, "AUDIO_IS_WAVE_VALID") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -3034,6 +3079,11 @@ no_lib:
                 registres[0] = 0;
             }
         } else if (strcmp(command_name, "AUDIO_SET_SOUND_VOLUME") == 0 && audio_mod) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -3051,6 +3101,11 @@ no_lib:
             }
             SetSoundVolume(sound[index], ind);
         } else if (strcmp(command_name, "AUDIO_SET_SOUND_PITCH") == 0 && audio_mod) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -3069,6 +3124,11 @@ no_lib:
             }
             SetSoundPitch(sound[index], ind);
         } else if (strcmp(command_name, "AUDIO_SET_SOUND_PAN") == 0 && audio_mod) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -3087,6 +3147,11 @@ no_lib:
             }
             SetSoundPan(sound[index], ind);
         } else if (strcmp(command_name, "AUDIO_WAVE_CROP") == 0 && audio_mod) {
+            if (strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' ||
@@ -4472,6 +4537,11 @@ no_lib:
         /*         Module (Modules)         */
 
         else if (strcmp(command_name, "MODULE") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             modules_size++;
             if (modules_size >= 10000) {
                 fclose(pfile);
