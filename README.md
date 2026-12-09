@@ -180,13 +180,31 @@ All standard-library functions that return a value place that result in register
 ## 🚀 How to Install & Run (Windows)
 
 1. Download the standalone `bytec_installer.exe`.
-2. Run the installer. It will safely extract the compiler into `C:\Program Files\ByteC`.
-3. Open CMD/Terminal directly in the installation directory (`C:\Program Files\ByteC`).
+2. Run the installer. It will safely extract the compiler into `C:\\Program Files\\ByteC`.
+3. Open CMD/Terminal directly in the installation directory (`C:\\Program Files\\ByteC`).
 4. Run commands:
    ```bash
    bytec --version  # To verify your installation
    bytec <filename> # To compile and execute your ByteC code files
    ```
+
+## 🖥️ Supported Operating Systems
+
+### Windows
+
+| Version | Support and requirements |
+| :--- | :--- |
+| Windows 7 | Supported after installing the required Windows updates, including Service Pack 1 (SP1). |
+| Windows 8 | Supported after installing the required Windows updates. |
+| Windows 8.1 | Fully supported. No additional compatibility updates are required. |
+| Windows 10 | No additional compatibility updates are required. |
+| Windows 11 | No additional compatibility updates are required. |
+
+Windows 8.1 and newer versions can run ByteC without installing additional compatibility updates.
+
+### Linux
+
+Linux support is partial. The **main ByteC interpreter** can run on Linux, but the complete Windows toolchain is not available there. Components such as the installer, uninstaller, and BPM are not currently supported on Linux.
 
 ## ❌ How to Uninstall
 1. Run `bytec_uninstaller.exe` inside your installation folder.
@@ -209,11 +227,11 @@ bpm init
 
 BPM creates:
 - `conf.ini` with the `[library]`, `[preprocess]`, and `[run]` sections.
-- The `libs\` directory and its `.parsed_version` package metadata file.
+- The `libs\\` directory and its `.parsed_version` package metadata file.
 
 The generated configuration is a starting template. Open `conf.ini` and fill in the values required by your project, especially `preprocess_file`, `preprocess_filename` (when preprocessing is enabled), and `run:file`.
 
-**Important:** `bpm init` creates or overwrites `conf.ini` and resets `libs\.parsed_version`. Run it when setting up a new project, or back up those files first if they already contain configuration or package metadata you want to keep. It does not remove the package directories already inside `libs\`.
+**Important:** `bpm init` creates or overwrites `conf.ini` and resets `libs\\.parsed_version`. Run it when setting up a new project, or back up those files first if they already contain configuration or package metadata you want to keep. It does not remove the package directories already inside `libs\\`.
 
 ### Running with a configuration file
 
@@ -358,14 +376,13 @@ bytec examples\\count_loop.bytec
 
 | Command | Description |
 | :--- | :--- |
-| `bpm install <pkg1> [pkg2 ...]` | Download and install one or more libraries into `.\libs\` |
+| `bpm install <pkg1> [pkg2 ...]` | Download and install one or more libraries into `.\\libs\\` |
 | `bpm remove <pkg1> [pkg2 ...] [-y]` | Remove installed libraries (use `-y` to skip confirmation) |
 | `bpm update` | Check all installed libraries and update outdated ones |
 | `bpm list` | Display all installed packages and their local versions |
 | `bpm init` | Initialize a project by creating a starter `conf.ini` and the local `libs/` package directory/metadata file |
 | `bpm help` | Show the colored CLI help menu |
 | `bpm search <pkg>`       | Search ByteC package in BPM-registry                           |
-
 
 ### Examples
 
