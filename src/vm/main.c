@@ -3,7 +3,6 @@
 
 
 
-// TODO: Fix parser
 // TODO: Run tests
 // TODO: Make documentation
 // TODO: Conversation add errno == ERANGE
@@ -159,6 +158,7 @@ no_lib:
     char arg2[ARG2] = "";
     char arg3[ARG3] = "";
     char arg4[ARG3] = "";
+    char garbage[1000] = "";
     Wave wave[1000] = {0};
     Sound sound[1000] = {0};
     int sound_counter = 0;
@@ -188,9 +188,9 @@ no_lib:
     //if file opened successfully
     while (fgets(command, COMMAND_SIZE, pfile) != NULL) {
         // input one command for testing
-        int result_t = parser(command, command_name, arg1, arg2, arg3, arg4);
+        int result_t = parser(command, command_name, arg1, arg2, arg3, arg4, garbage);
         /*             Ignore commands            */
-
+        stroke_count++;
         if (strcmp(command_name, "\n") == 0 || strcmp(command_name, " ") == 0 || strcmp(command_name, "") == 0 ||
              strcmp(command_name, ":") == 0 || strcmp(command_name, ";") == 0 || strcmp(command_name, "INCLUDE") ==
              0) {
@@ -207,7 +207,11 @@ no_lib:
             printf("In line %d Parse error!", stroke_count);
             return 1;
         }
-        stroke_count++;
+        if (strcmp(garbage, "") != 0) {
+            fclose(pfile);
+            printf("In line %d Invalid extra arguments!", stroke_count);
+            return 1;
+        }
         for (int i = 0; command_name[i] != '\0'; i++) {
             command_name[i] = (char)toupper(command_name[i]);
         }
