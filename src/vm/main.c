@@ -1,6 +1,12 @@
 //Copyright (c) 2026 ByteCompilier
 //SPDX-License-Identifier: MIT
 
+/*
+ * TODO list!
+ * Fix invalid arguments like MOV a b c d
+ * Fix arg1[0] to strcmp and arg3[0] to strcmp
+ * Fix bags
+ */
 
 #include <stdio.h>//include stdio.h library
 #include <string.h> // include string.h library
@@ -25,7 +31,13 @@
 #define ARG2 50//our command second argument
 #define ARG3 50
 #define STACK_SIZE 10000
-#define ARG_SIZE 50 
+#define ARG_SIZE 50
+
+#define NAME_VERSION "RC"
+#define MAJOR_VERSION 1
+#define MINOR_VERSION 0
+#define GROUP_VERSION "RC 1.0"
+
 
 static int ignore_iniparser_errors(const char *format, ...) {
     (void) format;
