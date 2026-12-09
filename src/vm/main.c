@@ -357,7 +357,7 @@ no_lib:
             } else {
                 char *endptr;
                 unsigned int put = (unsigned int) strtoul(arg1, &endptr, 10);
-                if (endptr == arg1 || *endptr != '\0') {
+                if (errno == ERANGE || endptr == arg1 || *endptr != '\0') {
                     fclose(pfile);
                     printf("In line %d Conversation failed!", stroke_count);
                     return 1;
@@ -765,7 +765,7 @@ no_lib:
                 } else {
                     char *endptr;
                     int64_t put = (long long) strtoll(arg1, &endptr, 10);
-                    if (endptr == arg1 || *endptr != '\0') {
+                    if (errno == ERANGE || endptr == arg1 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -1602,7 +1602,7 @@ no_lib:
                 } else {
                     char *endptr;
                     int64_t put = (long long) strtoll(arg1, &endptr, 10);
-                    if (endptr == arg1 || *endptr != '\0') {
+                    if (errno == ERANGE || endptr == arg1 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -1881,7 +1881,7 @@ no_lib:
                 } else {
                     char *endptr;
                     int64_t put = (long long) strtoll(arg1, &endptr, 10);
-                    if (endptr == arg1 || *endptr != '\0') {
+                    if (errno == ERANGE || endptr == arg1 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -2160,7 +2160,7 @@ no_lib:
                 } else {
                     char *endptr;
                     int64_t put = (long long) strtoll(arg1, &endptr, 10);
-                    if (endptr == arg1 || *endptr != '\0') {
+                    if (errno == ERANGE || endptr == arg1 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -2520,7 +2520,7 @@ no_lib:
                 }
                 char *endptr_t;
                 int64_t put = strtoll(arg2, &endptr_t, 10);
-                if (endptr_t == arg2 || *endptr_t != '\0') {
+                if (errno == ERANGE || endptr_t == arg2 || *endptr_t != '\0') {
                     fclose(pfile);
                     printf("In line %d Conversation failed!", stroke_count);
                     return 1;
@@ -2730,7 +2730,7 @@ no_lib:
                 volume = (float) registres[4] / 10;
             } else {
                 volume = (float) (strtof(arg1, &endptr)) / 10;
-                if (endptr == arg1 || *endptr != '\0' || !isfinite(volume)) {
+                if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || !isfinite(volume)) {
                     printf("In line %d Argument error: %s\n", stroke_count, arg1);
                     return 1;
                 }
@@ -2803,7 +2803,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999 || index >= counter) {
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || index < 0 || index > 999 || index >= counter) {
                 printf("In line %d Invalid index!", stroke_count);
                 fclose(pfile);
                 return 1;
@@ -2828,7 +2828,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -2853,7 +2853,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -2870,7 +2870,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -2895,7 +2895,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -2920,7 +2920,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -2945,7 +2945,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -2971,7 +2971,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || index < 0 || index > 999) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -2997,7 +2997,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3012,7 +3012,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3027,7 +3027,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3042,7 +3042,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3062,7 +3062,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3082,7 +3082,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3102,7 +3102,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3110,7 +3110,7 @@ no_lib:
             }
             char *endptr_t;
             float ind = strtof(arg2, &endptr_t);
-            if (endptr_t == arg2 || *endptr_t != '\0' || ind < 0.0f || ind > 1.0f || !isfinite(ind)) {
+            if (errno == ERANGE || endptr_t == arg2 || *endptr_t != '\0' || ind < 0.0f || ind > 1.0f || !isfinite(ind)) {
                 fclose(pfile);
                 printf("In line %d Invalid sound volume!", stroke_count);
                 return 1;
@@ -3124,7 +3124,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3132,7 +3132,7 @@ no_lib:
             }
             char *endptr_t;
             float ind = strtof(arg2, &endptr_t);
-            if (endptr_t == arg2 || *endptr_t != '\0' ||
+            if (errno == ERANGE || endptr_t == arg2 || *endptr_t != '\0' ||
                 ind < 0.0f || !isfinite(ind)) {
                 fclose(pfile);
                 printf("In line %d Invalid sound pitch!", stroke_count);
@@ -3147,7 +3147,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= sound_counter) {
                 fclose(pfile);
                 printf("In line %d Invalid sound index!", stroke_count);
@@ -3155,7 +3155,7 @@ no_lib:
             }
             char *endptr_t;
             float ind = strtof(arg2, &endptr_t);
-            if (endptr_t == arg2 || *endptr_t != '\0' ||
+            if (errno == ERANGE || endptr_t == arg2 || *endptr_t != '\0' ||
                 ind < -1.0f || ind > 1.0f || !isfinite(ind)) {
                 fclose(pfile);
                 printf("In line %d Invalid sound pan!", stroke_count);
@@ -3170,7 +3170,7 @@ no_lib:
             }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= counter) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
@@ -3178,7 +3178,7 @@ no_lib:
             }
             char *endptr_t;
             int ind = strtol(arg2, &endptr_t, 10);
-            if (endptr_t == arg2 || *endptr_t != '\0' || ind < 0 || ind > INT_MAX) {
+            if (errno == ERANGE || endptr_t == arg2 || *endptr_t != '\0' || ind < 0 || ind > INT_MAX) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -3194,7 +3194,7 @@ no_lib:
         } else if (strcmp(command_name, "AUDIO_WAVE_FORMAT") == 0 && audio_mod) {
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
-            if (endptr == arg1 || *endptr != '\0' ||
+            if (errno == ERANGE || endptr == arg1 || *endptr != '\0' ||
                 index < 0 || index >= counter) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
@@ -3202,7 +3202,7 @@ no_lib:
             }
             char *endptr_t;
             int ind = strtol(arg2, &endptr_t, 10);
-            if (endptr_t == arg2 || *endptr_t != '\0' || ind <= 0) {
+            if (errno == ERANGE || endptr_t == arg2 || *endptr_t != '\0' || ind <= 0) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -4537,7 +4537,7 @@ no_lib:
             } else {
                 char *endptr;
                 int64_t put = (long long) strtoll(arg1, &endptr, 10);
-                if (endptr == arg1 || *endptr != '\0' || put > INT64_MAX || put < INT64_MIN) {
+                if (errno == ERANGE || endptr == arg1 || *endptr != '\0' || put > INT64_MAX || put < INT64_MIN) {
                     fclose(pfile);
                     printf("In line %d Unknown number!", stroke_count);
                     return 1;
