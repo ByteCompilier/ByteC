@@ -2785,6 +2785,11 @@ no_lib:
             }
             sound_counter++;
         } else if (strcmp(command_name, "AUDIO_LOAD_SOUND_FROM_WAVE") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             int index = strtol(arg1, &endptr, 10);
             if (endptr == arg1 || *endptr != '\0' || index < 0 || index > 999 || index >= counter) {
