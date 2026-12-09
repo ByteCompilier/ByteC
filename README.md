@@ -4,7 +4,9 @@
   <img src="assets/bytec-rc2-coming-soon.svg" alt="ByteC Release Candidate 2 — Coming Soon" width="100%">
 </div>
 
-> **Coming soon:** ByteC Release Candidate 2.\n\nByteC is a lightweight low-level programming language that emulates a custom virtual 64-bit processor. The entire toolchain (compiler, interpreter, installer, and uninstaller) is written in pure C11 for maximum performance and zero dependencies.
+> **Coming soon:** ByteC Release Candidate 2.
+
+ByteC is a lightweight low-level programming language that emulates a custom virtual 64-bit processor. The entire toolchain (compiler, interpreter, installer, and uninstaller) is written in pure C11 for maximum performance and zero dependencies.
 
 ## 💻 Architecture & Specifications
 Since ByteC emulates an 64-bit architecture, it operates with strict hardware-like constraints:
