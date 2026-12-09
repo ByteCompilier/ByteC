@@ -18,7 +18,6 @@
 #include <math.h>
 #include <limits.h>
 #include <stddef.h>
-#include <signal.h>
 
 #include "../../third_party/iniparser/iniparser.h"
 #include "../preprocessor/preprocessor.h"
@@ -221,6 +220,11 @@ no_lib:
         /*                       module (memory)                          */
 
         if (strcmp(command_name, "MOV") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "a") == 0) {
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
@@ -337,6 +341,11 @@ no_lib:
         /*                   Module (random)                     */
 
         else if (strcmp(command_name, "__SYSCALL__->SETRANDOM") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "default") == 0) {
                 srand((unsigned int)time(NULL));
             } else {
@@ -350,6 +359,11 @@ no_lib:
                 srand((unsigned int) put);
             }
         } else if (strcmp(command_name, "__SYSCALL__->RANDOM") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             int64_t put_t = 0;
             int64_t put = 0;
             if (strcmp(arg1, "a") == 0) {
@@ -511,6 +525,11 @@ no_lib:
         /*               Module (compare)                  */
 
         else if (strcmp(command_name, "CMP") == 0) {
+            if (strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg2, "==") == 0) {
                 if (strcmp(arg1, "a") == 0) {
                     if (strcmp(arg3, "a") == 0) {
@@ -2187,6 +2206,11 @@ no_lib:
                 }
             }
         } else if (strcmp(command_name, "JIF") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (code_if == 0) {
                 rewind(pfile);
                 while (1) {
@@ -2220,6 +2244,11 @@ no_lib:
             exitg:;
             }
         } else if (strcmp(command_name, "JIT") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (code_if == 1) {
                 rewind(pfile);
                 while (1) {
@@ -2257,6 +2286,11 @@ no_lib:
         /*                Module (labels and jumps)         */
 
         else if (strcmp(command_name, "JMP") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             rewind(pfile);
             while (1) {
                 int x = '\0';
@@ -2292,6 +2326,11 @@ no_lib:
         /*            Module (functions)       */
 
         else if (strcmp(command_name, "CALL") == 0) {
+            if (strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown argument!", stroke_count);
+                return 1;
+            }
             stack_pointer++;
             if (stack_pointer >= 10000 || stack_pointer < 0) {
                 fclose(pfile);
@@ -2522,6 +2561,11 @@ no_lib:
             }
         labelg:;
         } else if (strcmp(command_name, "ARG") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (stack_pointer < 0 || stack_pointer >= 10000) {
                 fclose(pfile);
                 printf("In line %d Invalid stack pointer!\n", stroke_count);
@@ -2583,6 +2627,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "RET") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (stack_pointer < 0 || stack_pointer >= 10000) {
                 fclose(pfile);
                 printf("VM error: invalid stack_pointer: %d\n", stack_pointer);
@@ -2624,6 +2673,11 @@ no_lib:
         /*           Module (audio)                  */
 
         else if (strcmp(command_name, "AUDIO_INIT") == 0 && audio_mod) {
+            if (strcmp(arg1, "") != 0 || strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             SetTraceLogLevel(LOG_NONE);
             InitAudioDevice();
             SetMasterVolume(1.0f);
@@ -2633,6 +2687,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "AUDIO_CLOSE") == 0 && audio_mod) {
+            if (strcmp(arg1, "") != 0 || strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             CloseAudioDevice();
 
             if (IsAudioDeviceReady()) {
@@ -2641,6 +2700,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "AUDIO_VOLUME") == 0 && audio_mod) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char *endptr;
             float volume = 0.0f;
             if (strcmp(arg1, "a") == 0) {
@@ -2656,7 +2720,7 @@ no_lib:
             } else {
                 volume = (float) (strtof(arg1, &endptr)) / 10;
                 if (endptr == arg1 || *endptr != '\0' || !isfinite(volume)) {
-                    printf("Argument error: %s\n", arg1);
+                    printf("In line %d Argument error: %s\n", stroke_count, arg1);
                     return 1;
                 }
             }
@@ -2667,10 +2731,25 @@ no_lib:
             }
             SetMasterVolume(volume);
         } else if (strcmp(command_name, "AUDIO_READY") == 0 && audio_mod) {
+            if (strcmp(arg1, "") != 0 || strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             registres[0] = IsAudioDeviceReady() ? 1 : 0;
         } else if (strcmp(command_name, "AUDIO_GET_VOLUME") == 0 && audio_mod) {
+            if (strcmp(arg1, "") != 0 || strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             registres[0] = (int64_t) (GetMasterVolume() * 10.0f);
         } else if (strcmp(command_name, "AUDIO_LOAD_WAVE") == 0 && audio_mod) {
+            if (strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             char final[1000] = "";
             snprintf(final, sizeof(final), "%s%s%s", arg1, arg2, arg3);
             if (counter > 999) {
@@ -3046,6 +3125,11 @@ no_lib:
         /*                      Module (arithmetics operations)                        */
 
         else if (strcmp(command_name, "ADD") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "a") == 0) {
                     registres[0] += registres[0];
@@ -3158,6 +3242,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "MUL") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "a") == 0) {
                     registres[0] *= registres[0];
@@ -3270,6 +3359,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "SUB") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "a") == 0) {
                     registres[0] -= registres[0];
@@ -3382,6 +3476,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "DIV") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
@@ -3769,6 +3868,11 @@ no_lib:
                 return 1;
             }
         } else if (strcmp(command_name, "MOD") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg1, "a") == 0) {
                 if (strcmp(arg2, "a") == 0) {
                     if (registres[0] == 0) {
