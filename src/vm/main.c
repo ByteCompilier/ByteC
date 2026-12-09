@@ -4583,6 +4583,7 @@ no_lib:
         command_name[0] = '\0';
         command[0] = '\0';
         arg4[0] = '\0';
+        garbage[0] = '\0';
     }
     fclose(pfile);
     pfile = NULL;
