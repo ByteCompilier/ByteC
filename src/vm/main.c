@@ -4,7 +4,9 @@
 
 
 // TODO: Fix arg3[0] to strcmp
-// TODO: Fix bags
+// TODO: Fix parser
+// TODO: Run tests
+// TODO: Make documentation
 
 
 #include <stdio.h>//include stdio.h library
