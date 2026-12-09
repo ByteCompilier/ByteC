@@ -5,7 +5,11 @@
 
 // TODO: Run tests
 // TODO: Make documentation
-// TODO: Conversation add errno == ERANGE
+// TODO: In command fix
+// TODO: Call command fix
+// TODO: Ftell and fseek error catch in call and ret commands
+// TODO: ADD, SUB, MUL owerflow fix for RC 3
+
 
 
 #include <stdio.h>//include stdio.h library
@@ -18,6 +22,7 @@
 #include <math.h>
 #include <limits.h>
 #include <stddef.h>
+#include <errno.h>
 
 #include "../../third_party/iniparser/iniparser.h"
 #include "../preprocessor/preprocessor.h"
