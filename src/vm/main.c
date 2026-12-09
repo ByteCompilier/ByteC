@@ -571,7 +571,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -616,7 +616,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -661,7 +661,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -706,7 +706,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -751,7 +751,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1082,7 +1082,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put_r = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1219,7 +1219,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1361,7 +1361,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put_r = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1408,7 +1408,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1453,7 +1453,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1498,7 +1498,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1543,7 +1543,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1588,7 +1588,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1687,7 +1687,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1732,7 +1732,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1777,7 +1777,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1822,7 +1822,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1867,7 +1867,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -1966,7 +1966,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -2011,7 +2011,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -2056,7 +2056,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -2101,7 +2101,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -2146,7 +2146,7 @@ no_lib:
                     } else {
                         char *endptr;
                         int64_t put = (long long) strtoll(arg3, &endptr, 10);
-                        if (endptr == arg3 || *endptr != '\0') {
+                        if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                             fclose(pfile);
                             printf("In line %d Conversation failed!", stroke_count);
                             return 1;
@@ -2511,7 +2511,7 @@ no_lib:
                 } else {
                     char *endptr;
                     int64_t put_tr = strtoll(arg3, &endptr, 10);
-                    if (endptr == arg3 || *endptr != '\0') {
+                    if (errno == ERANGE || endptr == arg3 || *endptr != '\0') {
                         fclose(pfile);
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
@@ -3185,7 +3185,7 @@ no_lib:
             }
             char *ptr;
             int ind_t = strtol(arg3, &ptr, 10);
-            if (ptr == arg3 || *ptr != '\0' || ind_t <= ind || ind_t > INT_MAX) {
+            if (errno == ERANGE || ptr == arg3 || *ptr != '\0' || ind_t <= ind || ind_t > INT_MAX) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
@@ -3209,7 +3209,7 @@ no_lib:
             }
             char *ptr;
             int ind_t = strtol(arg3, &ptr, 10);
-            if (ptr == arg3 || *ptr != '\0' || ind_t <= 0) {
+            if (errno == ERANGE || ptr == arg3 || *ptr != '\0' || ind_t <= 0) {
                 fclose(pfile);
                 printf("In line %d Invalid index!", stroke_count);
                 return 1;
