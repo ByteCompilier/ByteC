@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">ByteC Release Candidate 2 — Coming Soon</title>
+<desc id="desc">An animated announcement for the upcoming ByteC Release Candidate 2.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071329"/><stop offset=".55" stop-color="#111044"/><stop offset="1" stop-color="#250b3e"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67f4ff"/><stop offset="1" stop-color="#2487ff"/></linearGradient>
+  <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff9b24"/><stop offset=".5" stop-color="#ffe35a"/><stop offset="1" stop-color="#ff6a24"/></linearGradient>
+  <radialGradient id="planet"><stop stop-color="#245a9e"/><stop offset="1" stop-color="#101038"/></radialGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<rect width="1200" height="500" rx="28" fill="url(#bg)"/>
+<g opacity=".45" fill="#79eaff">
+  <circle cx="72" cy="65" r="2"><animate attributeName="opacity" values=".15;1;.15" dur="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="180" cy="390" r="2"><animate attributeName="opacity" values="1;.2;1" dur="3.1s" repeatCount="indefinite"/></circle>
+  <circle cx="410" cy="75" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></circle>
+  <circle cx="790" cy="62" r="2"><animate attributeName="opacity" values="1;.2;1" dur="2.8s" repeatCount="indefinite"/></circle>
+  <circle cx="1080" cy="120" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2.2s" repeatCount="indefinite"/></circle>
+  <circle cx="1040" cy="420" r="2"><animate attributeName="opacity" values="1;.2;1" dur="3s" repeatCount="indefinite"/></circle>
+  <circle cx="650" cy="440" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2.5s" repeatCount="indefinite"/></circle>
+</g>
+<circle cx="930" cy="235" r="175" fill="url(#planet)" opacity=".8"/>
+<circle cx="930" cy="235" r="178" fill="none" stroke="#4b7cff" stroke-width="2" opacity=".55"/>
+<ellipse cx="930" cy="235" rx="230" ry="64" fill="none" stroke="#7a48ff" stroke-width="2" opacity=".45" transform="rotate(-24 930 235)"/>
+<path d="M0 420 Q250 350 490 420 T1200 400 V500 H0Z" fill="#07101f" opacity=".85"/>
+<path d="M0 420 H1200" stroke="#16d9ff" stroke-width="2" opacity=".5" filter="url(#glow)"/>
+<g fill="none" stroke="#19bfff" opacity=".25"><path d="M0 110 H220 L260 150 H420"/><path d="M1200 90 H1030 L980 140 H900"/><path d="M0 310 H160 L205 265 H320"/><path d="M1200 330 H1080 L1030 380 H940"/></g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+  <text x="430" y="94" font-size="26" font-weight="700" letter-spacing="8" fill="#67edff" filter="url(#glow)">BYTEC • PROGRAMMING LANGUAGE</text>
+  <text x="430" y="190" font-size="86" font-weight="900" letter-spacing="2" fill="#f3f8ff" filter="url(#glow)">RC2</text>
+  <text x="430" y="238" font-size="24" font-weight="700" letter-spacing="5" fill="#8acbff">RELEASE CANDIDATE 2</text>
+  <rect x="105" y="270" width="650" height="105" rx="16" fill="#ffad2c" opacity=".12"/>
+  <rect x="105" y="270" width="650" height="105" rx="16" fill="none" stroke="url(#hot)" stroke-width="3" filter="url(#glow)">
+    <animate attributeName="stroke-opacity" values=".45;1;.45" dur="1.6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="430" y="344" font-size="66" font-weight="900" letter-spacing="2" fill="url(#hot)" filter="url(#glow)">COMING SOON</text>
+  <text x="430" y="420" font-size="23" fill="#d6eaff" letter-spacing="2">BYTEC RELEASE CANDIDATE 2 IS COMING SOON.</text>
+</g>
+<g transform="translate(930 205)" filter="url(#glow)">
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 8;0 -8;0 8" dur="2.4s" repeatCount="indefinite"/>
+    <path d="M0 -115 C-48 -65 -48 5 -35 50 L0 75 L35 50 C48 5 48 -65 0 -115Z" fill="#d9f8ff" stroke="#4de7ff" stroke-width="4"/>
+    <path d="M-27 34 L-65 75 L-32 70 L-15 50 M27 34 L65 75 L32 70 L15 50" fill="#536cff" stroke="#69dfff" stroke-width="3"/>
+    <circle cx="0" cy="-20" r="22" fill="#12295b" stroke="#25dfff" stroke-width="4"/>
+    <text x="0" y="-13" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#8efaff">&lt;/&gt;</text>
+    <path d="M-17 72 L0 118 L17 72Z" fill="#ff9b35">
+      <animate attributeName="d" values="M-17 72 L0 118 L17 72Z;M-17 72 L0 145 L17 72Z;M-17 72 L0 118 L17 72Z" dur=".45s" repeatCount="indefinite"/>
+    </path>
+    <path d="M-8 75 L0 105 L8 75Z" fill="#fff4a8" opacity=".9"/>
+  </g>
+</g>
+<g transform="translate(840 425)">
+  <rect x="0" y="0" width="300" height="46" rx="23" fill="#061c36" stroke="#20dcff" stroke-width="2"/>
+  <text x="150" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="800" letter-spacing="3" fill="#6ff7ff">COMING SOON</text>
+  <circle cx="22" cy="23" r="5" fill="#ffbd4b"><animate attributeName="opacity" values=".2;1;.2" dur="1s" repeatCount="indefinite"/></circle>
+  <circle cx="278" cy="23" r="5" fill="#ffbd4b"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>
+</g>
+</svg>
