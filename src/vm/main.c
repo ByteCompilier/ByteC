@@ -7,6 +7,7 @@
 // TODO: Fix parser
 // TODO: Run tests
 // TODO: Make documentation
+// TODO: Conversation add errno == ERANGE
 
 
 #include <stdio.h>//include stdio.h library
@@ -34,9 +35,10 @@
 #define ARG_SIZE 50
 
 #define NAME_VERSION "RC"
-#define MAJOR_VERSION 1
+#define MAJOR_VERSION 2
 #define MINOR_VERSION 0
-#define GROUP_VERSION "RC 1.0"
+#define PATCH_VERSION 0
+#define GROUP_VERSION "RC 2.0"
 
 
 static int ignore_iniparser_errors(const char *format, ...) {
@@ -812,31 +814,31 @@ no_lib:
                 }
             } else if (strcmp(arg2, "<") == 0) {
                 if (strcmp(arg1, "a") == 0) {
-                    if (arg3[0] == 'a') {
+                    if (strcmp(arg3, "a") == 0) {
                         if (registres[0] < registres[0]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'b') {
+                    } else if (strcmp(arg3, "b") == 0) {
                         if (registres[0] < registres[1]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'c') {
+                    } else if (strcmp(arg3, "c") == 0) {
                         if (registres[0] < registres[2]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'd') {
+                    } else if (strcmp(arg3, "d") == 0) {
                         if (registres[0] < registres[3]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'e') {
+                    } else if (strcmp(arg3, "e") == 0) {
                         if (registres[0] < registres[4]) {
                             code_if = 1;
                         } else {
@@ -857,31 +859,31 @@ no_lib:
                         }
                     }
                 } else if (strcmp(arg1, "b") == 0) {
-                    if (arg3[0] == 'a') {
+                    if (strcmp(arg3, "a") == 0) {
                         if (registres[1] < registres[0]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'b') {
+                    } else if (strcmp(arg3, "b") == 0) {
                         if (registres[1] < registres[1]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'c') {
+                    } else if (strcmp(arg3, "c") == 0) {
                         if (registres[1] < registres[2]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'd') {
+                    } else if (strcmp(arg3, "d") == 0) {
                         if (registres[1] < registres[3]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'e') {
+                    } else if (strcmp(arg3, "e") == 0) {
                         if (registres[1] < registres[4]) {
                             code_if = 1;
                         } else {
@@ -902,31 +904,31 @@ no_lib:
                         }
                     }
                 } else if (strcmp(arg1, "c") == 0) {
-                    if (arg3[0] == 'a') {
+                    if (strcmp(arg3, "a") == 0) {
                         if (registres[2] < registres[0]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'b') {
+                    } else if (strcmp(arg3, "b") == 0) {
                         if (registres[2] < registres[1]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'c') {
+                    } else if (strcmp(arg3, "c") == 0) {
                         if (registres[2] < registres[2]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'd') {
+                    } else if (strcmp(arg3, "d") == 0) {
                         if (registres[2] < registres[3]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'e') {
+                    } else if (strcmp(arg3, "e") == 0) {
                         if (registres[2] < registres[4]) {
                             code_if = 1;
                         } else {
@@ -947,31 +949,31 @@ no_lib:
                         }
                     }
                 } else if (strcmp(arg1, "d") == 0) {
-                    if (arg3[0] == 'a') {
+                    if (strcmp(arg3, "a") == 0) {
                         if (registres[3] < registres[0]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'b') {
+                    } else if (strcmp(arg3, "b") == 0) {
                         if (registres[3] < registres[1]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'c') {
+                    } else if (strcmp(arg3, "c") == 0) {
                         if (registres[3] < registres[2]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'd') {
+                    } else if (strcmp(arg3, "d") == 0) {
                         if (registres[3] < registres[3]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'e') {
+                    } else if (strcmp(arg3, "e") == 0) {
                         if (registres[3] < registres[4]) {
                             code_if = 1;
                         } else {
@@ -992,31 +994,31 @@ no_lib:
                         }
                     }
                 } else if (strcmp(arg1, "e") == 0) {
-                    if (arg3[0] == 'a') {
+                    if (strcmp(arg3, "a") == 0) {
                         if (registres[4] < registres[0]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'b') {
+                    } else if (strcmp(arg3, "b") == 0) {
                         if (registres[4] < registres[1]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'c') {
+                    } else if (strcmp(arg3, "c") == 0) {
                         if (registres[4] < registres[2]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'd') {
+                    } else if (strcmp(arg3, "d") == 0) {
                         if (registres[4] < registres[3]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'e') {
+                    } else if (strcmp(arg3, "e") == 0) {
                         if (registres[4] < registres[4]) {
                             code_if = 1;
                         } else {
@@ -1044,31 +1046,31 @@ no_lib:
                         printf("In line %d Conversation failed!", stroke_count);
                         return 1;
                     }
-                    if (arg3[0] == 'a') {
+                    if (strcmp(arg3, "a") == 0) {
                         if (put < registres[0]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'b') {
+                    } else if (strcmp(arg3, "b") == 0) {
                         if (put < registres[1]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'c') {
+                    } else if (strcmp(arg3, "c") == 0) {
                         if (put < registres[2]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'd') {
+                    } else if (strcmp(arg3, "d") == 0) {
                         if (put < registres[3]) {
                             code_if = 1;
                         } else {
                             code_if = 0;
                         }
-                    } else if (arg3[0] == 'e') {
+                    } else if (strcmp(arg3, "e") == 0) {
                         if (put < registres[4]) {
                             code_if = 1;
                         } else {
