@@ -1,4 +1,4 @@
-BYTEC_EXE RCDATA "C:\\users\\1\\ClionProjects\\ByteC\\cmake-build-debug\\bytec.exe"
-STD_MATH RCDATA "C:\\users\\1\\ClionProjects\\ByteC\\STD\\math.bytec"
-STD_RANDOM RCDATA "C:\\users\\1\\ClionProjects\\ByteC\\STD\\random.bytec"
-BPM_EXE RCDATA "C:\\users\\1\\ClionProjects\\ByteC\\cmake-build-debug\\bpm.exe"
+BYTEC_EXE RCDATA "C:\\users\\1\\ClionProjects\\ByteC\\cmake-build-debug\\bytec.exe" // Your ByteC program path
+STD_MATH RCDATA "C:\\users\\1\\ClionProjects\\ByteC\\STD\\math.bytec" // Your standart math library path
+STD_RANDOM RCDATA "C:\\users\\1\\ClionProjects\\ByteC\\STD\\random.bytec" // Your standart random library path
+BPM_EXE RCDATA "C:\\users\\1\\ClionProjects\\ByteC\\cmake-build-debug\\bpm.exe" // Your BPM package manager path
