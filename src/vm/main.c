@@ -23,6 +23,7 @@
 #include <limits.h>
 #include <stddef.h>
 #include <errno.h>
+#include <inttypes.h>
 
 #include "../../third_party/iniparser/iniparser.h"
 #include "../preprocessor/preprocessor.h"
@@ -4494,7 +4495,7 @@ no_lib:
                 return 1;
             }
             int64_t number = 0;
-            int result = scanf("%lld", &number);
+            int result = scanf("%" SCNd64, &number);
             if (result == EOF || result == 0) {
                 fclose(pfile);
                 printf("In line %d scanf failure!", stroke_count);
@@ -4523,19 +4524,19 @@ no_lib:
             }
             if (strcmp(arg1, "a") == 0) {
                 int64_t put = (long long) registres[0];
-                printf("%lld\n", (long long) put);
+                printf("%" PRId64 "\n", (long long) put);
             } else if (strcmp(arg1, "b") == 0) {
                 int64_t put = (long long) registres[1];
-                printf("%lld\n", (long long) put);
+                printf("%" PRId64 "\n", (long long) put);
             } else if (strcmp(arg1, "c") == 0) {
                 int64_t put = (long long) registres[2];
-                printf("%lld\n", (long long) put);
+                printf("%" PRId64 "\n", (long long) put);
             } else if (strcmp(arg1, "d") == 0) {
                 int64_t put = (long long) registres[3];
-                printf("%lld\n", (long long) put);
+                printf("%" PRId64 "\n", (long long) put);
             } else if (strcmp(arg1, "e") == 0) {
                 int64_t put = (long long) registres[4];
-                printf("%lld\n", (long long) put);
+                printf("%" PRId64 "\n", (long long) put);
             } else if (strcmp(arg1, "ZS") == 0) {
                 int8_t put = (int8_t) code_if;
                 printf("%d\n", (int8_t) put);
@@ -4547,7 +4548,7 @@ no_lib:
                     printf("In line %d Unknown number!", stroke_count);
                     return 1;
                 }
-                printf("%lld\n", (long long) put);
+                printf("%" PRId64 "\n", (long long) put);
             }
         } else if (strcmp(command_name, "PRINTSTR") == 0) {
             char final[10000];
