@@ -1,11 +1,12 @@
-# ByteC 1.0 RC1
+# ByteC 2.0 RC2
 
 ## Release Notes
 
 ### Bug Fixes
 
-- Fixed conversion bugs, including issues involving expressions such as `int put = atoll(arg2);`.
-- Fixed error codes returned by commands.
-- Fixed file descriptor leaks and memory leaks.
+- Fixed `arg1[0]` and `arg3[0]` string comparisons using `strcmp`.
+- Fixed `errno == ERANGE` handling in `strto...` functions.
+- Improved error messages.
+- Fixed return value checking for `fseek`.
 
-**ByteC 1.0 Release Candidate 1 is here!**
+**ByteC 2.0 Release Candidate 2 is here!**
