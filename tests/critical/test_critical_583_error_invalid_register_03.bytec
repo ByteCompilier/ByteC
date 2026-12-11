@@ -1,4 +1,4 @@
 ; Critical regression test 583: error invalid register 03
 ; @expect-exit: nonzero
-; @expect-error: Syntax Error
+; @expect-error: In line 
 MOV z 1

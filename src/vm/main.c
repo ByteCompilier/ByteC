@@ -2,13 +2,8 @@
 //SPDX-License-Identifier: MIT
 
 
-
-// TODO: Run tests
-// TODO: Make documentation
-// TODO: In command fix
-// TODO: Call command fix
-// TODO: Ftell and fseek error catch in call and ret commands
-// TODO: ADD, SUB, MUL owerflow fix for RC 3
+// // TODO: Check error texts
+// // TODO: ADD, SUB, MUL owerflow fix for RC 3
 
 
 
@@ -64,13 +59,13 @@ int main(int argc, char *argv[]) {
         config = true;
         char conf_file[1000] = "";
         if (strlen(argv[2]) > sizeof(conf_file) - 1) {
-            printf("Conf error!");
+            printf("Configuration error!\n");
             return 1;
         }
         strcpy(conf_file, argv[2]);
         dictionary *ini = iniparser_load(conf_file);
         if (ini == NULL) {
-            printf("Config read failed!");
+            printf("Configuration read failed!\n");
             return 1;
         }
 
@@ -85,18 +80,18 @@ int main(int argc, char *argv[]) {
         int result_s = 0;
         if (preprocess) { result_s = preprocess_file(array); }
         if (result_s == 1) {
-            printf("Error");
+            printf("Preprocess error!\n");
             return 1;
         }
         const char *array_s_s = iniparser_getstring(ini, "run:file", NULL);
         if (array_s_s == NULL) {
-            printf("Conf error!");
+            printf("Configuration error!\n");
             return 1;
         }
         int n = snprintf(filename_for, sizeof(filename_for), "%s", array_s_s);
         if (n < 0 || (size_t)n >= sizeof(filename_for)) {
             iniparser_freedict(ini);
-            printf("Conf error!");
+            printf("Configuration error!\n");
             return 1;
         }
         custom_build = true;
@@ -142,7 +137,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version Public Candidate release 1!\n");
+        printf("Version Release Candidate 2!\n");
         return 0;
     }
     if (argc < 2) {
@@ -188,7 +183,7 @@ no_lib:
     FILE *pfile = fopen(filename, "r"); //opens file in read mode
     if (pfile == NULL) {
         //if file dont opened we return 1
-        printf("Error opening file\n"); //printing error
+        printf("Error opening file!\n"); //printing error
         return 1;
     }
     //if file opened successfully
@@ -206,6 +201,7 @@ no_lib:
             arg2[0] = '\0';
             arg3[0] = '\0';
             arg4[0] = '\0';
+            garbage[0] = '\0';
             continue;
         }
         if (result_t == EOF) {
@@ -344,7 +340,7 @@ no_lib:
                 }
             } else {
                 fclose(pfile);
-                printf("In line %d Syntax Error: You can only move a number or another register into a register.\n",
+                printf("In line %d Unknown register!\n",
                        stroke_count);
                 return 1;
             }
@@ -2219,7 +2215,7 @@ no_lib:
             }
             else {
                 fclose(pfile);
-                printf("In line %d unknown operator", stroke_count);
+                printf("In line %d Unknown operator!", stroke_count);
                 return 1;
             }
         } else if (strcmp(command_name, "JIF") == 0) {
@@ -2236,18 +2232,23 @@ no_lib:
                         x = fgetc(pfile);
                         if (x == EOF) {
                             fclose(pfile);
-                            printf("In line %d Label not found!", stroke_count);
+                            printf("In line %d Label not found!\n", stroke_count);
                             return 1;
                         }
                     }
-                    fseek(pfile, 1, SEEK_CUR);
+                    int result = fseek(pfile, 1, SEEK_CUR);
+                    if (result != 0) {
+                        fclose(pfile);
+                        printf("In line %d Fseek error!\n", stroke_count);
+                        return 1;
+                    }
                     for (int i = 0; 1 == 1; i++) {
                         char proverka[100];
                         char *status = 0;
                         status = fgets(proverka, sizeof(proverka), pfile);
                         if (status == NULL) {
                             fclose(pfile);
-                            printf("In line %d Undefined Behavior!", stroke_count);
+                            printf("In line %d Undefined Behavior!\n", stroke_count);
                             return 1;
                         }
                         proverka[strcspn(proverka, "\r\n")] = '\0';
@@ -2278,7 +2279,12 @@ no_lib:
                             return 1;
                         }
                     }
-                    fseek(pfile, 1, SEEK_CUR);
+                    int result = fseek(pfile, 1, SEEK_CUR);
+                    if (result != 0) {
+                        fclose(pfile);
+                        printf("In line %d Fseek error!\n", stroke_count);
+                        return 1;
+                    }
                     for (int i = 0; 1 == 1; i++) {
                         char proverka[100];
                         char *status = 0;
@@ -2319,7 +2325,12 @@ no_lib:
                         return 1;
                     }
                 }
-                fseek(pfile, 1, SEEK_CUR);
+                int result = fseek(pfile, 1, SEEK_CUR);
+                if (result != 0) {
+                    fclose(pfile);
+                    printf("In line %d Fseek error!", stroke_count);
+                    return 1;
+                }
                 for (int i = 0; 1 == 1; i++) {
                     char proverka[100];
                     char *status = 0;
@@ -2351,13 +2362,13 @@ no_lib:
             stack_pointer++;
             if (stack_pointer >= 10000 || stack_pointer < 0) {
                 fclose(pfile);
-                printf("In line %d function limit!\n", stroke_count);
+                printf("In line %d Function limit!\n", stroke_count);
                 return 1;
             }
             return_stack[stack_pointer] = ftell(pfile);
             if (return_stack[stack_pointer] == -1) {
                 fclose(pfile);
-                printf("In line %d ftell error!", stroke_count);
+                printf("In line %d Ftell error!", stroke_count);
                 return 1;
             }
             if (strcmp(arg2, "") == 0) {
@@ -2554,7 +2565,7 @@ no_lib:
                 int result = fseek(pfile, 1, SEEK_CUR);
                 if (result != 0) {
                     fclose(pfile);
-                    printf("in line %d fseek error!", stroke_count);
+                    printf("in line %d Fseek error!", stroke_count);
                     return 1;
                 }
                 for (int i = 0; 1 == 1; i++) {
