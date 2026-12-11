@@ -4559,7 +4559,7 @@ no_lib:
                     printf("In line %d Unknown number!", stroke_count);
                     return 1;
                 }
-                printf("%" PRId64 "\n", (long long) put);
+                printf("%" PRId64 "\n", put);
             }
         } else if (strcmp(command_name, "PRINTSTR") == 0) {
             char final[10000];
