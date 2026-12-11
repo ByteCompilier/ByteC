@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
-<title id="title">ByteC 2.0 Release Candidate 2 — Released</title>
-<desc id="desc">An animated announcement celebrating the release of ByteC 2.0 Release Candidate 2.</desc>
+<title id="title">ByteC Release Candidate 2 — Released</title>
+<desc id="desc">An animated announcement celebrating the release of ByteC Release Candidate 2.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071329"/><stop offset=".55" stop-color="#111044"/><stop offset="1" stop-color="#250b3e"/></linearGradient>
   <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67f4ff"/><stop offset="1" stop-color="#2487ff"/></linearGradient>
