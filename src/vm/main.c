@@ -4535,19 +4535,19 @@ no_lib:
             }
             if (strcmp(arg1, "a") == 0) {
                 int64_t put = (long long) registres[0];
-                printf("%" PRId64 "\n", (long long) put);
+                printf("%" PRId64 "\n",  put);
             } else if (strcmp(arg1, "b") == 0) {
                 int64_t put = (long long) registres[1];
-                printf("%" PRId64 "\n", (long long) put);
+                printf("%" PRId64 "\n", put);
             } else if (strcmp(arg1, "c") == 0) {
                 int64_t put = (long long) registres[2];
-                printf("%" PRId64 "\n", (long long) put);
+                printf("%" PRId64 "\n", put);
             } else if (strcmp(arg1, "d") == 0) {
                 int64_t put = (long long) registres[3];
-                printf("%" PRId64 "\n", (long long) put);
+                printf("%" PRId64 "\n", put);
             } else if (strcmp(arg1, "e") == 0) {
                 int64_t put = (long long) registres[4];
-                printf("%" PRId64 "\n", (long long) put);
+                printf("%" PRId64 "\n", put);
             } else if (strcmp(arg1, "ZS") == 0) {
                 int8_t put = (int8_t) code_if;
                 printf("%d\n", (int8_t) put);
