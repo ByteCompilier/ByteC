@@ -177,8 +177,6 @@ no_lib:
         filename[0] = '\0';
         strcpy(filename, filename_for);
     }
-    static char modules[STACK_SIZE][1000];
-    short modules_size = -1;
     int64_t registres[5] = {0};
     FILE *pfile = fopen(filename, "r"); //opens file in read mode
     if (pfile == NULL) {
@@ -216,13 +214,6 @@ no_lib:
         }
         for (int i = 0; command_name[i] != '\0'; i++) {
             command_name[i] = (char)toupper(command_name[i]);
-        }
-        if (!audio_mod) {
-            for (int i = 0; i < 10000; i++) {
-                if (strcmp(modules[i], "audio") == 0) {
-                    audio_mod = true;
-                }
-            }
         }
 
         /*                       module (memory)                          */
@@ -4575,13 +4566,14 @@ no_lib:
                 printf("In line %d Unknown arguments!", stroke_count);
                 return 1;
             }
-            modules_size++;
-            if (modules_size >= 10000) {
+            if (strcmp(arg1, "audio") == 0) {
+                audio_mod = true;
+            }
+            else {
                 fclose(pfile);
-                printf("In line %d Module error!", stroke_count);
+                printf("In line %d Unknown module!\n", stroke_count);
                 return 1;
             }
-            strcpy(modules[modules_size], arg1);
         }
 
         /*             Unknown instructions       */
