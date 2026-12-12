@@ -92,6 +92,32 @@ int main(int argc, char *argv[]) {
                 continue;
             }
             DeleteUrlCacheEntryA(url2);
+            iniparser_freedict(ini);
+            HRESULT result_a = URLDownloadToFileA(NULL, url2, "main.zip", 0, NULL);
+            if (FAILED(result_a)) {
+                printf("Code error: 0x%08lX in package %s\n", result_a, url);
+                remove("url");
+                continue;
+            }
+            char final_k_k[1024] = "";
+            snprintf(final_k_k, sizeof(final_k_k), "mkdir .//libs//%s 2>nul",url);
+            int result_t_t_t_t = system(final_k_k);
+            if (result_t_t_t_t != 0) {
+                remove("url");
+                remove("main.zip");
+                printf("Cannot create installation folder!");
+            }
+            printf("Unpacking package %s!\n", url);
+            char array[1024] = "";
+            char comm[1024] = "tar -xf main.zip --strip-components=1 -C \".\\libs\\";
+            snprintf(array, sizeof(array), "%s%s\"", comm, url);
+            int tar_res = system(array);
+            if (tar_res != 0) {
+                printf("Package %s unpacking failed!\n", url);
+                remove("url");
+                remove("main.zip");
+                continue;
+            }
             dictionary *d = iniparser_load(".\\libs\\.parsed_version");
             if (d == NULL) {
                 d = dictionary_new(0);
@@ -106,27 +132,6 @@ int main(int argc, char *argv[]) {
                 fclose(out_fp);
             }
             iniparser_freedict(d);
-            iniparser_freedict(ini);
-            HRESULT result_a = URLDownloadToFileA(NULL, url2, "main.zip", 0, NULL);
-            if (FAILED(result_a)) {
-                printf("Code error: 0x%08lX in package %s\n", result_a, url);
-                remove("url");
-                continue;
-            }
-            char final_k_k[1024] = "";
-            snprintf(final_k_k, sizeof(final_k_k), "mkdir .//libs//%s 2>nul",url);
-            system(final_k_k);
-            printf("Unpacking package %s!\n", url);
-            char array[1024] = "";
-            char comm[1024] = "tar -xf main.zip --strip-components=1 -C \".\\libs\\";
-            snprintf(array, sizeof(array), "%s%s\"", comm, url);
-            int tar_res = system(array);
-            if (tar_res != 0) {
-                printf("Package %s unpacking failed!\n", url);
-                remove("url");
-                remove("main.zip");
-                continue;
-            }
             printf("Removing metafiles!\n");
             remove("url");
             remove("main.zip");
