@@ -226,7 +226,7 @@ no_lib:
             return 1;
         }
         for (int i = 0; command_name[i] != '\0'; i++) {
-            command_name[i] = (char)toupper(command_name[i]);
+            command_name[i] = (char)toupper((unsigned char)command_name[i]);
         }
 
         /*                       module (memory)                          */
