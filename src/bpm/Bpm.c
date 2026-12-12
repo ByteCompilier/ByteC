@@ -100,7 +100,7 @@ int main(int argc, char *argv[]) {
                 continue;
             }
             char final_k_k[1024] = "";
-            snprintf(final_k_k, sizeof(final_k_k), "mkdir .//libs//%s 2>nul",url);
+            snprintf(final_k_k, sizeof(final_k_k), "mkdir \".//libs//%s\" 2>nul",url);
             int result_t_t_t_t = system(final_k_k);
             if (result_t_t_t_t == -1) {
                 remove("url");
