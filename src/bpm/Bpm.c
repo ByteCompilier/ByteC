@@ -114,7 +114,8 @@ int main(int argc, char *argv[]) {
                 continue;
             }
             char final_k_k[1024] = "";
-            snprintf(final_k_k, sizeof(final_k_k), ".//libs//%s",url);
+            snprintf(final_k_k, sizeof(final_k_k), "mkdir .//libs//%s 2>nul",url);
+            system(final_k_k);
             printf("Unpacking package %s!\n", url);
             char array[1024] = "";
             char comm[1024] = "tar -xf main.zip --strip-components=1 -C \".\\libs\\";
