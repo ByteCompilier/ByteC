@@ -34,10 +34,10 @@
 #define ARG_SIZE 50
 
 #define NAME_VERSION "RC"
-#define MAJOR_VERSION 2
+#define MAJOR_VERSION 3
 #define MINOR_VERSION 0
 #define PATCH_VERSION 0
-#define GROUP_VERSION "RC 2.0"
+#define GROUP_VERSION "RC 3"
 
 
 static int ignore_iniparser_errors(const char *format, ...) {
