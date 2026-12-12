@@ -268,13 +268,6 @@ int main(int argc, char *argv[]) {
                     remove("url");
                     continue;
                 }
-                char rmdir[1024] = "";
-                char com_rm[1024] = "rmdir /s /q \".\\libs\\";
-                snprintf(rmdir, sizeof(rmdir), "%s%s\" 2>nul", com_rm, package);
-                system(rmdir);
-                char mkdir_cmd[1024] = "";
-                snprintf(mkdir_cmd, sizeof(mkdir_cmd), "mkdir \".\\libs\\%s\" 2>nul", package);
-                system(mkdir_cmd);
                 DeleteUrlCacheEntryA(parsed_url);
                 HRESULT dl_res = URLDownloadToFileA(NULL, parsed_url, "main.zip", 0, NULL);
                 if (FAILED(dl_res)) {
