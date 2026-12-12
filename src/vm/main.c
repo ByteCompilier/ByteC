@@ -88,7 +88,7 @@ int main(int argc, char *argv[]) {
             printf("Preprocess error!\n");
             return 1;
         }
-        no_pi:
+        no_pi:;
         const char *array_s_s = iniparser_getstring(ini, "run:file", NULL);
         if (array_s_s == NULL) {
             printf("Configuration error!\n");
