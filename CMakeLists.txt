@@ -58,3 +58,7 @@ target_link_libraries(ByteC PRIVATE
         gdi32
         winmm
 )
+
+target_link_libraries(bytec_uninstaller PRIVATE
+        shell32
+)
