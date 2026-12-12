@@ -91,18 +91,6 @@ int main(int argc, char *argv[]) {
                 iniparser_freedict(ini);
                 continue;
             }
-            char to[2048] = "";
-            char dir[6] = "libs\\";
-            snprintf(to, sizeof(to), "%s%s", dir, url);
-            char del_cmd[2070] = "";
-            snprintf(del_cmd, sizeof(del_cmd), "rmdir /s /q \"%s\" 2>nul", to);
-            system(del_cmd);
-            system("mkdir libs 2>nul");
-            char made_dir[1024] = "";
-            char nul[6] = "2>nul";
-            char com[15] = "mkdir \".\\libs\\";
-            snprintf(made_dir, sizeof(made_dir), "%s%s\" %s", com, url, nul);
-            system(made_dir);
             DeleteUrlCacheEntryA(url2);
             dictionary *d = iniparser_load(".\\libs\\.parsed_version");
             if (d == NULL) {
