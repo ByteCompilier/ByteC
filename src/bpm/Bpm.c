@@ -102,7 +102,7 @@ int main(int argc, char *argv[]) {
             char final_k_k[1024] = "";
             snprintf(final_k_k, sizeof(final_k_k), "mkdir .//libs//%s 2>nul",url);
             int result_t_t_t_t = system(final_k_k);
-            if (result_t_t_t_t != 0) {
+            if (result_t_t_t_t == -1) {
                 remove("url");
                 remove("main.zip");
                 printf("Cannot create installation folder!");
@@ -127,10 +127,18 @@ int main(int argc, char *argv[]) {
             iniparser_set(d, "", NULL);
             iniparser_set(d, key, version);
             FILE *out_fp = fopen(".\\libs\\.parsed_version", "w");
-            if (out_fp != NULL) {
-                iniparser_dump_ini(d, out_fp);
-                fclose(out_fp);
+            if (out_fp == NULL) {;
+                iniparser_freedict(d);
+                printf("Cannot create configuration file!");
+                remove("url");
+                remove("main.zip");
+                char final_k_k_k[1024] = "";
+                snprintf(final_k_k_k, sizeof(final_k_k_k), "rmdir /s /q \"%s\"", url);
+                system(final_k_k_k);
+                return 1;
             }
+            iniparser_dump_ini(d, out_fp);
+            fclose(out_fp);
             iniparser_freedict(d);
             printf("Removing metafiles!\n");
             remove("url");
