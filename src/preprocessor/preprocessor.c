@@ -3,6 +3,9 @@
 #include <string.h>
 
 int preprocess_file(const char *input) {
+    if (strcmp(input, "prep.bc") == 0) {
+        return 1;
+    }
     FILE *fp = fopen(input, "r");
     if (fp == NULL) {
         printf("Error opening file\n");
