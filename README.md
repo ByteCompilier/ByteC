@@ -264,9 +264,20 @@ file = prep.bc
 | `preprocess_file` | Enables or disables preprocessing. Defaults to `true` when omitted. |
 | `preprocess_filename` | Input source file passed to the preprocessor. Set this explicitly for the normal preprocessing workflow. |
 
-When preprocessing is enabled, ByteC reads `preprocess_filename` and writes the preprocessed result to `prep.bc`. Set `run:file = prep.bc` so the interpreter executes that generated file.
+For the normal configuration-based workflow, enable preprocessing, set `preprocess_filename` to the source file you want to process, and set `run:file` to `prep.bc`. The preprocessor reads the source file and writes the processed program to `prep.bc`; the interpreter then executes `prep.bc`.
 
-If `preprocess_filename` is omitted while preprocessing is enabled, the current runtime falls back to `run:file` as the preprocessor input. This does **not** change the execution target: ByteC still opens the path specified by `run:file`. For predictable behavior, do not rely on this fallback; specify both paths explicitly. In particular, do not use `prep.bc` as both the fallback input and the preprocessor output.
+For example, if `main.bytec` is the source file:
+
+```ini
+[preprocess]
+preprocess_file = true
+preprocess_filename = main.bytec
+
+[run]
+file = prep.bc
+```
+
+If `preprocess_filename` is omitted while preprocessing is enabled, ByteC uses the path from `run:file` as the preprocessor input. The execution target remains `run:file`, so this fallback is **not** the normal way to run a preprocessed program. To run the generated output, explicitly set `preprocess_filename` to the source file and `run:file` to `prep.bc`.
 
 If `preprocess_file = false`, preprocessing is skipped and `run:file` must point directly to the ByteC source file to execute. In this mode, `preprocess_filename` is ignored.
 
