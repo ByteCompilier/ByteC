@@ -133,7 +133,7 @@ int main(int argc, char *argv[]) {
                 remove("url");
                 remove("main.zip");
                 char final_k_k_k[1024] = "";
-                snprintf(final_k_k_k, sizeof(final_k_k_k), "rmdir /s /q \"%s\"", url);
+                snprintf(final_k_k_k, sizeof(final_k_k_k), "rmdir /s /q \".//libs//%s\"", url);
                 system(final_k_k_k);
                 return 1;
             }
