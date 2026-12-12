@@ -54,6 +54,7 @@ int main(int argc, char *argv[]) {
     const char *array_s;
     bool custom_build = false;
     bool config = false;
+    bool no_preprocess = false;
     char filename_for[1000] = "";
     if (argc >= 3 && strcmp(argv[1], "--conf") == 0) {
         config = true;
@@ -77,16 +78,28 @@ int main(int argc, char *argv[]) {
             preprocess = false;
         }
         const char *array = iniparser_getstring(ini, "preprocess:preprocess_filename", NULL);
+        if (array == NULL && preprocess) {
+            no_preprocess = true;
+            goto no_pi;
+        }
         int result_s = 0;
         if (preprocess) { result_s = preprocess_file(array); }
         if (result_s == 1) {
             printf("Preprocess error!\n");
             return 1;
         }
+        no_pi:
         const char *array_s_s = iniparser_getstring(ini, "run:file", NULL);
         if (array_s_s == NULL) {
             printf("Configuration error!\n");
             return 1;
+        }
+        if (no_preprocess) {
+            int result_y_y = preprocess_file(array_s_s);
+            if (result_y_y == 1) {
+                printf("Preprocess error!\n");
+                return 1;
+            }
         }
         int n = snprintf(filename_for, sizeof(filename_for), "%s", array_s_s);
         if (n < 0 || (size_t)n >= sizeof(filename_for)) {
@@ -105,7 +118,7 @@ int main(int argc, char *argv[]) {
         if (buffer == NULL) {
             free(dup);
             iniparser_freedict(ini);
-            return 0;
+            goto no_lib;
         }
         char final[1024] = "";
         char buff[1024] = "";
