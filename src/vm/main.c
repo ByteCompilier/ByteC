@@ -122,7 +122,7 @@ int main(int argc, char *argv[]) {
         }
         char final[1024] = "";
         char buff[1024] = "";
-        strcpy(buff, buffer);
+        snprintf(buff, sizeof(buff), "%s", buffer);
         snprintf(final, sizeof(final), "bpm install \"%s\"", buff);
         int result_t_t_t = system(final);
         if (result_t_t_t != 0) {
@@ -137,7 +137,7 @@ int main(int argc, char *argv[]) {
             }
             char final_s[1024] = "";
             char buff_s[1024] = "";
-            strcpy(buff_s, buffer);
+            snprintf(buff_s, sizeof(buff_s), "%s", buffer);
             snprintf(final_s, sizeof(final_s), "bpm install \"%s\"", buff_s);
             int result_t_t = system(final_s);
             if (result_t_t != 0) {
@@ -188,7 +188,7 @@ no_lib:
     char filename[1000] = "prep.bc";
     if (custom_build) {
         filename[0] = '\0';
-        strcpy(filename, filename_for);
+        snprintf(filename, sizeof(filename), "%s", filename_for);
     }
     int64_t registres[5] = {0};
     FILE *pfile = fopen(filename, "r"); //opens file in read mode
