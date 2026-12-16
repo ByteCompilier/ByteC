@@ -21,7 +21,7 @@ int preprocess_file(const char *input) {
     char arg2[256] = "";
     char arg3[256] = "";
     char arg4[256] = "";
-    char garbage[999] = "";
+    char garbage[1000] = "";
     FILE *fp_lib = fopen("prep.bc", "w+");
     if (fp_lib == NULL) {
         fclose(fp);
