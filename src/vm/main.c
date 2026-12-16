@@ -150,7 +150,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version Release 1.0.0!\n");
+        printf("Version Release 1.0.1!\n");
         return 0;
     }
     if (argc < 2) {

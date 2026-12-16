@@ -21,7 +21,7 @@ int preprocess_file(const char *input) {
     char arg2[256] = "";
     char arg3[256] = "";
     char arg4[256] = "";
-    char garbage[256] = "";
+    char garbage[999] = "";
     FILE *fp_lib = fopen("prep.bc", "w+");
     if (fp_lib == NULL) {
         fclose(fp);
@@ -31,7 +31,7 @@ int preprocess_file(const char *input) {
     char path[1024] = "";
     while (fgets(buffer, sizeof(buffer), fp) != NULL) {
         parser(buffer, command, arg1, arg2, arg3, arg4, garbage);
-        snprintf(path, sizeof(path), "%s%s%s%s%s", arg1, arg2, arg3,arg4, garbage);
+        snprintf(path, sizeof(path), "%s %s %s %s %s", arg1, arg2, arg3,arg4, garbage);
         if (strcmp(command, "INCLUDE") == 0) {
             if (fp_lib == NULL) {
                 printf("Error opening file\n");
