@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "../parser/parser.h"
+
 int preprocess_file(const char *input) {
     if (strcmp(input, "prep.bc") == 0) {
         return 1;
@@ -18,21 +20,25 @@ int preprocess_file(const char *input) {
     char arg1[256] = "";
     char arg2[256] = "";
     char arg3[256] = "";
+    char arg4[256] = "";
+    char garbage[256] = "";
     FILE *fp_lib = fopen("prep.bc", "w+");
     if (fp_lib == NULL) {
         fclose(fp);
         printf("Error opening file\n");
         return 1;
     }
+    char path[1024] = "";
     while (fgets(buffer, sizeof(buffer), fp) != NULL) {
-        sscanf(buffer, "%s %s %s %s", command, arg1, arg2, arg3);
+        parser(buffer, command, arg1, arg2, arg3, arg4, garbage);
+        snprintf(path, sizeof(path), "%s%s%s%s%s", arg1, arg2, arg3,arg4, garbage);
         if (strcmp(command, "INCLUDE") == 0) {
             if (fp_lib == NULL) {
                 printf("Error opening file\n");
                 fclose(fp);
                 return 1;
             }
-            FILE *fp2 = fopen(arg1, "r");
+            FILE *fp2 = fopen(path, "r");
             if (fp2 == NULL) {
                 printf("Error opening file\n");
                 fclose(fp);
@@ -50,6 +56,9 @@ int preprocess_file(const char *input) {
         command[0] = '\0';
         buffer[0] = '\0';
         buffer_k[0] = '\0';
+        arg4[0] = '\0';
+        garbage[0] = '\0';
+        path[0] = '\0';
     }
     rewind(fp);
 

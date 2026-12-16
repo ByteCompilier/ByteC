@@ -36,8 +36,8 @@
 #define NAME_VERSION "Release"
 #define MAJOR_VERSION 1
 #define MINOR_VERSION 0
-#define PATCH_VERSION 0
-#define GROUP_VERSION "Release 1.0.0"
+#define PATCH_VERSION 1
+#define GROUP_VERSION "Release 1.0.1"
 
 
 static int ignore_iniparser_errors(const char *format, ...) {
