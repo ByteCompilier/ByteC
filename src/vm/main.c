@@ -33,11 +33,11 @@
 #define STACK_SIZE 10000
 #define ARG_SIZE 50
 
-#define NAME_VERSION "RC"
-#define MAJOR_VERSION 3
+#define NAME_VERSION "Release"
+#define MAJOR_VERSION 1
 #define MINOR_VERSION 0
 #define PATCH_VERSION 0
-#define GROUP_VERSION "RC 3"
+#define GROUP_VERSION "Release 1.0.0"
 
 
 static int ignore_iniparser_errors(const char *format, ...) {
@@ -150,7 +150,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version Release Candidate 3!\n");
+        printf("Version Release 1.0.0!\n");
         return 0;
     }
     if (argc < 2) {
