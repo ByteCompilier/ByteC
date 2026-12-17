@@ -1,29 +1,23 @@
-# ByteC RC3
+# ByteC 1.0.1 — Patch Release
 
-## Release Notes
+This patch release focuses on improving the preprocessor, fixing path handling, and cleaning up the project configuration.
 
-ByteC RC3 focuses on interpreter reliability, safer string handling, and improvements to the preprocessing workflow.
+## What's Changed
 
-### Improvements
+### Fixed
+- Fixed `INCLUDE` path reconstruction to preserve spaces between path arguments.
+- Improved preprocessor argument parsing by using ByteC's parser instead of the previous direct `sscanf` approach.
+- Updated the preprocessor's handling of additional arguments.
 
-- Improve string buffer handling by replacing unsafe `strcpy` calls with bounded `snprintf` operations.
-- Improve command-name normalization by safely converting characters with `toupper()`.
-- Improve preprocessing configuration documentation with clearer examples and explanations.
-- Clarify how `preprocess_file`, `preprocess_filename`, and `run:file` work together.
+### Improved
+- Updated version information to correctly report **ByteC 1.0.1**.
+- Disabled compiler-specific C extensions to keep the project closer to standard C11.
+- Refined the CMake build configuration.
 
-### Bug Fixes
+### Cleanup
+- Removed the unused `libterm` component from the repository.
 
-- Prevent the preprocessor from overwriting `prep.bc` when it is also specified as the input file.
-- Fix undefined behavior when converting characters to uppercase.
-- Reduce the risk of buffer overflows when copying package names and file paths.
-- Improve error handling when preprocessing cannot proceed.
+## Version
+**1.0.1**
 
-### Documentation
-
-- Update the README configuration guide.
-- Add practical examples for preprocessing and direct execution.
-- Clarify optional dependency configuration through the `[library]` section.
-
----
-
-**ByteC RC3 — Reliability improvements and bug fixes.**
+Thank you for using ByteC!
