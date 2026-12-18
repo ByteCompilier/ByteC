@@ -92,7 +92,6 @@ int main(int argc, char *argv[]) {
                 continue;
             }
             DeleteUrlCacheEntryA(url2);
-            iniparser_freedict(ini);
             HRESULT result_a = URLDownloadToFileA(NULL, url2, "main.zip", 0, NULL);
             if (FAILED(result_a)) {
                 printf("Code error: 0x%08lX in package %s\n", result_a, url);
