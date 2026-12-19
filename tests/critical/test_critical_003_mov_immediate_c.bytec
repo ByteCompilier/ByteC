@@ -1,0 +1,4 @@
+; Critical regression test 003: mov immediate c
+; @expect-output: 33
+MOV c 33
+PR c

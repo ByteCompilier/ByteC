@@ -1,0 +1,4 @@
+; Critical regression test 598: error missing label 18
+; @expect-exit: nonzero
+; @expect-error: Label not found
+JMP nowhere

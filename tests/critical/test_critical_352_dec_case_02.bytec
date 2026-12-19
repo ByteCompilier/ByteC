@@ -1,0 +1,5 @@
+; Critical regression test 352: dec case 02
+; @expect-output: -1
+MOV b 0
+DEC b
+PR b

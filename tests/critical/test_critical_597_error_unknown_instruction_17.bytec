@@ -1,0 +1,4 @@
+; Critical regression test 597: error unknown instruction 17
+; @expect-exit: nonzero
+; @expect-error: Unknown instruction
+UNKNOWNCMD a

@@ -1,0 +1,6 @@
+; Critical regression test 017: sub register b
+; @expect-output: 7
+MOV b 10
+MOV a 3
+SUB b a
+PR b

@@ -1,0 +1,5 @@
+; Critical regression test 517: stdlib pow 27
+; @expect-output: 1
+INCLUDE .\STD\math.bytec
+CALL pow 1 2
+PR a

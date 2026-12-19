@@ -1,0 +1,4 @@
+; Critical regression test 582: error unknown instruction 02
+; @expect-exit: nonzero
+; @expect-error: Unknown instruction
+NOTREAL a 2

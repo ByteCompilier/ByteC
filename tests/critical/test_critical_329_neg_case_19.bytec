@@ -1,0 +1,5 @@
+; Critical regression test 329: neg case 19
+; @expect-output: 4096
+MOV d -4096
+NEG d
+PR d

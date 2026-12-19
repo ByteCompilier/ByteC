@@ -1,0 +1,5 @@
+; Critical regression test 078: std abs zero
+; @expect-output: 0
+INCLUDE .\STD\math.bytec
+CALL abs 0
+PR a

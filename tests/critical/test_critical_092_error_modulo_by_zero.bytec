@@ -1,0 +1,5 @@
+; Critical regression test 092: error modulo by zero
+; @expect-exit: nonzero
+; @expect-error: Division by zero
+MOV a 5
+MOD a 0

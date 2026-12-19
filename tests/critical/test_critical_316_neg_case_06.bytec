@@ -1,0 +1,5 @@
+; Critical regression test 316: neg case 06
+; @expect-output: -17
+MOV a 17
+NEG a
+PR a

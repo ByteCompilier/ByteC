@@ -1,0 +1,4 @@
+; Critical regression test 539: mov immediate 19
+; @expect-output: 42
+MOV d 42
+PR d

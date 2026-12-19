@@ -1,0 +1,6 @@
+; Critical regression test 203: mul case 13
+; @expect-output: -2
+MOV c -1
+MOV e 2
+MUL c e
+PR c

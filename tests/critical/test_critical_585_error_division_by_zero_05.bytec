@@ -1,0 +1,5 @@
+; Critical regression test 585: error division by zero 05
+; @expect-exit: nonzero
+; @expect-error: Division by zero
+MOV a 8
+DIV a 0

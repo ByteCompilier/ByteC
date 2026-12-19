@@ -1,0 +1,5 @@
+; Critical regression test 357: dec case 07
+; @expect-output: 2147483646
+MOV b 2147483647
+DEC b
+PR b

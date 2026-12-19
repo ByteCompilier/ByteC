@@ -1,0 +1,3 @@
+; Critical regression test 566: printstr case 06
+; @expect-contains: control flow
+pRiNtStR control flow

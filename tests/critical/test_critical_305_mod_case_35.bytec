@@ -1,0 +1,6 @@
+; Critical regression test 305: mod case 35
+; @expect-output: 1
+MOV e 73
+MOV c 2
+MOD e c
+PR e

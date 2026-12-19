@@ -1,0 +1,4 @@
+; Critical regression test 538: mov immediate 18
+; @expect-output: -987654321
+MOV c -987654321
+PR c

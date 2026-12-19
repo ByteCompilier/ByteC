@@ -1,0 +1,5 @@
+; Critical regression test 314: neg case 04
+; @expect-output: -2
+MOV d 2
+NEG d
+PR d

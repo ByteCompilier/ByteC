@@ -1,0 +1,5 @@
+; Critical regression test 332: inc case 02
+; @expect-output: -1
+MOV b -2
+INC b
+PR b

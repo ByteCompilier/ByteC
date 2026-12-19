@@ -1,0 +1,5 @@
+; Critical regression test 079: std min first is smaller
+; @expect-output: 10
+INCLUDE .\STD\math.bytec
+CALL min 10 20
+PR a

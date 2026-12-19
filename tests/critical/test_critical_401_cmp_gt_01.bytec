@@ -1,0 +1,11 @@
+; Critical regression test 401: cmp gt 01
+; @expect-output: 0
+MOV a -9
+MOV b 1
+CMP a > b
+JIT yes
+PR 0
+JMP done
+: yes
+PR 1
+: done

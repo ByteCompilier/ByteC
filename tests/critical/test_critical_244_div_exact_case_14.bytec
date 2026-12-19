@@ -1,0 +1,6 @@
+; Critical regression test 244: div exact case 14
+; @expect-output: 1001
+MOV d 4004
+MOV b 4
+DIV d b
+PR d

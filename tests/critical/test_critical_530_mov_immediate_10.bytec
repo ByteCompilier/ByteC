@@ -1,0 +1,4 @@
+; Critical regression test 530: mov immediate 10
+; @expect-output: 65535
+MOV e 65535
+PR e

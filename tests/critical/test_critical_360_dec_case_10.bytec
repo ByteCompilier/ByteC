@@ -1,0 +1,5 @@
+; Critical regression test 360: dec case 10
+; @expect-output: 1022
+MOV e 1023
+DEC e
+PR e

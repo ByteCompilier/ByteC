@@ -1,0 +1,6 @@
+; Critical regression test 122: add case 02
+; @expect-output: 75
+MOV b 0
+MOV c 75
+ADD b c
+PR b

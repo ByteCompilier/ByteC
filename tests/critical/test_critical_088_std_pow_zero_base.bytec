@@ -1,0 +1,5 @@
+; Critical regression test 088: std pow zero base
+; @expect-output: 0
+INCLUDE .\STD\math.bytec
+CALL pow 0 5
+PR a

@@ -1,0 +1,5 @@
+; Critical regression test 315: neg case 05
+; @expect-output: 2
+MOV e -2
+NEG e
+PR e

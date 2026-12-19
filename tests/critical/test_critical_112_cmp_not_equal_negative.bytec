@@ -1,0 +1,11 @@
+; Critical test 112: inequality comparison with distinct negative operands
+; @expect-output: 1
+MOV a -25
+MOV b -24
+CMP a != b
+JIT different
+PR 0
+JMP finish
+: different
+PR 1
+: finish

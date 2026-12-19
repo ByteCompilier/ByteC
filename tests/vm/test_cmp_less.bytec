@@ -1,0 +1,11 @@
+; Test: less-than comparison via conditional jump
+; @expect-output: 1
+MOV a 5
+MOV b 10
+CMP a < b
+JIT less
+PR 0
+JMP finish
+: less
+PR 1
+: finish

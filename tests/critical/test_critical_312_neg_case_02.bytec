@@ -1,0 +1,5 @@
+; Critical regression test 312: neg case 02
+; @expect-output: -1
+MOV b 1
+NEG b
+PR b

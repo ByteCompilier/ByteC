@@ -1,0 +1,7 @@
+; Critical regression test 061: jump skips instruction
+; @expect-output: 1
+MOV a 1
+JMP target
+MOV a 99
+: target
+PR a

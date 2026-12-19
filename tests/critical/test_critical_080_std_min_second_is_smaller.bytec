@@ -1,0 +1,5 @@
+; Critical regression test 080: std min second is smaller
+; @expect-output: 10
+INCLUDE .\STD\math.bytec
+CALL min 20 10
+PR a

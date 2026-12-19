@@ -1,0 +1,6 @@
+; Critical regression test 190: sub case 40
+; @expect-output: 2147483572
+MOV e 2147483647
+MOV d 75
+SUB e d
+PR e

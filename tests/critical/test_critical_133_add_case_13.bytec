@@ -1,0 +1,6 @@
+; Critical regression test 133: add case 13
+; @expect-output: 2147492648
+MOV c 9001
+MOV b 2147483647
+ADD c b
+PR c

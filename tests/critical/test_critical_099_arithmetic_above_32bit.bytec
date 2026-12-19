@@ -1,0 +1,5 @@
+; Critical regression test 099: arithmetic above 32bit
+; @expect-output: 8589934592
+MOV a 4294967296
+ADD a 4294967296
+PR a

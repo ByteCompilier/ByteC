@@ -1,0 +1,5 @@
+; Critical regression test 354: dec case 04
+; @expect-output: -2147483649
+MOV d -2147483648
+DEC d
+PR d

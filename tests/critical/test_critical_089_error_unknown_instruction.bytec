@@ -1,0 +1,4 @@
+; Critical regression test 089: error unknown instruction
+; @expect-exit: nonzero
+; @expect-error: Unknown instruction
+FOOBAR a 1

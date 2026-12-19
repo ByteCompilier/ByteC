@@ -1,0 +1,5 @@
+; Critical regression test 081: std max second is larger
+; @expect-output: 20
+INCLUDE .\STD\math.bytec
+CALL max 10 20
+PR a

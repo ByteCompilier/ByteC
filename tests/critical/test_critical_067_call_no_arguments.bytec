@@ -1,0 +1,9 @@
+; Critical regression test 067: call no arguments
+; @expect-output: 42
+CALL get_value 0 0
+PR a
+JMP finish
+: get_value
+MOV a 42
+RET a
+: finish

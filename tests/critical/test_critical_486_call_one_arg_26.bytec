@@ -1,0 +1,10 @@
+; Critical regression test 486: call one arg 26
+; @expect-output: 126
+CALL increment 125 0
+PR a
+JMP finish
+: increment
+ARG a 1
+INC a
+RET a
+: finish

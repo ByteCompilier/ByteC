@@ -1,0 +1,3 @@
+; Critical regression test 578: printstr case 18
+; @expect-contains: build pipeline
+pRiNtStR build pipeline

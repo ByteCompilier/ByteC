@@ -1,0 +1,5 @@
+; Critical regression test 350: inc case 20
+; @expect-output: -2147483647
+MOV e -2147483648
+INC e
+PR e

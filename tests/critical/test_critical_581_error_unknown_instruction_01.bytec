@@ -1,0 +1,4 @@
+; Critical regression test 581: error unknown instruction 01
+; @expect-exit: nonzero
+; @expect-error: Unknown instruction
+FROB a 1

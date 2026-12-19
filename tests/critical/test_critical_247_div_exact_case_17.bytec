@@ -1,0 +1,6 @@
+; Critical regression test 247: div exact case 17
+; @expect-output: 64
+MOV b 512
+MOV e 8
+DIV b e
+PR b

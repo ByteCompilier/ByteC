@@ -1,0 +1,6 @@
+; Critical regression test 200: mul case 10
+; @expect-output: 4096
+MOV e 4096
+MOV b 1
+MUL e b
+PR e

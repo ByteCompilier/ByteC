@@ -1,0 +1,5 @@
+; Critical regression test 505: stdlib max 15
+; @expect-output: 2
+INCLUDE .\STD\math.bytec
+CALL max -3 2
+PR a

@@ -1,0 +1,6 @@
+; Critical regression test 179: sub case 29
+; @expect-output: -2147474646
+MOV d 9001
+MOV e 2147483647
+SUB d e
+PR d

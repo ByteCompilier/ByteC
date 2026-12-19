@@ -1,0 +1,6 @@
+; Critical test 106: multiplication by a negative factor
+; @expect-output: -408
+MOV a 24
+MOV b -17
+MUL a b
+PR a

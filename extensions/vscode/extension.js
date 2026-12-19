@@ -1,0 +1,172 @@
+
+const vscode = require('vscode');
+const path = require('path');
+
+const { analyzeProject } = require('./functionAnalyzer');
+
+const instructions = [
+    'MOV', 'ADD', 'SUB', 'MUL', 'DIV', 'MOD',
+    'NEG', 'PR', 'JMP', 'JIT', 'JIF', 'CMP',
+    'INC', 'DEC', 'CALL', 'RET', 'ARG',
+    'INCLUDE', 'MODULE', 'IN', 'PRINTSTR'
+];
+
+const audioInstructions = [
+    'AUDIO_INIT', 'AUDIO_CLOSE', 'AUDIO_READY',
+    'AUDIO_VOLUME', 'AUDIO_GET_VOLUME',
+    'AUDIO_LOAD_WAVE', 'AUDIO_UNLOAD_WAVE',
+    'AUDIO_IS_WAVE_VALID', 'AUDIO_WAVE_CROP',
+    'AUDIO_LOAD_SOUND', 'AUDIO_LOAD_SOUND_FROM_WAVE',
+    'AUDIO_LOAD_SOUND_ALIAS', 'AUDIO_UNLOAD_SOUND',
+    'AUDIO_UNLOAD_SOUND_ALIAS', 'AUDIO_IS_SOUND_VALID',
+    'AUDIO_EXPORT_WAVE', 'AUDIO_EXPORT_WAVE_AS_CODE',
+    'AUDIO_PLAY_SOUND', 'AUDIO_STOP_SOUND',
+    'AUDIO_PAUSE_SOUND', 'AUDIO_RESUME_SOUND',
+    'AUDIO_IS_SOUND_PLAYING', 'AUDIO_SET_SOUND_VOLUME',
+    'AUDIO_SET_SOUND_PITCH', 'AUDIO_SET_SOUND_PAN'
+];
+
+const modules = ['audio'];
+const registers = ['a', 'b', 'c', 'd', 'e', 'ZS'];
+
+function makeItem(name, kind, detail, range) {
+    const item = new vscode.CompletionItem(name, kind);
+    item.detail = detail;
+    item.insertText = name;
+
+    if (range) {
+        item.range = range;
+    }
+
+    return item;
+}
+
+function startsWithPrefix(name, prefix) {
+    return name.toLowerCase().startsWith(prefix.toLowerCase());
+}
+
+function activate(context) {
+    const provider = vscode.languages.registerCompletionItemProvider(
+        { language: 'bytec' },
+
+        {
+            async provideCompletionItems(document, position) {
+                console.log('[ByteC] Completion provider called');
+                const line = document.lineAt(position.line).text;
+                const linePrefix = line.slice(0, position.character);
+
+                const wordRange = document.getWordRangeAtPosition(
+                    position,
+                    /[A-Za-z_][A-Za-z0-9_]*/
+                );
+
+                const prefix = wordRange
+                    ? document.getText(wordRange)
+                    : '';
+
+                const workspaceFolder =
+                    vscode.workspace.getWorkspaceFolder(document.uri);
+
+                const workingDirectory = workspaceFolder
+                    ? workspaceFolder.uri.fsPath
+                    : path.dirname(document.uri.fsPath);
+
+                const data = await analyzeProject(
+                    document,
+                    workingDirectory
+                );
+                console.log('[ByteC] Active modules:', [...data.modules]);
+                console.log('[ByteC] Audio enabled:', data.modules.has('audio'));
+
+                // CALL: suggest only functions.
+                if (/^\s*CALL\s+[A-Za-z_]*$/i.test(linePrefix)) {
+                    return [...data.functions]
+                        .filter(name => startsWithPrefix(name, prefix))
+                        .map(name => makeItem(
+                            name,
+                            vscode.CompletionItemKind.Function,
+                            'ByteC function',
+                            wordRange
+                        ));
+                }
+
+                // JMP, JIF, JIT: suggest only labels.
+                if (/^\s*(?:JMP|JIF|JIT)\s+[A-Za-z_]*$/i.test(linePrefix)) {
+                    return [...data.labels]
+                        .filter(name => startsWithPrefix(name, prefix))
+                        .map(name => makeItem(
+                            name,
+                            vscode.CompletionItemKind.Reference,
+                            'ByteC label',
+                            wordRange
+                        ));
+                }
+
+                // MODULE: suggest known module names.
+                if (/^\s*MODULE\s+[A-Za-z_]*$/i.test(linePrefix)) {
+                    return modules
+                        .filter(name => startsWithPrefix(name, prefix))
+                        .map(name => makeItem(
+                            name,
+                            vscode.CompletionItemKind.Module,
+                            'ByteC module',
+                            wordRange
+                        ));
+                }
+
+                const items = [];
+
+                // Built-in instructions.
+                for (const name of instructions) {
+                    if (startsWithPrefix(name, prefix)) {
+                        items.push(makeItem(
+                            name,
+                            vscode.CompletionItemKind.Keyword,
+                            'ByteC instruction',
+                            wordRange
+                        ));
+                    }
+                }
+
+                // Audio instructions require MODULE audio in the main file.
+                if (data.modules.has('audio')) {
+                    for (const name of audioInstructions) {
+                        if (startsWithPrefix(name, prefix)) {
+                            items.push(makeItem(
+                                name,
+                                vscode.CompletionItemKind.Function,
+                                'ByteC audio module instruction',
+                                wordRange
+                            ));
+                        }
+                    }
+                }
+
+                // Registers.
+                for (const name of registers) {
+                    if (startsWithPrefix(name, prefix)) {
+                        items.push(makeItem(
+                            name,
+                            vscode.CompletionItemKind.Variable,
+                            'ByteC register',
+                            wordRange
+                        ));
+                    }
+                }
+
+                return items;
+            }
+        },
+
+        ...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_'.split('')
+    );
+
+    context.subscriptions.push(provider);
+}
+
+function deactivate() {}
+
+module.exports = {
+    activate,
+    deactivate
+};

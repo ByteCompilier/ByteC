@@ -1,0 +1,9 @@
+; Critical regression test 062: jit taken
+; @expect-output: 10
+MOV a 5
+CMP a == 5
+JIT target
+MOV a 99
+: target
+MOV a 10
+PR a

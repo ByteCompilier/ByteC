@@ -1,0 +1,5 @@
+; Critical regression test 327: neg case 17
+; @expect-output: 31
+MOV b -31
+NEG b
+PR b

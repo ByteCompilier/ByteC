@@ -1,0 +1,9 @@
+; Critical regression test 072: return register b
+; @expect-output: 77
+CALL return_b 0 0
+PR b
+JMP finish
+: return_b
+MOV b 77
+RET b
+: finish

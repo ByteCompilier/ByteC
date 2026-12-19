@@ -1,0 +1,5 @@
+; Critical regression test 050: dec e
+; @expect-output: 9
+MOV e 10
+DEC e
+PR e

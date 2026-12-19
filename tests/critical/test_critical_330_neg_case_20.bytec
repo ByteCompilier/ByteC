@@ -1,0 +1,5 @@
+; Critical regression test 330: neg case 20
+; @expect-output: -99999
+MOV e 99999
+NEG e
+PR e

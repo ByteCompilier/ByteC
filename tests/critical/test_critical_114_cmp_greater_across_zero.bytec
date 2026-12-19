@@ -1,0 +1,11 @@
+; Critical test 114: positive value is greater than negative value
+; @expect-output: 1
+MOV a 1
+MOV b -1
+CMP a > b
+JIT greater
+PR 0
+JMP finish
+: greater
+PR 1
+: finish

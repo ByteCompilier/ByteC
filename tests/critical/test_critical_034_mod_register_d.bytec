@@ -1,0 +1,6 @@
+; Critical regression test 034: mod register d
+; @expect-output: 4
+MOV d 14
+MOV a 5
+MOD d a
+PR d

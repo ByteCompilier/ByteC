@@ -1,0 +1,9 @@
+; Critical regression test 070: call second argument
+; @expect-output: 25
+CALL second 17 25
+PR a
+JMP finish
+: second
+ARG a 2
+RET a
+: finish

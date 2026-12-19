@@ -1,0 +1,5 @@
+; Critical regression test 500: stdlib min 10
+; @expect-output: -2
+INCLUDE .\STD\math.bytec
+CALL min -2 3
+PR a

@@ -1,0 +1,14 @@
+; Critical regression test 075: nested calls
+; @expect-output: 7
+CALL outer 5 0
+PR a
+JMP finish
+: outer
+ARG a 1
+CALL inner a 0
+RET a
+: inner
+ARG a 1
+ADD a 2
+RET a
+: finish

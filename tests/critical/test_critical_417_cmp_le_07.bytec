@@ -1,0 +1,11 @@
+; Critical regression test 417: cmp le 07
+; @expect-output: 0
+MOV a 12
+MOV b -9
+CMP a <= b
+JIT yes
+PR 0
+JMP done
+: yes
+PR 1
+: done

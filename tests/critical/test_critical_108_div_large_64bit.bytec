@@ -1,0 +1,6 @@
+; Critical test 108: division with values larger than signed 32-bit range
+; @expect-output: 3000000000
+MOV a 9000000000
+MOV b 3
+DIV a b
+PR a

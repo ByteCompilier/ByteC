@@ -1,0 +1,4 @@
+; Critical regression test 096: error invalid integer operand
+; @expect-exit: nonzero
+; @expect-error: Conversation failed
+MOV a not_a_number

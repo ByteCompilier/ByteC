@@ -1,0 +1,5 @@
+; Critical regression test 055: cmp greater true
+; @expect-output: 1
+MOV a 5
+CMP a > 4
+PR ZS

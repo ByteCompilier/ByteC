@@ -1,0 +1,4 @@
+; Critical regression test 521: mov immediate 01
+; @expect-output: 0
+MOV a 0
+PR a

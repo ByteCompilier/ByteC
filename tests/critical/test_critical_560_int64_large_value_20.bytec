@@ -1,0 +1,4 @@
+; Critical regression test 560: int64 large value 20
+; @expect-output: -2000000000000000000
+MOV a -2000000000000000000
+PR a

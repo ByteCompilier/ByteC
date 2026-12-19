@@ -1,0 +1,5 @@
+; Critical regression test 338: inc case 08
+; @expect-output: 1024
+MOV c 1023
+INC c
+PR c

@@ -1,0 +1,5 @@
+; Critical regression test 086: std pow positive exponent
+; @expect-output: 32
+INCLUDE .\STD\math.bytec
+CALL pow 2 5
+PR a

@@ -1,0 +1,9 @@
+; Critical regression test 488: call return 28
+; @expect-output: 139
+CALL get_value 0 0
+PR a
+JMP finish
+: get_value
+MOV a 139
+RET a
+: finish

@@ -1,0 +1,5 @@
+; Critical regression test 361: dec case 11
+; @expect-output: -101
+MOV a -100
+DEC a
+PR a

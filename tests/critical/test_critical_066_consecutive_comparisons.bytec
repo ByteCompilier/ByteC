@@ -1,0 +1,13 @@
+; Critical regression test 066: consecutive comparisons
+; @expect-output: 2
+MOV a 1
+CMP a == 1
+JIT first
+MOV b 99
+: first
+CMP a < 2
+JIT second
+MOV b 99
+: second
+MOV b 2
+PR b

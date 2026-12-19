@@ -1,0 +1,5 @@
+; Critical regression test 010: mov register a e
+; @expect-output: 65
+MOV e 65
+MOV a e
+PR a
