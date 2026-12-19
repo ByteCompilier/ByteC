@@ -1,4 +1,3 @@
-
 {
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
     "name": "ByteC",
@@ -65,7 +64,7 @@
             "patterns": [
                 {
                     "name": "keyword.instruction.bytec",
-                    "match": "(?i)\\b(MOV|ADD|SUB|MUL|DIV|MOD|NEG|PR|JMP|JIT|JIF|CMP|INC|DEC|CALL|RET|ARG|INCLUDE|MODULE|IN|PRINTSTR)\\b"
+                    "match": "(?i)\\b(MOV|ADD|SUB|MUL|DIV|MOD|NEG|PR|JMP|JIT|JIF|CMP|INC|DEC|PUSH|POP|CALL|RET|ARG|INCLUDE|MODULE|IN|PRINTSTR)\\b"
                 }
             ]
         },
