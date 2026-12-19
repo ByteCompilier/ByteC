@@ -22,6 +22,8 @@ Since ByteC emulates an 64-bit architecture, it operates with strict hardware-li
 * `MOD <reg> <val/reg>` — Store the remainder after dividing the target register by an integer value or another register. The divisor must not be zero. (Example: `MOD a 5` or `MOD a b`).
 * `NEG <reg>` — Negate the number inside the specified register (makes it negative).
 * `PR <reg>` — Print the current register value to the screen/terminal.
+* `PUSH <reg/val>` — Move number or register to stack.
+* `POP <reg>` — Move last stack number to register.
 * `JMP <label>` — Jump to label.
 * `JIT <label>` — Jump to label if CMP return's 1.
 * `JIF <label>` — Jump to label if CMP return's 0.
