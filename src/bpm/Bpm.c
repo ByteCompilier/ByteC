@@ -104,7 +104,9 @@ int main(int argc, char *argv[]) {
             if (result_t_t_t_t == -1) {
                 remove("url");
                 remove("main.zip");
+                iniparser_freedict(ini);
                 printf("Cannot create installation folder!");
+                continue;
             }
             printf("Unpacking package %s!\n", url);
             char array[1024] = "";
@@ -112,6 +114,7 @@ int main(int argc, char *argv[]) {
             snprintf(array, sizeof(array), "%s%s\"", comm, url);
             int tar_res = system(array);
             if (tar_res != 0) {
+                iniparser_freedict(ini);
                 printf("Package %s unpacking failed!\n", url);
                 remove("url");
                 remove("main.zip");
@@ -128,6 +131,7 @@ int main(int argc, char *argv[]) {
             FILE *out_fp = fopen(".\\libs\\.parsed_version", "w");
             if (out_fp == NULL) {;
                 iniparser_freedict(d);
+                iniparser_freedict(ini);
                 printf("Cannot create configuration file!");
                 remove("url");
                 remove("main.zip");
@@ -139,6 +143,7 @@ int main(int argc, char *argv[]) {
             iniparser_dump_ini(d, out_fp);
             fclose(out_fp);
             iniparser_freedict(d);
+            iniparser_freedict(ini);
             printf("Removing metafiles!\n");
             remove("url");
             remove("main.zip");

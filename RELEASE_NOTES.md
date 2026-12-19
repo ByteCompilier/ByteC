@@ -8,6 +8,6 @@ This patch release focuses on improving the preprocessor, fixing path handling, 
 - Fix memory free in BPM!
 
 ## Version
-**1.0.2**
+**1.1.0**
 
 Thank you for using ByteC!

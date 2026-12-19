@@ -32,6 +32,7 @@
 #define ARG3 50
 #define STACK_SIZE 10000
 #define ARG_SIZE 50
+#define REG_STACK_SIZE 1000
 
 #define NAME_VERSION "Release"
 #define MAJOR_VERSION 1
@@ -49,7 +50,7 @@ int main(int argc, char *argv[]) {
     //main function
     bool preprocess = true;
     int stroke_count = 0;
-    long return_stack[STACK_SIZE];
+    long return_stack[STACK_SIZE] = {0};
     int stack_pointer = -1;
     const char *array_s;
     bool custom_build = false;
@@ -164,8 +165,10 @@ no_lib:
             return 1;
         }
     }
-    int64_t register_stack[STACK_SIZE][5];
-    int64_t arguments[STACK_SIZE][2];
+    int64_t register_stack[STACK_SIZE][5] = {0};
+    int64_t arguments[STACK_SIZE][2] = {0};
+    int64_t stack[REG_STACK_SIZE] = {0};
+    int16_t stack_top = -1;
     char command[COMMAND_SIZE] = ""; // our command buffer
     char command_name[COMMAND_SIZE] = ""; //our command name var
     char arg1[ARG1] = "";
@@ -349,7 +352,67 @@ no_lib:
                 return 1;
             }
         }
-
+        /*                   Module (stack)                      */
+        else if (strcmp(command_name, "PUSH") == 0) {
+            if (stack_top >998) {
+                fclose(pfile);
+                printf("In line %d Stack overflow!", stroke_count);
+                return 1;
+            }
+            stack_top++;
+            if (strcmp(arg1, "a") == 0) {
+                stack[stack_top] = registres[0];
+            }
+            else if (strcmp(arg1, "b") == 0) {
+                stack[stack_top] = registres[1];
+            }
+            else if (strcmp(arg1, "c") == 0) {
+                stack[stack_top] = registres[2];
+            }
+            else if (strcmp(arg1, "d") == 0) {
+                stack[stack_top] = registres[3];
+            }
+            else if (strcmp(arg1, "e") == 0) {
+                stack[stack_top] = registres[4];
+            }
+            else {
+                char *endptr;
+                int64_t put = strtoll(arg1, &endptr, 10);
+                if (endptr == arg1 || *endptr != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                stack[stack_top] = put;
+            }
+        }else if (strcmp(command_name, "POP") == 0) {
+            if (stack_top < 0) {
+                fclose(pfile);
+                printf("In line %d Stack underflow!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg1, "a") == 0) {
+                registres[0] = stack[stack_top];
+            }
+            else if (strcmp(arg1, "b") == 0) {
+                registres[1] = stack[stack_top];
+            }
+            else if (strcmp(arg1, "c") == 0) {
+                registres[2] = stack[stack_top];
+            }
+            else if (strcmp(arg1, "d") == 0) {
+                registres[3] = stack[stack_top];
+            }
+            else if (strcmp(arg1, "e") == 0) {
+                registres[4] = stack[stack_top];
+            }
+            else {
+                fclose(pfile);
+                printf("In line %d Invalid register!", stroke_count);
+                return 1;
+            }
+            stack_top--;
+        }
         /*                   Module (random)                     */
 
         else if (strcmp(command_name, "__SYSCALL__->SETRANDOM") == 0) {
