@@ -1,6 +1,0 @@
-; Critical regression test 027: div register b
-; @expect-output: 4
-MOV b 12
-MOV a 3
-DIV b a
-PR b

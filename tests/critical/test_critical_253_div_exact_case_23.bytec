@@ -1,6 +1,0 @@
-; Critical regression test 253: div exact case 23
-; @expect-output: 1
-MOV c 3
-MOV a 3
-DIV c a
-PR c

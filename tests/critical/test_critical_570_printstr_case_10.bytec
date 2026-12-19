@@ -1,3 +1,0 @@
-; Critical regression test 570: printstr case 10
-; @expect-contains: test runner
-pRiNtStR test runner

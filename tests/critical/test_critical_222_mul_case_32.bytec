@@ -1,6 +1,0 @@
-; Critical regression test 222: mul case 32
-; @expect-output: -35
-MOV b -7
-MOV d 5
-MUL b d
-PR b

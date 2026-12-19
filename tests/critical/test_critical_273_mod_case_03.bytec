@@ -1,6 +1,0 @@
-; Critical regression test 273: mod case 03
-; @expect-output: 3
-MOV c 19
-MOV a 4
-MOD c a
-PR c

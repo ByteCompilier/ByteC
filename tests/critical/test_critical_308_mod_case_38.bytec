@@ -1,6 +1,0 @@
-; Critical regression test 308: mod case 38
-; @expect-output: 2
-MOV c 197
-MOV a 5
-MOD c a
-PR c

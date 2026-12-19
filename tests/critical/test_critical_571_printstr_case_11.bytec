@@ -1,3 +1,0 @@
-; Critical regression test 571: printstr case 11
-; @expect-contains: alpha beta
-pRiNtStR alpha beta

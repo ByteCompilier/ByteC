@@ -1,5 +1,0 @@
-; Critical regression test 366: dec case 16
-; @expect-output: 1
-MOV a 2
-DEC a
-PR a

@@ -1,0 +1,22 @@
+; POP can restore values into all five general-purpose registers.
+; @expect-output: 5,4,3,2,1
+MOV a 1
+MOV b 2
+MOV c 3
+MOV d 4
+MOV e 5
+PUSH a
+PUSH b
+PUSH c
+PUSH d
+PUSH e
+POP a
+POP b
+POP c
+POP d
+POP e
+PR a
+PR b
+PR c
+PR d
+PR e

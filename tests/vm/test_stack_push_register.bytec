@@ -1,0 +1,7 @@
+; PUSH stores the current value of a register.
+; @expect-output: -17
+MOV b -17
+PUSH b
+MOV b 99
+POP a
+PR a

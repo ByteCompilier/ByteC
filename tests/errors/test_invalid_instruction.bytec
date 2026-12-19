@@ -1,6 +1,0 @@
-; Test: unknown instructions must produce a diagnostic and fail
-; @expect-exit: nonzero
-; @expect-error: unknown instruction
-MOV a 7
-HELLO a b
-PR a

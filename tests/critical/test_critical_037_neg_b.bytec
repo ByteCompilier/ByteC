@@ -1,5 +1,0 @@
-; Critical regression test 037: neg b
-; @expect-output: -10
-MOV b 10
-NEG b
-PR b

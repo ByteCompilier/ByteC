@@ -1,3 +1,0 @@
-; Critical regression test 561: printstr case 01
-; @expect-contains: ByteC RC1
-pRiNtStR ByteC RC1

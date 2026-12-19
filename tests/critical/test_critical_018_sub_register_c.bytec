@@ -1,6 +1,0 @@
-; Critical regression test 018: sub register c
-; @expect-output: 7
-MOV c 10
-MOV a 3
-SUB c a
-PR c

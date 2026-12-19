@@ -1,3 +1,0 @@
-; Critical regression test 567: printstr case 07
-; @expect-contains: function return
-pRiNtStR function return

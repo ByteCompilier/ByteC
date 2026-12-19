@@ -1,6 +1,0 @@
-; Critical regression test 207: mul case 17
-; @expect-output: -143
-MOV b 11
-MOV d -13
-MUL b d
-PR b

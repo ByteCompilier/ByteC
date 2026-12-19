@@ -1,0 +1,14 @@
+; Demonstrate PUSH and POP.
+; PUSH accepts a register or an integer literal.
+MOV a 10
+PUSH a
+PUSH 20
+
+; POP restores values in last-in, first-out order.
+POP b
+PR b
+POP b
+PR b
+
+; The original register is not changed by PUSH.
+PR a

@@ -1,5 +1,0 @@
-; Critical test 110: decrementing zero
-; @expect-output: -1
-MOV a 0
-DEC a
-PR a

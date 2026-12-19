@@ -1,0 +1,4 @@
+; POP on an empty stack must fail safely.
+; @expect-exit: nonzero
+; @expect-error: Stack underflow
+POP a

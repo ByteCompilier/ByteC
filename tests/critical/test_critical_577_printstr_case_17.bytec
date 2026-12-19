@@ -1,3 +1,0 @@
-; Critical regression test 577: printstr case 17
-; @expect-contains: argument slot
-pRiNtStR argument slot

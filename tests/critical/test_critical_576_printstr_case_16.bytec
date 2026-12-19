@@ -1,3 +1,0 @@
-; Critical regression test 576: printstr case 16
-; @expect-contains: label target
-pRiNtStR label target

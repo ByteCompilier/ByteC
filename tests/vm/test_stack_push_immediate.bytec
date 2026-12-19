@@ -1,0 +1,5 @@
+; PUSH stores an immediate value and POP restores it to a register.
+; @expect-output: 42
+PUSH 42
+POP a
+PR a

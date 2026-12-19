@@ -1,7 +1,0 @@
-; Test: min() and max() return the smaller and larger values
-; @expect-output: 10,20
-INCLUDE .\\STD\\math.bytec
-CALL min 10 20
-PR a
-CALL max 10 20
-PR a

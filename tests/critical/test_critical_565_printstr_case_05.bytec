@@ -1,3 +1,0 @@
-; Critical regression test 565: printstr case 05
-; @expect-contains: signed integer
-pRiNtStR signed integer

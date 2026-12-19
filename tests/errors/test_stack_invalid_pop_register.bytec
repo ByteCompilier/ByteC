@@ -1,0 +1,5 @@
+; POP rejects an invalid destination register.
+; @expect-exit: nonzero
+; @expect-error: Invalid register
+PUSH 1
+POP x

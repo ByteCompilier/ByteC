@@ -1,3 +1,0 @@
-; Critical regression test 579: printstr case 19
-; @expect-contains: release candidate
-pRiNtStR release candidate

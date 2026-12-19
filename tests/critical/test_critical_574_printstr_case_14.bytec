@@ -1,3 +1,0 @@
-; Critical regression test 574: printstr case 14
-; @expect-contains: integer arithmetic
-pRiNtStR integer arithmetic

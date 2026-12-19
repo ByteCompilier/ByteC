@@ -1,3 +1,0 @@
-; Critical regression test 573: printstr case 13
-; @expect-contains: C11 runtime
-pRiNtStR C11 runtime

@@ -1,0 +1,11 @@
+; The stack uses last-in, first-out order.
+; @expect-output: 30,20,10
+PUSH 10
+PUSH 20
+PUSH 30
+POP a
+PR a
+POP a
+PR a
+POP a
+PR a

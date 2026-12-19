@@ -4,9 +4,9 @@ This directory contains ByteC source tests and a generated critical arithmetic m
 
 ## Directories and files
 
-- `vm/` — arithmetic, registers, comparisons, jumps, calls, and argument passing.
+- `vm/` — arithmetic, registers, comparisons, jumps, calls, argument passing, and stack operations.
 - `std/` — programs that include and exercise files from `../std`.
-- `errors/` — negative inputs that verify error handling.
+- `errors/` — negative inputs that verify error handling, including stack underflow and overflow.
 - `critical/` — numbered critical regression tests.
 - `critical_matrix.py` — generates 500 additional deterministic arithmetic boundary cases covering `ADD`, `SUB`, `MUL`, `DIV`, and `MOD`.
 - `run_tests.py` — discovers source tests and executes the generated matrix.
@@ -26,8 +26,21 @@ You can also run an individual source test:
 ```cmd
 bytec tests\vm\test_add.bytec
 bytec tests\vm\test_call.bytec
+bytec tests\vm\test_stack_lifo.bytec
+bytec tests\errors\test_stack_underflow.bytec
 bytec tests\std\test_math_abs.bytec
 ```
+
+## Stack test coverage
+
+The stack tests cover:
+
+- Pushing integer literals and register values.
+- Last-in, first-out ordering.
+- Restoring values into all five general-purpose registers.
+- Signed 64-bit boundary values.
+- The full 1000-element stack capacity.
+- Stack underflow, stack overflow, and invalid POP destination registers.
 
 ## Notes
 

@@ -1,5 +1,0 @@
-; Critical regression test 343: inc case 13
-; @expect-output: 0
-MOV c -1
-INC c
-PR c

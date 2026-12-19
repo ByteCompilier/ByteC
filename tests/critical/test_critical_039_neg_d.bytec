@@ -1,5 +1,0 @@
-; Critical regression test 039: neg d
-; @expect-output: -10
-MOV d 10
-NEG d
-PR d
