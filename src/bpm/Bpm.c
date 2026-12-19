@@ -96,6 +96,7 @@ int main(int argc, char *argv[]) {
             if (FAILED(result_a)) {
                 printf("Code error: 0x%08lX in package %s\n", result_a, url);
                 remove("url");
+                iniparser_freedict(ini);
                 continue;
             }
             char final_k_k[1024] = "";
@@ -213,6 +214,7 @@ int main(int argc, char *argv[]) {
             }
             FILE *fp = fopen(".\\libs\\.parsed_version", "w");
             if (fp == NULL) {
+                iniparser_freedict(ini);
                 printf("File open error!\n");
                 return 1;
             }
@@ -380,6 +382,7 @@ int main(int argc, char *argv[]) {
         iniparser_set(ini, "run", NULL);
         FILE *pfile = fopen("conf.ini", "w");
         if (pfile == NULL) {
+            iniparser_freedict(ini);
             printf("Failed to open conf.ini\n");
             return 1;
         }

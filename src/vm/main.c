@@ -36,9 +36,9 @@
 
 #define NAME_VERSION "Release"
 #define MAJOR_VERSION 1
-#define MINOR_VERSION 0
-#define PATCH_VERSION 2
-#define GROUP_VERSION "Release 1.0.2"
+#define MINOR_VERSION 1
+#define PATCH_VERSION 0
+#define GROUP_VERSION "Release 1.1.0"
 
 
 static int ignore_iniparser_errors(const char *format, ...) {
@@ -151,7 +151,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version Release 1.0.2!\n");
+        printf("Version Release 1.1.0!\n");
         return 0;
     }
     if (argc < 2) {
