@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include <string.h>
 
 static bool extract_resource(const char *res_name, const char *output_path) {
     HRSRC hRes = FindResourceA(NULL, res_name, RT_RCDATA);
@@ -44,7 +45,11 @@ static bool extract_resource(const char *res_name, const char *output_path) {
     return true;
 }
 
-int main(void) {
+int main(int argc, char *argv[]) {
+    if (strcmp(argv[1], "/S") == 0) {
+        freopen("NUL", "w", stdout);
+        freopen("NUL", "w", stderr);
+    }
     printf("Installing ByteC...\n");
 
     if (!CreateDirectoryA("C:\\Program Files\\ByteC", NULL) &&

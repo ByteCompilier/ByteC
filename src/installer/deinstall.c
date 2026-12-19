@@ -3,8 +3,13 @@
 
 #include <windows.h>
 #include <stdio.h>
+#include <string.h>
 
-int main(void) {
+int main(int argc, char *argv[]) {
+    if (strcmp(argv[1], "/S") == 0) {
+        freopen("NUL", "w", stdout);
+        freopen("NUL", "w", stderr);
+    }
     printf("--- Starting ByteC Uninstall Process ---\n");
 
     if (DeleteFile("C:\\Program Files\\ByteC\\bytec.exe")) {
