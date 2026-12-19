@@ -1,4 +1,3 @@
-
 const vscode = require('vscode');
 const path = require('path');
 
@@ -7,7 +6,7 @@ const { analyzeProject } = require('./functionAnalyzer');
 const instructions = [
     'MOV', 'ADD', 'SUB', 'MUL', 'DIV', 'MOD',
     'NEG', 'PR', 'JMP', 'JIT', 'JIF', 'CMP',
-    'INC', 'DEC', 'CALL', 'RET', 'ARG',
+    'INC', 'DEC', 'PUSH', 'POP', 'CALL', 'RET', 'ARG',
     'INCLUDE', 'MODULE', 'IN', 'PRINTSTR'
 ];
 
@@ -116,13 +115,21 @@ function activate(context) {
 
                 const items = [];
 
-                // Built-in instructions.
+                // Built-in instructions, including stack operations.
                 for (const name of instructions) {
                     if (startsWithPrefix(name, prefix)) {
+                        let detail = 'ByteC instruction';
+
+                        if (name === 'PUSH') {
+                            detail = 'ByteC stack instruction — push a value onto the stack';
+                        } else if (name === 'POP') {
+                            detail = 'ByteC stack instruction — pop a value into a register';
+                        }
+
                         items.push(makeItem(
                             name,
                             vscode.CompletionItemKind.Keyword,
-                            'ByteC instruction',
+                            detail,
                             wordRange
                         ));
                     }
