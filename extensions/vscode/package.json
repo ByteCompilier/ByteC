@@ -1,10 +1,9 @@
-
 {
   "name": "bytec-language-support",
   "displayName": "ByteC Language Tools",
-  "description": "Syntax highlighting and language support for ByteC programming language.",
+  "description": "Syntax highlighting and language support for ByteC programming language, including stack instructions.",
   "publisher": "ByteCompilier",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "main": "./extension.js",
   "repository": {
     "type": "git",
