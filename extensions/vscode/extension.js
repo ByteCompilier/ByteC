@@ -25,7 +25,9 @@ const audioInstructions = [
     'AUDIO_SET_SOUND_PITCH', 'AUDIO_SET_SOUND_PAN'
 ];
 
-const modules = ['audio'];
+const ffiInstructions = ['LOAD_FFI', 'CALL_FFI', 'FREE_FFI'];
+
+const modules = ['audio', 'ffi'];
 const registers = ['a', 'b', 'c', 'd', 'e', 'ZS'];
 
 function makeItem(name, kind, detail, range) {
@@ -143,6 +145,20 @@ function activate(context) {
                                 name,
                                 vscode.CompletionItemKind.Function,
                                 'ByteC audio module instruction',
+                                wordRange
+                            ));
+                        }
+                    }
+                }
+
+                // FFI instructions require MODULE ffi in the main file.
+                if (data.modules.has('ffi')) {
+                    for (const name of ffiInstructions) {
+                        if (startsWithPrefix(name, prefix)) {
+                            items.push(makeItem(
+                                name,
+                                vscode.CompletionItemKind.Function,
+                                'ByteC FFI module instruction',
                                 wordRange
                             ));
                         }
