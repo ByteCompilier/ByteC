@@ -2,21 +2,44 @@
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
     "name": "ByteC",
     "scopeName": "source.bytec",
-
     "patterns": [
-        { "include": "#comments" },
-        { "include": "#strings" },
-        { "include": "#labels" },
-        { "include": "#syscalls" },
-        { "include": "#audio-instructions" },
-        { "include": "#instructions" },
-        { "include": "#stdlib-functions" },
-        { "include": "#condition-register" },
-        { "include": "#registers" },
-        { "include": "#operators" },
-        { "include": "#numbers" }
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#labels"
+        },
+        {
+            "include": "#syscalls"
+        },
+        {
+            "include": "#audio-instructions"
+        },
+        {
+            "include": "#ffi-instructions"
+        },
+        {
+            "include": "#instructions"
+        },
+        {
+            "include": "#stdlib-functions"
+        },
+        {
+            "include": "#condition-register"
+        },
+        {
+            "include": "#registers"
+        },
+        {
+            "include": "#operators"
+        },
+        {
+            "include": "#numbers"
+        }
     ],
-
     "repository": {
         "comments": {
             "patterns": [
@@ -26,7 +49,6 @@
                 }
             ]
         },
-
         "strings": {
             "patterns": [
                 {
@@ -42,7 +64,6 @@
                 }
             ]
         },
-
         "labels": {
             "patterns": [
                 {
@@ -59,7 +80,6 @@
                 }
             ]
         },
-
         "instructions": {
             "patterns": [
                 {
@@ -68,16 +88,14 @@
                 }
             ]
         },
-
         "audio-instructions": {
             "patterns": [
                 {
                     "name": "support.function.audio.bytec",
-                    "match": "(?i)\\b(AUDIO_INIT|AUDIO_CLOSE|AUDIO_READY|AUDIO_VOLUME|AUDIO_GET_VOLUME|AUDIO_LOAD_WAVE|AUDIO_UNLOAD_WAVE|AUDIO_IS_WAVE_VALID|AUDIO_WAVE_CROP|AUDIO_LOAD_SOUND|AUDIO_LOAD_SOUND_FROM_WAVE|AUDIO_LOAD_SOUND_ALIAS|AUDIO_UNLOAD_SOUND|AUDIO_UNLOAD_SOUND_ALIAS|AUDIO_IS_SOUND_VALID|AUDIO_EXPORT_WAVE|AUDIO_EXPORT_WAVE_AS_CODE|AUDIO_PLAY_SOUND|AUDIO_STOP_SOUND|AUDIO_PAUSE_SOUND|AUDIO_RESUME_SOUND|AUDIO_IS_SOUND_PLAYING|AUDIO_SET_SOUND_VOLUME|AUDIO_SET_SOUND_PITCH|AUDIO_SET_SOUND_PAN|LOAD_FFI|CALL_FFI|FREE_FFI)\\b"
+                    "match": "(?i)\\b(AUDIO_INIT|AUDIO_CLOSE|AUDIO_READY|AUDIO_VOLUME|AUDIO_GET_VOLUME|AUDIO_LOAD_WAVE|AUDIO_UNLOAD_WAVE|AUDIO_IS_WAVE_VALID|AUDIO_WAVE_CROP|AUDIO_LOAD_SOUND|AUDIO_LOAD_SOUND_FROM_WAVE|AUDIO_LOAD_SOUND_ALIAS|AUDIO_UNLOAD_SOUND|AUDIO_UNLOAD_SOUND_ALIAS|AUDIO_IS_SOUND_VALID|AUDIO_EXPORT_WAVE|AUDIO_EXPORT_WAVE_AS_CODE|AUDIO_PLAY_SOUND|AUDIO_STOP_SOUND|AUDIO_PAUSE_SOUND|AUDIO_RESUME_SOUND|AUDIO_IS_SOUND_PLAYING|AUDIO_SET_SOUND_VOLUME|AUDIO_SET_SOUND_PITCH|AUDIO_SET_SOUND_PAN)\\b"
                 }
             ]
         },
-
         "stdlib-functions": {
             "patterns": [
                 {
@@ -86,7 +104,6 @@
                 }
             ]
         },
-
         "syscalls": {
             "patterns": [
                 {
@@ -95,7 +112,6 @@
                 }
             ]
         },
-
         "condition-register": {
             "patterns": [
                 {
@@ -104,7 +120,6 @@
                 }
             ]
         },
-
         "registers": {
             "patterns": [
                 {
@@ -113,7 +128,6 @@
                 }
             ]
         },
-
         "operators": {
             "patterns": [
                 {
@@ -122,12 +136,19 @@
                 }
             ]
         },
-
         "numbers": {
             "patterns": [
                 {
                     "name": "constant.numeric.integer.bytec",
                     "match": "(?<![a-zA-Z0-9_])-?[0-9]+\\b"
+                }
+            ]
+        },
+        "ffi-instructions": {
+            "patterns": [
+                {
+                    "name": "support.function.ffi.bytec",
+                    "match": "(?i)\\\\b(LOAD_FFI|CALL_FFI|FREE_FFI)\\\\b"
                 }
             ]
         }
