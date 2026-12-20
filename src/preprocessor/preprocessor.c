@@ -7,7 +7,8 @@
 
 int preprocess_file(char *input) {
 #ifdef _WIN32
-    for (int i = 0; i < strlen(input); i++) {
+    size_t size = strlen(input);
+    for (size_t i = 0; i < size; i++) {
         input[i] = (char)tolower((unsigned char)input[i]);
     }
 #endif
