@@ -1,0 +1,6 @@
+; @expect-range: 1..2147483647
+MODULE ffi
+LOAD_FFI kernel32.dll
+CALL_FFI GetCurrentProcessId i64
+PR a
+FREE_FFI
