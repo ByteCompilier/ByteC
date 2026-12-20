@@ -41,6 +41,23 @@
 #define PATCH_VERSION 1
 #define GROUP_VERSION "Release 1.1.1"
 
+typedef struct {
+    bool is_free;
+    HMODULE hModule;
+}Dll;
+
+typedef struct {
+    FARPROC address;
+    int arg_count;
+    bool returns_void;
+} FFI_Function;
+
+typedef int64_t (*FFI_0)(void);
+typedef int64_t (*FFI_1)(int64_t);
+typedef int64_t (*FFI_2)(int64_t, int64_t);
+typedef void (*FFI_VOID_0)(void);
+typedef void (*FFI_VOID_1)(int64_t);
+typedef void (*FFI_VOID_2)(int64_t, int64_t);
 
 static int ignore_iniparser_errors(const char *format, ...) {
     (void) format;
@@ -191,6 +208,13 @@ no_lib:
     Sound sound_alias[1000] = {0};
     int sound_alias_counter = 0;
     char filename[1000] = "prep.bc";
+    Dll dll;
+    dll.hModule = NULL;
+    dll.is_free = true;
+    FFI_Function ffi;
+    ffi.returns_void = false;
+    ffi.address = NULL;
+    ffi.arg_count = 0;
     if (custom_build) {
         filename[0] = '\0';
         snprintf(filename, sizeof(filename), "%s", filename_for);
@@ -3324,6 +3348,125 @@ no_lib:
             }
             WaveFormat(&wave[index], ind, ind_t, ind_t_t);
         }
+        /*                      Module (ffi)                                           */
+        else if (strcmp(command_name, "LOAD_FFI") == 0 && ffi_mod) {
+            if (!dll.is_free) {
+                fclose(pfile);
+                printf("In line %d Cant load dll!", stroke_count);
+                return 1;
+            }
+            char final[1024] = "";
+            snprintf(final, sizeof(final), "%s %s %s %s", arg1, arg2, arg3, arg4);
+            dll.hModule = LoadLibraryA(final);
+            dll.is_free = false;
+        }
+        else if (strcmp(command_name, "CALL_FFI") == 0 && ffi_mod) {
+            if (dll.is_free || dll.hModule == NULL) {
+                fclose(pfile);
+                printf("In line %d Library not found!", stroke_count);
+                return 1;
+            }
+            ffi.address = GetProcAddress(dll.hModule, arg1);
+            if (strcmp(arg3, "") == 0) {
+                ffi.arg_count = 0;
+            }
+            else if (strcmp(arg4, "")== 0 && strcmp(arg3, "") != 0) {
+                ffi.arg_count = 1;
+            }
+            else if (strcmp(arg3, "") != 0 && strcmp(arg4, "") != 0) {
+                ffi.arg_count = 2;
+            }
+            if (strcmp(arg2, "void") == 0) {
+                ffi.returns_void = true;
+            }
+            else if (strcmp(arg2, "i64") == 0) {
+                ffi.returns_void = false;
+            }
+            else {
+                fclose(pfile);
+                printf("In line %d Unknown data type!", stroke_count);
+                return 1;
+            }
+            if (ffi.arg_count == 0 && ffi.returns_void) {
+                FFI_VOID_0 function = (FFI_VOID_0) ffi.address;
+                function();
+            }
+            else if (ffi.arg_count == 1 && ffi.returns_void) {
+                FFI_VOID_1 function = (FFI_VOID_1) ffi.address;
+                char *endptr;
+                int64_t name = strtoll(arg3, &endptr, 10);
+                if (endptr == arg3 || *endptr != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                function(name);
+            }
+            else if (ffi.arg_count == 2 && ffi.returns_void) {
+                FFI_VOID_2 function = (FFI_VOID_2) ffi.address;
+                char *endptr;
+                int64_t name = strtoll(arg3, &endptr, 10);
+                if (endptr == arg3 || *endptr != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                char *endptr_t;
+                int64_t name_t = strtoll(arg4, &endptr_t, 10);
+                if (endptr_t == arg4 || *endptr_t != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                function(name, name_t);
+            }
+            else if (ffi.arg_count == 0 && !ffi.returns_void) {
+                FFI_0 function = (FFI_0) ffi.address;
+                int64_t result = function();
+                registres[0] = result;
+            }
+            else if (ffi.arg_count == 1 && !ffi.returns_void) {
+                FFI_1 function = (FFI_1) ffi.address;
+                char *endptr;
+                int64_t name = strtoll(arg3, &endptr, 10);
+                if (endptr == arg3 || *endptr != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                int64_t result = function(name);
+                registres[0] = result;
+            }
+            else if (ffi.arg_count == 2 && !ffi.returns_void) {
+                FFI_2 function = (FFI_2) ffi.address;
+                char *endptr;
+                int64_t name = strtoll(arg3, &endptr, 10);
+                if (endptr == arg3 || *endptr != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                char *endptr_t;
+                int64_t name_t = strtoll(arg4, &endptr_t, 10);
+                if (endptr_t == arg4 || *endptr_t != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                int64_t result = function(name, name_t);
+                registres[0] = result;
+            }
+        }
+        else if (strcmp(command_name, "FREE_FFI") == 0 && ffi_mod) {
+            if (dll.is_free || dll.hModule == NULL) {
+                fclose(pfile);
+                printf("In line %d Library not found!", stroke_count);
+                return 1;
+            }
+            FreeLibrary(dll.hModule);
+            dll.hModule = NULL;
+            dll.is_free = true;
+        }
         /*                      Module (arithmetics operations)                        */
 
         else if (strcmp(command_name, "ADD") == 0) {
@@ -4657,7 +4800,7 @@ no_lib:
             if (strcmp(arg1, "audio") == 0) {
                 audio_mod = true;
             }
-            else if (strcmp(arg1, "ffi") == 0) {
+            else if (!ffi_mod && strcmp(arg1, "ffi") == 0) {
                 ffi_mod = true;
             }
             else {
