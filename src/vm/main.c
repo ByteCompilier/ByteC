@@ -19,6 +19,7 @@
 #include <stddef.h>
 #include <errno.h>
 #include <inttypes.h>
+#include <libloaderapi.h>
 
 #include "../../third_party/iniparser/iniparser.h"
 #include "../preprocessor/preprocessor.h"
@@ -181,6 +182,7 @@ no_lib:
     int sound_counter = 0;
     int counter = 0;
     bool audio_mod = false;
+    bool ffi_mod = false;
     int8_t code_if = 0;
     /*
     Music music[1000];
@@ -4654,6 +4656,9 @@ no_lib:
             }
             if (strcmp(arg1, "audio") == 0) {
                 audio_mod = true;
+            }
+            else if (strcmp(arg1, "ffi") == 0) {
+                ffi_mod = true;
             }
             else {
                 fclose(pfile);
