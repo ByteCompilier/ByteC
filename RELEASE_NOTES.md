@@ -1,42 +1,40 @@
-# ByteC 1.1.0
+# ByteC 1.1.1
 
-## What's New
+This release focuses on bug fixes, improved stability, installer improvements, and better argument validation.
 
-### Stack Support
-- Added a new stack to the ByteC virtual machine.
-- Stack capacity: 1000 `int64_t` values.
-- Added the `PUSH` instruction to push values onto the stack.
-- Added the `POP` instruction to retrieve values from the stack into registers.
-- Added Stack Overflow and Stack Underflow error handling.
-- Stack operations follow the LIFO (Last In, First Out) principle.
+## Bug Fixes
 
-### BPM Improvements
-- Fixed multiple memory leaks in BPM.
-- Improved memory cleanup when archive downloads fail.
-- Fixed memory leaks when opening `.parsed_version` and `conf.ini`.
-- Improved resource management and error handling.
+### Virtual Machine
+- Fixed argument validation for the `PUSH` instruction. Extra arguments are now rejected.
+- Fixed argument validation for the `POP` instruction. Extra arguments are now rejected.
 
-### Virtual Machine Improvements
-- Improved initialization of internal VM structures, including register stack, arguments, and return stack.
+### Preprocessor
+- Fixed case sensitivity of the `INCLUDE` directive. It is now recognized regardless of letter case.
+- Improved validation of preprocessor filenames to prevent using filenames containing `prep.bc`.
+- Fixed Windows filename handling by normalizing input paths to lowercase.
+- Optimized filename processing by calculating string length only once instead of calling `strlen()` on every loop iteration.
 
-### VS Code Extension
-- Added syntax highlighting for `PUSH` and `POP`.
-- Added autocomplete support for stack instructions.
-- Added descriptions for the new instructions in completion suggestions.
+### BPM
+- Fixed argument validation order in command handling to avoid accessing `argv[1]` before checking the argument count.
+- Improved command-line argument handling for `help`, `list`, `init`, and `search`.
 
-## Tests and Examples
-- Added tests for `PUSH` and `POP`.
-- Added LIFO behavior tests.
-- Added tests for all five general-purpose registers.
-- Added `int64_t` boundary tests.
-- Added stack capacity tests.
-- Added Stack Overflow and Stack Underflow tests.
-- Added invalid register handling tests for `POP`.
-- Added a new `examples/stack.bytec` example.
-- Updated audio examples and fixed existing example issues.
-- Improved test documentation.
+### Installer and Uninstaller
+- Added silent installation support through the `/S` argument.
+- Added silent uninstallation support through the `/S` argument.
+- Fixed a file handle leak when writing embedded installation resources fails.
+- Improved error handling when closing extracted resource files.
+- Added separate error reporting for resource writing and resource closing failures.
 
-## Version
-**1.1.0**
+## Testing
+- Performed a complete project rebuild.
+- Successfully passed all generated tests.
 
-Thank you for supporting ByteC!
+## Compatibility
+- Windows support maintained.
+- No breaking changes to the ByteC language syntax.
+
+---
+
+**Thank you for using ByteC!**
+
+Small core, endless possibilities.
