@@ -1,0 +1,5 @@
+; @expect-exit: nonzero
+; @expect-error: Function not found!
+MODULE ffi
+LOAD_FFI kernel32.dll
+CALL_FFI ByteC_Function_That_Does_Not_Exist_12345 i64

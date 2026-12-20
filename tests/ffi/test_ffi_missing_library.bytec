@@ -1,0 +1,4 @@
+; @expect-exit: nonzero
+; @expect-error: Cant load library!
+MODULE ffi
+LOAD_FFI bytec_missing_ffi_library_12345.dll

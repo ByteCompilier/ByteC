@@ -2,6 +2,7 @@
 """Discover and run ByteC tests using expectations stored in each .bytec file."""
 
 from pathlib import Path
+import os
 import re
 import subprocess
 import sys
@@ -142,6 +143,16 @@ def main() -> int:
         return 2
 
     test_files = sorted(TEST_ROOT.rglob("*.bytec"))
+    skipped = 0
+    if os.name != "nt":
+        # The FFI module loads native Windows DLLs and cannot run on other OSes.
+        ffi_tests = [
+            path for path in test_files
+            if "ffi" in path.relative_to(TEST_ROOT).parts
+        ]
+        skipped = len(ffi_tests)
+        test_files = [path for path in test_files if path not in ffi_tests]
+
     generated_tests = generated_critical_tests()
     if not test_files and not generated_tests:
         print("ERROR: no ByteC tests found under tests/")
@@ -151,7 +162,8 @@ def main() -> int:
     failed = 0
     print(
         f"Discovered {len(test_files)} source test(s) and "
-        f"{len(generated_tests)} generated critical test(s)."
+        f"{len(generated_tests)} generated critical test(s); "
+        f"{skipped} platform-specific test(s) skipped."
     )
 
     for test_path in test_files:
@@ -182,7 +194,7 @@ def main() -> int:
                 print(details)
                 failed += 1
 
-    print(f"\nResults: {passed} passed, {failed} failed, 0 skipped")
+    print(f"\nResults: {passed} passed, {failed} failed, {skipped} skipped")
     return 1 if failed else 0
 
 

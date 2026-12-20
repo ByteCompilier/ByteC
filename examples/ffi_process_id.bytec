@@ -1,0 +1,7 @@
+; Windows FFI example: print the current process ID.
+MODULE ffi
+
+LOAD_FFI kernel32.dll
+CALL_FFI GetCurrentProcessId i64
+PR a
+FREE_FFI

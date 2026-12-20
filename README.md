@@ -48,6 +48,29 @@ MODULE audio
 
 Place the module declaration before commands belonging to that module.
 
+### Windows FFI Module
+
+The FFI module allows ByteC programs to load a Windows DLL and call a small set of exported native functions. Enable it with `MODULE ffi`.
+
+```bytec
+MODULE ffi
+LOAD_FFI kernel32.dll
+CALL_FFI GetCurrentProcessId i64
+PR a
+FREE_FFI
+```
+
+The example calls the Windows `GetCurrentProcessId` function. Its `i64` result is placed in register `a`.
+
+| Command | Description |
+| :--- | :--- |
+| `LOAD_FFI <dll path>` | Load a Windows DLL. |
+| `CALL_FFI <function> <return type> [arg1] [arg2]` | Call an exported function with zero, one, or two integer arguments. |
+| `FREE_FFI` | Unload the currently loaded DLL. |
+
+Supported return types are `i64` and `void`. Arguments are decimal integer literals; returned `i64` values are stored in register `a`. The DLL function's real signature must match the selected return type and argument count exactly.
+
+**Important:** FFI is Windows-only in the current implementation. A DLL runs native code inside the ByteC process, so only load DLLs you trust. This initial version supports at most two `int64` arguments and does not support pointers, strings, floating-point values, structures, or callbacks.
 ### 🔊 Audio Module
 
 ByteC's Audio module is built on Raylib audio functionality. Enable it with `MODULE audio` before using Audio commands:
@@ -364,6 +387,7 @@ The `examples/` directory contains runnable, focused ByteC programs. Existing ex
 - [`count_loop.bytec`](examples/count_loop.bytec) — counting loop.
 - [`factorial.bytec`](examples/factorial.bytec) — factorial calculation using a loop.
 - [`functions.bytec`](examples/functions.bytec) — function calls, arguments, and return values.
+- [`ffi_process_id.bytec`](examples/ffi_process_id.bytec) — call the Windows `GetCurrentProcessId` function through FFI.
 - [`input_compare.bytec`](examples/input_compare.bytec) — input and branching based on comparison.
 - [`rand_game.bytec`](examples/rand_game.bytec) — random number guessing game.
 - [`random_number.bytec`](examples/random_number.bytec) — generate and print a random number.
