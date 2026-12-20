@@ -38,7 +38,7 @@ static bool extract_resource(const char *res_name, const char *output_path) {
     }
 
     size_t written = fwrite(ptr, 1, size, f);
-    if (written != size || fclose(f) != 0) {
+    if (written != size || (fclose(f)) != 0) {
         printf("Error: failed to write '%s'!\n", output_path);
         return false;
     }
@@ -46,7 +46,7 @@ static bool extract_resource(const char *res_name, const char *output_path) {
 }
 
 int main(int argc, char *argv[]) {
-    if (strcmp(argv[1], "/S") == 0) {
+    if (strcmp(argv[1], "/S") == 0 && argc >1 ){
         freopen("NUL", "w", stdout);
         freopen("NUL", "w", stderr);
     }

@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -32,6 +33,9 @@ int preprocess_file(const char *input) {
     while (fgets(buffer, sizeof(buffer), fp) != NULL) {
         parser(buffer, command, arg1, arg2, arg3, arg4, garbage);
         snprintf(path, sizeof(path), "%s %s %s %s %s", arg1, arg2, arg3,arg4, garbage);
+        for (int i = 0; command[i] != '\0'; i++) {
+            command[i] = (char)toupper((unsigned char)command[i]);
+        }
         if (strcmp(command, "INCLUDE") == 0) {
             if (fp_lib == NULL) {
                 printf("Error opening file\n");

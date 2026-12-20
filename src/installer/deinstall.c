@@ -6,7 +6,7 @@
 #include <string.h>
 
 int main(int argc, char *argv[]) {
-    if (strcmp(argv[1], "/S") == 0) {
+    if (argc > 1 && strcmp(argv[1], "/S") == 0) {
         freopen("NUL", "w", stdout);
         freopen("NUL", "w", stderr);
     }
