@@ -3358,6 +3358,11 @@ no_lib:
             char final[1024] = "";
             snprintf(final, sizeof(final), "%s %s %s %s", arg1, arg2, arg3, arg4);
             dll.hModule = LoadLibraryA(final);
+            if (dll.hModule == NULL) {
+                fclose(pfile);
+                printf("In line %d Cant load library!", stroke_count);
+                return 1;
+            }
             dll.is_free = false;
         }
         else if (strcmp(command_name, "CALL_FFI") == 0 && ffi_mod) {
@@ -3367,6 +3372,11 @@ no_lib:
                 return 1;
             }
             ffi.address = GetProcAddress(dll.hModule, arg1);
+            if (ffi.address == NULL) {
+                fclose(pfile);
+                printf("In line %d Function not found!", stroke_count);
+                return 1;
+            }
             if (strcmp(arg3, "") == 0) {
                 ffi.arg_count = 0;
             }
@@ -4827,6 +4837,11 @@ no_lib:
         command[0] = '\0';
         arg4[0] = '\0';
         garbage[0] = '\0';
+    }
+    if (!dll.is_free && dll.hModule != NULL) {
+        FreeLibrary(dll.hModule);
+        dll.hModule = NULL;
+        dll.is_free = true;
     }
     fclose(pfile);
     pfile = NULL;
