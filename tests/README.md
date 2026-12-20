@@ -7,6 +7,7 @@ This directory contains ByteC source tests and a generated critical arithmetic m
 - `vm/` — arithmetic, registers, comparisons, jumps, calls, argument passing, and stack operations.
 - `std/` — programs that include and exercise files from `../std`.
 - `errors/` — negative inputs that verify error handling, including stack underflow and overflow.
+- `ffi/` — Windows-only tests for DLL loading, exported function lookup, and native calls.
 - `critical/` — numbered critical regression tests.
 - `critical_matrix.py` — generates 500 additional deterministic arithmetic boundary cases covering `ADD`, `SUB`, `MUL`, `DIV`, and `MOD`.
 - `run_tests.py` — discovers source tests and executes the generated matrix.
@@ -19,7 +20,7 @@ From the repository root:
 python tests/run_tests.py path\to\ByteC.exe
 ```
 
-Each test runs in a separate ByteC process. Generated test files are temporary and are removed automatically after the run.
+Each test runs in a separate ByteC process. Generated test files are temporary and are removed automatically after the run. FFI tests run on Windows only; they are automatically skipped on other operating systems.
 
 You can also run an individual source test:
 
