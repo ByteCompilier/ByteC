@@ -354,6 +354,11 @@ no_lib:
         }
         /*                   Module (stack)                      */
         else if (strcmp(command_name, "PUSH") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (stack_top >998) {
                 fclose(pfile);
                 printf("In line %d Stack overflow!", stroke_count);
@@ -386,6 +391,11 @@ no_lib:
                 stack[stack_top] = put;
             }
         }else if (strcmp(command_name, "POP") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
             if (stack_top < 0) {
                 fclose(pfile);
                 printf("In line %d Stack underflow!", stroke_count);
