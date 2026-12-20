@@ -1,9 +1,9 @@
 {
   "name": "bytec-language-support",
   "displayName": "ByteC Language Tools",
-  "description": "Syntax highlighting and language support for ByteC programming language, including stack instructions.",
+  "description": "Syntax highlighting and language support for ByteC, including stack, audio, and Windows FFI instructions.",
   "publisher": "ByteCompilier",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "main": "./extension.js",
   "repository": {
     "type": "git",
@@ -16,16 +16,25 @@
     "Programming Languages"
   ],
   "contributes": {
-    "languages": [{
-      "id": "bytec",
-      "aliases": ["ByteC", "bytec"],
-      "extensions": [".bytec"],
-      "configuration": "./language-configuration.json"
-    }],
-    "grammars": [{
-      "language": "bytec",
-      "scopeName": "source.bytec",
-      "path": "./syntaxes/bytec.tmLanguage.json"
-    }]
+    "languages": [
+      {
+        "id": "bytec",
+        "aliases": [
+          "ByteC",
+          "bytec"
+        ],
+        "extensions": [
+          ".bytec"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bytec",
+        "scopeName": "source.bytec",
+        "path": "./syntaxes/bytec.tmLanguage.json"
+      }
+    ]
   }
 }
