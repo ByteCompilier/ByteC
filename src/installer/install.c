@@ -40,6 +40,7 @@ static bool extract_resource(const char *res_name, const char *output_path) {
     size_t written = fwrite(ptr, 1, size, f);
     if (written != size) {
         printf("Error: failed to write '%s'!\n", output_path);
+        fclose(f);
         return false;
     }
     if (fclose(f) != 0) {
