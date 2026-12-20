@@ -37,9 +37,9 @@
 
 #define NAME_VERSION "Release"
 #define MAJOR_VERSION 1
-#define MINOR_VERSION 1
-#define PATCH_VERSION 1
-#define GROUP_VERSION "Release 1.1.1"
+#define MINOR_VERSION 2
+#define PATCH_VERSION 0
+#define GROUP_VERSION "Release 1.2.0"
 
 typedef struct {
     bool is_free;
@@ -169,7 +169,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version Release 1.1.1!\n");
+        printf("Version Release 1.2.0!\n");
         return 0;
     }
     if (argc < 2) {

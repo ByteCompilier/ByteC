@@ -1,40 +1,34 @@
-# ByteC 1.1.1
+# ByteC 1.2.0
 
-This release focuses on bug fixes, improved stability, installer improvements, and better argument validation.
+## New Features
 
-## Bug Fixes
+### Windows FFI
+- Added documentation for the Windows Foreign Function Interface (FFI).
+- Documented `LOAD_FFI`, `CALL_FFI` and `FREE_FFI`.
+- Added an example demonstrating how to call `GetCurrentProcessId` from `kernel32.dll`.
+- Documented supported return types, arguments and current limitations.
 
-### Virtual Machine
-- Fixed argument validation for the `PUSH` instruction. Extra arguments are now rejected.
-- Fixed argument validation for the `POP` instruction. Extra arguments are now rejected.
+## Tests
+- Added a test for calling `GetCurrentProcessId`.
+- Added tests for missing DLLs and missing exported functions.
+- Updated the test runner to skip Windows-specific FFI tests on non-Windows platforms.
 
-### Preprocessor
-- Fixed case sensitivity of the `INCLUDE` directive. It is now recognized regardless of letter case.
-- Improved validation of preprocessor filenames to prevent using filenames containing `prep.bc`.
-- Fixed Windows filename handling by normalizing input paths to lowercase.
-- Optimized filename processing by calculating string length only once instead of calling `strlen()` on every loop iteration.
+## VS Code Extension
+- Added autocompletion for `LOAD_FFI`, `CALL_FFI` and `FREE_FFI` inside `MODULE ffi`.
+- Added syntax highlighting for FFI instructions.
+- Updated extension documentation.
+- Updated the extension package version to `0.0.3`.
 
-### BPM
-- Fixed argument validation order in command handling to avoid accessing `argv[1]` before checking the argument count.
-- Improved command-line argument handling for `help`, `list`, `init`, and `search`.
+## Documentation
+- Updated the main README with Windows FFI documentation.
+- Added a reference to the new FFI example.
+- Expanded the test documentation.
 
-### Installer and Uninstaller
-- Added silent installation support through the `/S` argument.
-- Added silent uninstallation support through the `/S` argument.
-- Fixed a file handle leak when writing embedded installation resources fails.
-- Improved error handling when closing extracted resource files.
-- Added separate error reporting for resource writing and resource closing failures.
+## Notes
+- Windows FFI is currently Windows-only.
+- FFI calls support up to two integer arguments.
+- Native DLLs should only be loaded from trusted sources.
 
-## Testing
-- Performed a complete project rebuild.
-- Successfully passed all generated tests.
+**Thank you for supporting ByteC!**
 
-## Compatibility
-- Windows support maintained.
-- No breaking changes to the ByteC language syntax.
-
----
-
-**Thank you for using ByteC!**
-
-Small core, endless possibilities.
+Repository: https://github.com/ByteCompilier/ByteC
