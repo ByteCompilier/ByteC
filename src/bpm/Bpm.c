@@ -311,7 +311,7 @@ int main(int argc, char *argv[]) {
         }
         iniparser_freedict(ini);
         return 0;
-    } else if (strcmp(argv[1], "help") == 0 && argc == 2) {
+    } else if (argc == 2 && strcmp(argv[1], "help") == 0 ) {
         DWORD m = 0;
         HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
         if (GetConsoleMode(h, &m)) SetConsoleMode(h, m | 0x0004);
@@ -338,7 +338,7 @@ int main(int argc, char *argv[]) {
         printf("  \033[90mbpm list\033[0m\n"
             "  \033[90mbpm init\033[0m\n"
             "  \033[90mbpm search\033[0m\n");
-    } else if (strcmp(argv[1], "list") == 0 && argc == 2) {
+    } else if ( argc == 2 && strcmp(argv[1], "list") == 0) {
         DWORD m = 0;
         HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
         if (GetConsoleMode(h, &m)) SetConsoleMode(h, m | 0x0004);
@@ -368,7 +368,7 @@ int main(int argc, char *argv[]) {
 
         iniparser_freedict(ini);
         return 0;
-    } else if (strcmp(argv[1], "init") == 0 && argc == 2) {
+    } else if (argc == 2 && strcmp(argv[1], "init") == 0) {
         system("mkdir .\\libs 2>nul");
         system("type nul > .\\libs\\.parsed_version 2>nul");
         system("type nul > conf.ini 2>nul");
@@ -391,7 +391,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
         printf("Successfully initialised project!\n");
         return 0;
-    } else if (strcmp(argv[1], "search") == 0 && argc == 3) {
+    } else if (argc == 3 && strcmp(argv[1], "search") == 0) {
         char url[1024] = "";
         if (strlen(argv[2]) > 1023) {
             printf("Big package name");

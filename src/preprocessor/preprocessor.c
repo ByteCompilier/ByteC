@@ -6,7 +6,8 @@
 #include "../parser/parser.h"
 
 int preprocess_file(const char *input) {
-    if (strcmp(input, "prep.bc") == 0) {
+    if (strstr(input, "prep.bc") != NULL) {
+        printf("Invalid preprocess filename!");
         return 1;
     }
     FILE *fp = fopen(input, "r");
