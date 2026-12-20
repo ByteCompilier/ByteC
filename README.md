@@ -387,6 +387,7 @@ The `examples/` directory contains runnable, focused ByteC programs. Existing ex
 - [`count_loop.bytec`](examples/count_loop.bytec) — counting loop.
 - [`factorial.bytec`](examples/factorial.bytec) — factorial calculation using a loop.
 - [`functions.bytec`](examples/functions.bytec) — function calls, arguments, and return values.
+- [`ffi_process_id.bytec`](examples/ffi_process_id.bytec) — call the Windows `GetCurrentProcessId` function through FFI.
 - [`input_compare.bytec`](examples/input_compare.bytec) — input and branching based on comparison.
 - [`rand_game.bytec`](examples/rand_game.bytec) — random number guessing game.
 - [`random_number.bytec`](examples/random_number.bytec) — generate and print a random number.
