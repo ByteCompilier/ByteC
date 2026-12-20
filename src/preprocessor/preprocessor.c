@@ -5,7 +5,12 @@
 
 #include "../parser/parser.h"
 
-int preprocess_file(const char *input) {
+int preprocess_file(char *input) {
+#ifdef _WIN32
+    for (int i = 0; i < strlen(input); i++) {
+        input[i] = (char)tolower((unsigned char)input[i]);
+    }
+#endif
     if (strstr(input, "prep.bc") != NULL) {
         printf("Invalid preprocess filename!");
         return 1;
