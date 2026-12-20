@@ -9,6 +9,7 @@ Syntax highlighting and language support for the ByteC programming language in V
 - Register suggestions (`a`, `b`, `c`, `d`, `e`, `ZS`).
 - Automatic detection of functions and labels.
 - Code completion for audio module instructions when `MODULE audio` is enabled.
+- Code completion for FFI instructions when `MODULE ffi` is enabled.
 - Suggestions for included ByteC functions and labels.
 
 ## Supported File Extensions
