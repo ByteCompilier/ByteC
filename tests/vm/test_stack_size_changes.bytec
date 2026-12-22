@@ -1,0 +1,16 @@
+; STACK_SIZE tracks successful PUSH and POP operations.
+; @expect-output: 0,1,2,1,0
+STACK_SIZE a
+PR a
+PUSH 10
+STACK_SIZE b
+PR b
+PUSH 20
+STACK_SIZE c
+PR c
+POP d
+STACK_SIZE e
+PR e
+POP d
+STACK_SIZE a
+PR a
