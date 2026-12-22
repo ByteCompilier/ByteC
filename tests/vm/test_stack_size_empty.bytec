@@ -1,0 +1,4 @@
+; STACK_SIZE reports zero when the data stack is empty.
+; @expect-output: 0
+STACK_SIZE a
+PR a
