@@ -1,0 +1,4 @@
+; STACK_SIZE must receive a valid general-purpose register.
+; @expect-exit: nonzero
+; @expect-error: Unknown register
+STACK_SIZE ZS
