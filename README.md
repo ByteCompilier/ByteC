@@ -24,6 +24,7 @@ Since ByteC emulates an 64-bit architecture, it operates with strict hardware-li
 * `PR <reg>` — Print the current register value to the screen/terminal.
 * `PUSH <reg/val>` — Move number or register to stack.
 * `POP <reg>` — Move last stack number to register.
+* `STACK_SIZE <reg>` — Store the current number of values on the data stack in the specified register (0 when empty).
 * `JMP <label>` — Jump to label.
 * `JIT <label>` — Jump to label if CMP return's 1.
 * `JIF <label>` — Jump to label if CMP return's 0.
@@ -387,6 +388,8 @@ The `examples/` directory contains runnable, focused ByteC programs. Existing ex
 - [`count_loop.bytec`](examples/count_loop.bytec) — counting loop.
 - [`factorial.bytec`](examples/factorial.bytec) — factorial calculation using a loop.
 - [`functions.bytec`](examples/functions.bytec) — function calls, arguments, and return values.
+- [`stack.bytec`](examples/stack.bytec) — basic stack operations using `PUSH` and `POP`.
+- [`stack_size.bytec`](examples/stack_size.bytec) — inspect the current stack size before and after stack operations.
 - [`ffi_process_id.bytec`](examples/ffi_process_id.bytec) — call the Windows `GetCurrentProcessId` function through FFI.
 - [`input_compare.bytec`](examples/input_compare.bytec) — input and branching based on comparison.
 - [`rand_game.bytec`](examples/rand_game.bytec) — random number guessing game.
