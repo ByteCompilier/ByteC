@@ -1,0 +1,6 @@
+; STACK_SIZE stores its result in the requested register.
+; @expect-output: 2
+PUSH 10
+PUSH 20
+STACK_SIZE e
+PR e
