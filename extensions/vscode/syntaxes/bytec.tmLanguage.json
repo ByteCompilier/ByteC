@@ -84,7 +84,7 @@
             "patterns": [
                 {
                     "name": "keyword.instruction.bytec",
-                    "match": "(?i)\\b(MOV|ADD|SUB|MUL|DIV|MOD|NEG|PR|JMP|JIT|JIF|CMP|INC|DEC|PUSH|POP|CALL|RET|ARG|INCLUDE|MODULE|IN|PRINTSTR)\\b"
+                    "match": "(?i)\\b(MOV|ADD|SUB|MUL|DIV|MOD|NEG|PR|JMP|JIT|JIF|CMP|INC|DEC|PUSH|POP|STACK_SIZE|CALL|RET|ARG|INCLUDE|MODULE|IN|PRINTSTR)\\b"
                 }
             ]
         },
