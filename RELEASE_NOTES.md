@@ -1,61 +1,39 @@
-# ByteC — Development Update
+# ByteC 1.3.0 — Stack Size Support
 
-## New Instruction: `STACK_SIZE`
+## New Instruction
 
-- Added `STACK_SIZE <reg>` to read the current number of values stored on the data stack.
-- The result is written to the specified general-purpose register.
-- An empty stack reports `0`; each successful `PUSH` increases the value by one, and each successful `POP` decreases it by one.
+### `STACK_SIZE <reg>`
+
+ByteC now officially supports the `STACK_SIZE` instruction.
+
+- Retrieves the current number of values stored on the data stack.
+- Stores the result in the specified register (`a`–`e`).
+- Returns `0` when the stack is empty.
+- Reflects changes after every successful `PUSH` and `POP`.
+- Rejects invalid registers and additional arguments.
 
 ## Examples and Tests
 
-- Added `examples/stack_size.bytec` demonstrating stack-size checks before and after `PUSH` and `POP`.
-- Added tests for an empty stack, changing stack size, register selection, an invalid destination register, and unexpected extra arguments.
-- Updated the test documentation with `STACK_SIZE` coverage.
+- Added `examples/stack_size.bytec`.
+- Added tests for empty stacks.
+- Added tests for stack size changes.
+- Added register selection tests.
+- Added error tests for invalid registers and extra arguments.
 
 ## VS Code Extension
 
-- Added `STACK_SIZE` to instruction completion and syntax highlighting.
-- Added an instruction-specific completion description.
-- Updated the extension package version from `0.0.3` to `0.0.4`.
+- Added `STACK_SIZE` code completion.
+- Added syntax highlighting.
+- Added an instruction description.
+- Updated extension source version to `0.0.4`.
 
 ## Documentation
 
-- Documented `STACK_SIZE <reg>` in the main README.
-- Added the new stack-size example to the examples list.
+- Updated the main README.
+- Updated the VS Code extension README.
+- Updated test documentation.
+- Added the new example to the examples list.
 
----
+## Compatibility
 
-# ByteC 1.2.0
-
-## New Features
-
-### Windows FFI
-- Added documentation for the Windows Foreign Function Interface (FFI).
-- Documented `LOAD_FFI`, `CALL_FFI` and `FREE_FFI`.
-- Added an example demonstrating how to call `GetCurrentProcessId` from `kernel32.dll`.
-- Documented supported return types, arguments and current limitations.
-
-## Tests
-- Added a test for calling `GetCurrentProcessId`.
-- Added tests for missing DLLs and missing exported functions.
-- Updated the test runner to skip Windows-specific FFI tests on non-Windows platforms.
-
-## VS Code Extension
-- Added autocompletion for `LOAD_FFI`, `CALL_FFI` and `FREE_FFI` inside `MODULE ffi`.
-- Added syntax highlighting for FFI instructions.
-- Updated extension documentation.
-- Updated the extension package version to `0.0.3`.
-
-## Documentation
-- Updated the main README with Windows FFI documentation.
-- Added a reference to the new FFI example.
-- Expanded the test documentation.
-
-## Notes
-- Windows FFI is currently Windows-only.
-- FFI calls support up to two integer arguments.
-- Native DLLs should only be loaded from trusted sources.
-
-**Thank you for supporting ByteC!**
-
-Repository: https://github.com/ByteCompilier/ByteC
+This release introduces the `STACK_SIZE` instruction. Existing instructions remain unchanged.
