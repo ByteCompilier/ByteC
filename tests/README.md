@@ -41,6 +41,7 @@ The stack tests cover:
 - Restoring values into all five general-purpose registers.
 - Signed 64-bit boundary values.
 - The full 1000-element stack capacity.
+- `STACK_SIZE` on an empty stack and after `PUSH`/`POP` operations, including writing the result to a selected register.
 - Stack underflow, stack overflow, and invalid POP destination registers.
 
 ## Notes
