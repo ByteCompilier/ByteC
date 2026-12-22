@@ -1,0 +1,4 @@
+; STACK_SIZE accepts exactly one register operand.
+; @expect-exit: nonzero
+; @expect-error: Unknown arguments
+STACK_SIZE a b
