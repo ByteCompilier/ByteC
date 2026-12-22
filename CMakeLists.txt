@@ -13,7 +13,6 @@ add_executable(ByteC
         src/parser/parser.c
         src/preprocessor/preprocessor.c
 )
-
 add_executable(bytec_installer
         src/installer/install.c
         resources.rc

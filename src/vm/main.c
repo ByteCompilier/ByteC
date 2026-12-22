@@ -6,7 +6,6 @@
 // // TODO: ADD, SUB, MUL owerflow fix for RC 3
 
 
-
 #include <stdio.h>//include stdio.h library
 #include <string.h> // include string.h library
 #include <stdint.h>
@@ -44,7 +43,7 @@
 typedef struct {
     bool is_free;
     HMODULE hModule;
-}Dll;
+} Dll;
 
 typedef struct {
     FARPROC address;
@@ -52,17 +51,29 @@ typedef struct {
     bool returns_void;
 } FFI_Function;
 
+typedef struct {
+    bool is_pointer;
+    bool is_free;
+    char typeof_pointer;
+} Reg;
+
 typedef int64_t (*FFI_0)(void);
+
 typedef int64_t (*FFI_1)(int64_t);
+
 typedef int64_t (*FFI_2)(int64_t, int64_t);
+
 typedef void (*FFI_VOID_0)(void);
+
 typedef void (*FFI_VOID_1)(int64_t);
+
 typedef void (*FFI_VOID_2)(int64_t, int64_t);
 
 static int ignore_iniparser_errors(const char *format, ...) {
     (void) format;
     return 0;
 }
+
 int main(int argc, char *argv[]) {
     iniparser_set_error_callback(ignore_iniparser_errors);
     //main function
@@ -107,7 +118,7 @@ int main(int argc, char *argv[]) {
             printf("Preprocess error!\n");
             return 1;
         }
-        no_pi:;
+    no_pi:;
         const char *array_s_s = iniparser_getstring(ini, "run:file", NULL);
         if (array_s_s == NULL) {
             printf("Configuration error!\n");
@@ -121,7 +132,7 @@ int main(int argc, char *argv[]) {
             }
         }
         int n = snprintf(filename_for, sizeof(filename_for), "%s", array_s_s);
-        if (n < 0 || (size_t)n >= sizeof(filename_for)) {
+        if (n < 0 || (size_t) n >= sizeof(filename_for)) {
             iniparser_freedict(ini);
             printf("Configuration error!\n");
             return 1;
@@ -215,6 +226,12 @@ no_lib:
     ffi.returns_void = false;
     ffi.address = NULL;
     ffi.arg_count = 0;
+    Reg reg[5];
+    for (int i = 0; i < 5; i++) {
+        reg[i].is_free = true;
+        reg[i].is_pointer = false;
+        reg[i].typeof_pointer = 'n';
+    }
     if (custom_build) {
         filename[0] = '\0';
         snprintf(filename, sizeof(filename), "%s", filename_for);
@@ -233,8 +250,8 @@ no_lib:
         /*             Ignore commands            */
         stroke_count++;
         if (strcmp(command_name, "\n") == 0 || strcmp(command_name, " ") == 0 || strcmp(command_name, "") == 0 ||
-             strcmp(command_name, ":") == 0 || strcmp(command_name, ";") == 0 || strcmp(command_name, "INCLUDE") ==
-             0) {
+            strcmp(command_name, ":") == 0 || strcmp(command_name, ";") == 0 || strcmp(command_name, "INCLUDE") ==
+            0) {
             command_name[0] = '\0';
             command[0] = '\0';
             arg1[0] = '\0';
@@ -255,7 +272,7 @@ no_lib:
             return 1;
         }
         for (int i = 0; command_name[i] != '\0'; i++) {
-            command_name[i] = (char)toupper((unsigned char)command_name[i]);
+            command_name[i] = (char) toupper((unsigned char) command_name[i]);
         }
 
         /*                       module (memory)                          */
@@ -267,9 +284,20 @@ no_lib:
                 return 1;
             }
             if (strcmp(arg1, "a") == 0) {
+                /*
+                if (reg[0].is_pointer) {
+                    reg[0].is_pointer = false;
+                    reg[0].typeof_pointer = 'n';
+                }*/
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
                 if (strcmp(arg2, "a") == 0) {
+                    /*
+                    if (reg[0].is_pointer) {
+                        if (reg[0].typeof_pointer == 'r') {
+                            registres[0] = (int64_t)*registres[0];
+                        }
+                    }*/
                     registres[0] = registres[0];
                 } else if (strcmp(arg2, "b") == 0) {
                     registres[0] = registres[1];
@@ -288,6 +316,11 @@ no_lib:
                     registres[0] = put;
                 }
             } else if (strcmp(arg1, "b") == 0) {
+                /*
+                if (reg[1].is_pointer) {
+                    reg[1].is_pointer = false;
+                    reg[1].typeof_pointer = 'n';
+                }*/
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
                 if (strcmp(arg2, "a") == 0) {
@@ -309,6 +342,11 @@ no_lib:
                     registres[1] = put;
                 }
             } else if (strcmp(arg1, "c") == 0) {
+                /*
+                if (reg[2].is_pointer) {
+                    reg[2].is_pointer = false;
+                    reg[2].typeof_pointer = 'n';
+                }*/
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
                 if (strcmp(arg2, "a") == 0) {
@@ -330,6 +368,11 @@ no_lib:
                     registres[2] = put;
                 }
             } else if (strcmp(arg1, "d") == 0) {
+                /*
+                if (reg[3].is_pointer) {
+                    reg[3].is_pointer = false;
+                    reg[3].typeof_pointer = 'n';
+                }*/
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
                 if (strcmp(arg2, "a") == 0) {
@@ -351,6 +394,11 @@ no_lib:
                     registres[3] = put;
                 }
             } else if (strcmp(arg1, "e") == 0) {
+                /*
+                if (reg[4].is_pointer) {
+                    reg[4].is_pointer = false;
+                    reg[4].typeof_pointer = 'n';
+                }*/
                 char *endptr;
                 int64_t put = strtoll(arg2, &endptr, 10);
                 if (strcmp(arg2, "a") == 0) {
@@ -378,6 +426,224 @@ no_lib:
                 return 1;
             }
         }
+        /*                   Module (pointers and dynamic memory)
+        else if (strcmp(command_name, "ADDR") == 0) {
+            if (strcmp(arg1, "reg") == 0) {
+                if (strcmp(arg2, "a") == 0) {
+                    if (strcmp(arg3, "a") == 0) {
+                        reg[0].is_pointer = true;
+                        reg[0].typeof_pointer = 'r';
+                        registres[0] = (int64_t)(uintptr_t)&registres[0];
+                    }
+                    else if (strcmp(arg3, "b") == 0) {
+                        reg[1].is_pointer = true;
+                        reg[1].typeof_pointer = 'r';
+                        registres[0] = (int64_t)(uintptr_t)&registres[1];
+                    }
+                    else if (strcmp(arg3, "c") == 0) {
+                        reg[2].is_pointer = true;
+                        reg[2].typeof_pointer = 'r';
+                        registres[0] = (int64_t)(uintptr_t)&registres[2];
+                    }
+                    else if (strcmp(arg3, "d") == 0) {
+                        reg[3].is_pointer = true;
+                        reg[3].typeof_pointer = 'r';
+                        registres[0] = (int64_t)(uintptr_t)&registres[3];
+                    }
+                    else if (strcmp(arg3, "e") == 0) {
+                        reg[4].is_pointer = true;
+                        reg[4].typeof_pointer = 'r';
+                        registres[0] = (int64_t)(uintptr_t)&registres[4];
+                    }
+                    else {
+                        fclose(pfile);
+                        printf("In line %d Unknown register!", stroke_count);
+                        return 1;
+                    }
+                }else if (strcmp(arg2, "b") == 0) {
+                    if (strcmp(arg3, "a") == 0) {
+                        reg[0].is_pointer = true;
+                        reg[0].typeof_pointer = 'r';
+                        registres[1] = (int64_t)(uintptr_t)&registres[0];
+                    }
+                    else if (strcmp(arg3, "b") == 0) {
+                        reg[1].is_pointer = true;
+                        reg[1].typeof_pointer = 'r';
+                        registres[1] = (int64_t)(uintptr_t)&registres[1];
+                    }
+                    else if (strcmp(arg3, "c") == 0) {
+                        reg[2].is_pointer = true;
+                        reg[2].typeof_pointer = 'r';
+                        registres[1] = (int64_t)(uintptr_t)&registres[2];
+                    }
+                    else if (strcmp(arg3, "d") == 0) {
+                        reg[3].is_pointer = true;
+                        reg[3].typeof_pointer = 'r';
+                        registres[1] = (int64_t)(uintptr_t)&registres[3];
+                    }
+                    else if (strcmp(arg3, "e") == 0) {
+                        reg[4].is_pointer = true;
+                        reg[4].typeof_pointer = 'r';
+                        registres[1] = (int64_t)(uintptr_t)&registres[4];
+                    }
+                    else {
+                        fclose(pfile);
+                        printf("In line %d Unknown register!", stroke_count);
+                        return 1;
+                    }
+                }
+                else if (strcmp(arg2, "c") == 0) {
+                    if (strcmp(arg3, "a") == 0) {
+                        reg[0].is_pointer = true;
+                        reg[0].typeof_pointer = 'r';
+                        registres[2] = (int64_t)(uintptr_t)&registres[0];
+                    }
+                    else if (strcmp(arg3, "b") == 0) {
+                        reg[1].is_pointer = true;
+                        reg[1].typeof_pointer = 'r';
+                        registres[2] = (int64_t)(uintptr_t)&registres[1];
+                    }
+                    else if (strcmp(arg3, "c") == 0) {
+                        reg[2].is_pointer = true;
+                        reg[2].typeof_pointer = 'r';
+                        registres[2] = (int64_t)(uintptr_t)&registres[2];
+                    }
+                    else if (strcmp(arg3, "d") == 0) {
+                        reg[3].is_pointer = true;
+                        reg[3].typeof_pointer = 'r';
+                        registres[2] = (int64_t)(uintptr_t)&registres[3];
+                    }
+                    else if (strcmp(arg3, "e") == 0) {
+                        reg[4].is_pointer = true;
+                        reg[4].typeof_pointer = 'r';
+                        registres[2] = (int64_t)(uintptr_t)&registres[4];
+                    }
+                    else {
+                        fclose(pfile);
+                        printf("In line %d Unknown register!", stroke_count);
+                        return 1;
+                    }
+                }
+                else if (strcmp(arg2, "d") == 0) {
+                    if (strcmp(arg3, "a") == 0) {
+                        reg[0].is_pointer = true;
+                        reg[0].typeof_pointer = 'r';
+                        registres[3] = (int64_t)(uintptr_t)&registres[0];
+                    }
+                    else if (strcmp(arg3, "b") == 0) {
+                        reg[1].is_pointer = true;
+                        reg[1].typeof_pointer = 'r';
+                        registres[3] = (int64_t)(uintptr_t)&registres[1];
+                    }
+                    else if (strcmp(arg3, "c") == 0) {
+                        reg[2].is_pointer = true;
+                        reg[2].typeof_pointer = 'r';
+                        registres[3] = (int64_t)(uintptr_t)&registres[2];
+                    }
+                    else if (strcmp(arg3, "d") == 0) {
+                        reg[3].is_pointer = true;
+                        reg[3].typeof_pointer = 'r';
+                        registres[3] = (int64_t)(uintptr_t)&registres[3];
+                    }
+                    else if (strcmp(arg3, "e") == 0) {
+                        reg[4].is_pointer = true;
+                        reg[4].typeof_pointer = 'r';
+                        registres[3] = (int64_t)(uintptr_t)&registres[4];
+                    }
+                    else {
+                        fclose(pfile);
+                        printf("In line %d Unknown register!", stroke_count);
+                        return 1;
+                    }
+                }
+                else if (strcmp(arg2, "e") == 0) {
+                    if (strcmp(arg3, "a") == 0) {
+                        reg[0].is_pointer = true;
+                        reg[0].typeof_pointer = 'r';
+                        registres[4] = (int64_t)(uintptr_t)&registres[0];
+                    }
+                    else if (strcmp(arg3, "b") == 0) {
+                        reg[1].is_pointer = true;
+                        reg[1].typeof_pointer = 'r';
+                        registres[4] = (int64_t)(uintptr_t)&registres[1];
+                    }
+                    else if (strcmp(arg3, "c") == 0) {
+                        reg[2].is_pointer = true;
+                        reg[2].typeof_pointer = 'r';
+                        registres[4] = (int64_t)(uintptr_t)&registres[2];
+                    }
+                    else if (strcmp(arg3, "d") == 0) {
+                        reg[3].is_pointer = true;
+                        reg[3].typeof_pointer = 'r';
+                        registres[4] = (int64_t)(uintptr_t)&registres[3];
+                    }
+                    else if (strcmp(arg3, "e") == 0) {
+                        reg[4].is_pointer = true;
+                        reg[4].typeof_pointer = 'r';
+                        registres[4] = (int64_t)(uintptr_t)&registres[4];
+                    }
+                    else {
+                        fclose(pfile);
+                        printf("In line %d Unknown register!", stroke_count);
+                        return 1;
+                    }
+                }
+                else {
+                    fclose(pfile);
+                    printf("In line %d Unknown register!", stroke_count);
+                    return 1;
+                }
+            }
+            else if (strcmp(arg1, "stack") == 0) {
+                char *endptr;
+                int64_t stack_adress = strtoll(arg3, &endptr, 10);
+                if (endptr == arg3 || *endptr != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                if (stack_adress > 1000 || stack_adress < 1) {
+                    fclose(pfile);
+                    printf("In line %d Unknown index!", stroke_count);
+                    return 1;
+                }
+                if (strcmp(arg2, "a") == 0) {
+                    reg[0].is_pointer = true;
+                    reg[0].typeof_pointer = 's';
+                    registres[0] = (int64_t)(uintptr_t)&stack[stack_adress -1];
+                }
+                else if (strcmp(arg2, "b") == 0) {
+                    reg[1].is_pointer = true;
+                    reg[1].typeof_pointer = 's';
+                    registres[1] = (int64_t)(uintptr_t)&stack[stack_adress -1];
+                }
+                else if (strcmp(arg2, "c") == 0) {
+                    reg[2].is_pointer = true;
+                    reg[2].typeof_pointer = 's';
+                    registres[2] = (int64_t)(uintptr_t)&stack[stack_adress -1];
+                }
+                else if (strcmp(arg2, "d") == 0) {
+                    reg[3].is_pointer = true;
+                    reg[3].typeof_pointer = 's';
+                    registres[3] = (int64_t)(uintptr_t)&stack[stack_adress -1];
+                }
+                else if (strcmp(arg2, "e") == 0) {
+                    reg[4].is_pointer = true;
+                    reg[4].typeof_pointer = 's';
+                    registres[4] = (int64_t)(uintptr_t)&stack[stack_adress -1];
+                }
+                else {
+                    fclose(pfile);
+                    printf("In line %d Unknown register", stroke_count);
+                    return 1;
+                }
+            }
+            else {
+                fclose(pfile);
+                printf("In line %d Unknown memory type!", stroke_count);
+                return 1;
+            }
+        }*/
         /*                   Module (stack)                      */
         else if (strcmp(command_name, "PUSH") == 0) {
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
@@ -385,7 +651,7 @@ no_lib:
                 printf("In line %d Unknown arguments!", stroke_count);
                 return 1;
             }
-            if (stack_top >998) {
+            if (stack_top > 998) {
                 fclose(pfile);
                 printf("In line %d Stack overflow!", stroke_count);
                 return 1;
@@ -393,20 +659,15 @@ no_lib:
             stack_top++;
             if (strcmp(arg1, "a") == 0) {
                 stack[stack_top] = registres[0];
-            }
-            else if (strcmp(arg1, "b") == 0) {
+            } else if (strcmp(arg1, "b") == 0) {
                 stack[stack_top] = registres[1];
-            }
-            else if (strcmp(arg1, "c") == 0) {
+            } else if (strcmp(arg1, "c") == 0) {
                 stack[stack_top] = registres[2];
-            }
-            else if (strcmp(arg1, "d") == 0) {
+            } else if (strcmp(arg1, "d") == 0) {
                 stack[stack_top] = registres[3];
-            }
-            else if (strcmp(arg1, "e") == 0) {
+            } else if (strcmp(arg1, "e") == 0) {
                 stack[stack_top] = registres[4];
-            }
-            else {
+            } else {
                 char *endptr;
                 int64_t put = strtoll(arg1, &endptr, 10);
                 if (endptr == arg1 || *endptr != '\0' || errno == ERANGE) {
@@ -416,7 +677,7 @@ no_lib:
                 }
                 stack[stack_top] = put;
             }
-        }else if (strcmp(command_name, "POP") == 0) {
+        } else if (strcmp(command_name, "POP") == 0) {
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -429,25 +690,41 @@ no_lib:
             }
             if (strcmp(arg1, "a") == 0) {
                 registres[0] = stack[stack_top];
-            }
-            else if (strcmp(arg1, "b") == 0) {
+            } else if (strcmp(arg1, "b") == 0) {
                 registres[1] = stack[stack_top];
-            }
-            else if (strcmp(arg1, "c") == 0) {
+            } else if (strcmp(arg1, "c") == 0) {
                 registres[2] = stack[stack_top];
-            }
-            else if (strcmp(arg1, "d") == 0) {
+            } else if (strcmp(arg1, "d") == 0) {
                 registres[3] = stack[stack_top];
-            }
-            else if (strcmp(arg1, "e") == 0) {
+            } else if (strcmp(arg1, "e") == 0) {
                 registres[4] = stack[stack_top];
-            }
-            else {
+            } else {
                 fclose(pfile);
                 printf("In line %d Invalid register!", stroke_count);
                 return 1;
             }
             stack_top--;
+        } else if (strcmp(command_name, "STACK_SIZE") == 0) {
+            if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg1, "a") == 0) {
+                registres[0] = stack_top + 1;
+            } else if (strcmp(arg1, "b") == 0) {
+                registres[1] = stack_top + 1;
+            } else if (strcmp(arg1, "c") == 0) {
+                registres[2] = stack_top + 1;
+            } else if (strcmp(arg1, "d") == 0) {
+                registres[3] = stack_top + 1;
+            } else if (strcmp(arg1, "e") == 0) {
+                registres[4] = stack_top + 1;
+            } else {
+                fclose(pfile);
+                printf("In line %d Unknown register!", stroke_count);
+                return 1;
+            }
         }
         /*                   Module (random)                     */
 
@@ -458,7 +735,7 @@ no_lib:
                 return 1;
             }
             if (strcmp(arg1, "default") == 0) {
-                srand((unsigned int)time(NULL));
+                srand((unsigned int) time(NULL));
             } else {
                 char *endptr;
                 unsigned int put = (unsigned int) strtoul(arg1, &endptr, 10);
@@ -1848,7 +2125,7 @@ no_lib:
                             code_if = 0;
                         }
                     }
-                } else if (strcmp(arg1, "c") ==  0) {
+                } else if (strcmp(arg1, "c") == 0) {
                     if (strcmp(arg3, "a") == 0) {
                         if (registres[2] <= registres[0]) {
                             code_if = 1;
@@ -2315,8 +2592,7 @@ no_lib:
                         }
                     }
                 }
-            }
-            else {
+            } else {
                 fclose(pfile);
                 printf("In line %d Unknown operator!", stroke_count);
                 return 1;
@@ -2647,7 +2923,7 @@ no_lib:
                 }
                 arguments[stack_pointer][0] = put;
             }
-            no_arg:
+        no_arg:
             for (int i = 0; i < 5; i++) {
                 register_stack[stack_pointer][i] = registres[i];
             }
@@ -3230,7 +3506,8 @@ no_lib:
             }
             char *endptr_t;
             float ind = strtof(arg2, &endptr_t);
-            if (errno == ERANGE || endptr_t == arg2 || *endptr_t != '\0' || ind < 0.0f || ind > 1.0f || !isfinite(ind)) {
+            if (errno == ERANGE || endptr_t == arg2 || *endptr_t != '\0' || ind < 0.0f || ind > 1.0f || !
+                isfinite(ind)) {
                 fclose(pfile);
                 printf("In line %d Invalid sound volume!", stroke_count);
                 return 1;
@@ -3364,8 +3641,7 @@ no_lib:
                 return 1;
             }
             dll.is_free = false;
-        }
-        else if (strcmp(command_name, "CALL_FFI") == 0 && ffi_mod) {
+        } else if (strcmp(command_name, "CALL_FFI") == 0 && ffi_mod) {
             if (dll.is_free || dll.hModule == NULL) {
                 fclose(pfile);
                 printf("In line %d Library not found!", stroke_count);
@@ -3379,20 +3655,16 @@ no_lib:
             }
             if (strcmp(arg3, "") == 0) {
                 ffi.arg_count = 0;
-            }
-            else if (strcmp(arg4, "")== 0 && strcmp(arg3, "") != 0) {
+            } else if (strcmp(arg4, "") == 0 && strcmp(arg3, "") != 0) {
                 ffi.arg_count = 1;
-            }
-            else if (strcmp(arg3, "") != 0 && strcmp(arg4, "") != 0) {
+            } else if (strcmp(arg3, "") != 0 && strcmp(arg4, "") != 0) {
                 ffi.arg_count = 2;
             }
             if (strcmp(arg2, "void") == 0) {
                 ffi.returns_void = true;
-            }
-            else if (strcmp(arg2, "i64") == 0) {
+            } else if (strcmp(arg2, "i64") == 0) {
                 ffi.returns_void = false;
-            }
-            else {
+            } else {
                 fclose(pfile);
                 printf("In line %d Unknown data type!", stroke_count);
                 return 1;
@@ -3400,8 +3672,7 @@ no_lib:
             if (ffi.arg_count == 0 && ffi.returns_void) {
                 FFI_VOID_0 function = (FFI_VOID_0) ffi.address;
                 function();
-            }
-            else if (ffi.arg_count == 1 && ffi.returns_void) {
+            } else if (ffi.arg_count == 1 && ffi.returns_void) {
                 FFI_VOID_1 function = (FFI_VOID_1) ffi.address;
                 char *endptr;
                 int64_t name = strtoll(arg3, &endptr, 10);
@@ -3411,8 +3682,7 @@ no_lib:
                     return 1;
                 }
                 function(name);
-            }
-            else if (ffi.arg_count == 2 && ffi.returns_void) {
+            } else if (ffi.arg_count == 2 && ffi.returns_void) {
                 FFI_VOID_2 function = (FFI_VOID_2) ffi.address;
                 char *endptr;
                 int64_t name = strtoll(arg3, &endptr, 10);
@@ -3429,13 +3699,11 @@ no_lib:
                     return 1;
                 }
                 function(name, name_t);
-            }
-            else if (ffi.arg_count == 0 && !ffi.returns_void) {
+            } else if (ffi.arg_count == 0 && !ffi.returns_void) {
                 FFI_0 function = (FFI_0) ffi.address;
                 int64_t result = function();
                 registres[0] = result;
-            }
-            else if (ffi.arg_count == 1 && !ffi.returns_void) {
+            } else if (ffi.arg_count == 1 && !ffi.returns_void) {
                 FFI_1 function = (FFI_1) ffi.address;
                 char *endptr;
                 int64_t name = strtoll(arg3, &endptr, 10);
@@ -3446,8 +3714,7 @@ no_lib:
                 }
                 int64_t result = function(name);
                 registres[0] = result;
-            }
-            else if (ffi.arg_count == 2 && !ffi.returns_void) {
+            } else if (ffi.arg_count == 2 && !ffi.returns_void) {
                 FFI_2 function = (FFI_2) ffi.address;
                 char *endptr;
                 int64_t name = strtoll(arg3, &endptr, 10);
@@ -3466,8 +3733,7 @@ no_lib:
                 int64_t result = function(name, name_t);
                 registres[0] = result;
             }
-        }
-        else if (strcmp(command_name, "FREE_FFI") == 0 && ffi_mod) {
+        } else if (strcmp(command_name, "FREE_FFI") == 0 && ffi_mod) {
             if (dll.is_free || dll.hModule == NULL) {
                 fclose(pfile);
                 printf("In line %d Library not found!", stroke_count);
@@ -3590,8 +3856,7 @@ no_lib:
                     }
                     registres[4] += put;
                 }
-            }
-            else {
+            } else {
                 fclose(pfile);
                 printf("In line %d Register not found!", stroke_count);
                 return 1;
@@ -3707,8 +3972,7 @@ no_lib:
                     }
                     registres[4] *= put;
                 }
-            }
-            else {
+            } else {
                 fclose(pfile);
                 printf("In line %d Register not found!", stroke_count);
                 return 1;
@@ -3824,8 +4088,7 @@ no_lib:
                     }
                     registres[4] -= put;
                 }
-            }
-            else {
+            } else {
                 fclose(pfile);
                 printf("In line %d Register not found!", stroke_count);
                 return 1;
@@ -4216,10 +4479,9 @@ no_lib:
                     }
                     registres[4] /= put;
                 }
-            }
-            else {
+            } else {
                 fclose(pfile);
-                printf("In line %d Register not found!" ,stroke_count);
+                printf("In line %d Register not found!", stroke_count);
                 return 1;
             }
         } else if (strcmp(command_name, "MOD") == 0) {
@@ -4266,7 +4528,7 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
-                     if (registres[0] == INT64_MIN && registres[3] == -1) {
+                    if (registres[0] == INT64_MIN && registres[3] == -1) {
                         fclose(pfile);
                         printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
@@ -4278,7 +4540,7 @@ no_lib:
                         printf("In line %d division by zero!\n", stroke_count);
                         return 1;
                     }
-                     if (registres[0] == INT64_MIN && registres[4] == -1) {
+                    if (registres[0] == INT64_MIN && registres[4] == -1) {
                         fclose(pfile);
                         printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
@@ -4297,7 +4559,7 @@ no_lib:
                         printf("In line %d Division by zero!", stroke_count);
                         return 1;
                     }
-                     if (registres[0] == INT64_MIN && put == -1) {
+                    if (registres[0] == INT64_MIN && put == -1) {
                         fclose(pfile);
                         printf("In line %d Undefined Behavior!", stroke_count);
                         return 1;
@@ -4608,10 +4870,9 @@ no_lib:
                     }
                     registres[4] %= put;
                 }
-            }
-            else {
+            } else {
                 fclose(pfile);
-                printf("In line %d Register not found!" ,stroke_count);
+                printf("In line %d Register not found!", stroke_count);
                 return 1;
             }
         } else if (strcmp(command_name, "NEG") == 0) {
@@ -4767,7 +5028,7 @@ no_lib:
             }
             if (strcmp(arg1, "a") == 0) {
                 int64_t put = (long long) registres[0];
-                printf("%" PRId64 "\n",  put);
+                printf("%" PRId64 "\n", put);
             } else if (strcmp(arg1, "b") == 0) {
                 int64_t put = (long long) registres[1];
                 printf("%" PRId64 "\n", put);
@@ -4809,11 +5070,9 @@ no_lib:
             }
             if (strcmp(arg1, "audio") == 0) {
                 audio_mod = true;
-            }
-            else if (!ffi_mod && strcmp(arg1, "ffi") == 0) {
+            } else if (!ffi_mod && strcmp(arg1, "ffi") == 0) {
                 ffi_mod = true;
-            }
-            else {
+            } else {
                 fclose(pfile);
                 printf("In line %d Unknown module!\n", stroke_count);
                 return 1;
