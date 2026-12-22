@@ -1,0 +1,21 @@
+; Demonstrate STACK_SIZE.
+; STACK_SIZE writes the current number of values on the data stack to a register.
+
+STACK_SIZE a
+PR a
+
+PUSH 42
+STACK_SIZE a
+PR a
+
+PUSH 84
+STACK_SIZE a
+PR a
+
+POP b
+STACK_SIZE a
+PR a
+
+POP b
+STACK_SIZE a
+PR a
