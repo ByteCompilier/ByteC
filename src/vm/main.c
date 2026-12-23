@@ -36,9 +36,9 @@
 
 #define NAME_VERSION "Release"
 #define MAJOR_VERSION 1
-#define MINOR_VERSION 2
+#define MINOR_VERSION 4
 #define PATCH_VERSION 0
-#define GROUP_VERSION "Release 1.2.0"
+#define GROUP_VERSION "Release 1.4.0"
 
 typedef struct {
     bool is_free;
@@ -74,10 +74,20 @@ static int ignore_iniparser_errors(const char *format, ...) {
     return 0;
 }
 
+typedef struct {
+    char type[20];
+    void *address;
+    char name[256];
+} Variable;
+
+size_t variables_count = 0;
+size_t variables_capacity = 0;
+
 int main(int argc, char *argv[]) {
     iniparser_set_error_callback(ignore_iniparser_errors);
     //main function
     bool preprocess = true;
+    Variable *variables;
     int stroke_count = 0;
     long return_stack[STACK_SIZE] = {0};
     int stack_pointer = -1;
@@ -180,7 +190,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version Release 1.2.0!\n");
+        printf("Version Release 1.4.0!\n");
         return 0;
     }
     if (argc < 2) {
@@ -249,6 +259,9 @@ no_lib:
         int result_t = parser(command, command_name, arg1, arg2, arg3, arg4, garbage);
         /*             Ignore commands            */
         stroke_count++;
+        for (int i = 0; command_name[i] != '\0'; i++) {
+            command_name[i] = (char) toupper((unsigned char) command_name[i]);
+        }
         if (strcmp(command_name, "\n") == 0 || strcmp(command_name, " ") == 0 || strcmp(command_name, "") == 0 ||
             strcmp(command_name, ":") == 0 || strcmp(command_name, ";") == 0 || strcmp(command_name, "INCLUDE") ==
             0) {
@@ -270,9 +283,6 @@ no_lib:
             fclose(pfile);
             printf("In line %d Invalid extra arguments!", stroke_count);
             return 1;
-        }
-        for (int i = 0; command_name[i] != '\0'; i++) {
-            command_name[i] = (char) toupper((unsigned char) command_name[i]);
         }
 
         /*                       module (memory)                          */
@@ -644,6 +654,215 @@ no_lib:
                 return 1;
             }
         }*/
+        /*                   Module (variables)                  */
+        else if (strcmp(command_name, "INT") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg1, "") == 0) {
+                fclose(pfile);
+                printf("In line %d Unname variable!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg2, "") == 0) {
+                fclose(pfile);
+                printf("In line %d Not initialized variable!", stroke_count);
+                return 1;
+            }
+            if (variables_count != 0) {
+                for (unsigned int i = 0; i < variables_count; i++) {
+                    if (strcmp(variables[i].name, arg1) == 0) {
+                        fclose(pfile);
+                        printf("In line %d Variable is exists!", stroke_count);
+                        return 1;
+                    }
+                }
+            }
+            if (variables_count == 0) {
+                variables = calloc(1, sizeof(Variable));
+                if (variables == NULL) {
+                    fclose(pfile);
+                    printf("In line %d Cannot allocate memory!", stroke_count);
+                    return 1;
+                }
+                variables_count++;
+                variables_capacity += sizeof(Variable);
+            } else {
+                Variable *temp = realloc(variables, (variables_count + 1) * sizeof(Variable));
+                if (temp == NULL) {
+                    fclose(pfile);
+                    printf("In line %d Cannot allocate memory!", stroke_count);
+                    return 1;
+                }
+                variables = temp;
+                variables_count++;
+                variables_capacity += sizeof(Variable);
+            }
+            strcpy(variables[variables_count - 1].name, arg1);
+            strcpy(variables[variables_count - 1].type, "number");
+            variables[variables_count - 1].address = calloc(1, sizeof(int64_t));
+            if (variables[variables_count - 1].address == NULL) {
+                fclose(pfile);
+                variables_count--;
+                printf("In line %d Cannot allocate memory!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg2, "a") == 0) {
+                *(int64_t *) variables[variables_count - 1].address = registres[0];
+            } else if (strcmp(arg2, "b") == 0) {
+                *(int64_t *) variables[variables_count - 1].address = registres[1];
+            } else if (strcmp(arg2, "c") == 0) {
+                *(int64_t *) variables[variables_count - 1].address = registres[2];
+            } else if (strcmp(arg2, "d") == 0) {
+                *(int64_t *) variables[variables_count - 1].address = registres[3];
+            } else if (strcmp(arg2, "e") == 0) {
+                *(int64_t *) variables[variables_count - 1].address = registres[4];
+            } else {
+                char *endptr;
+                int64_t test_value = strtoll(arg2, &endptr, 10);
+                if (endptr == arg2 || *endptr != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    variables_count--;
+                    printf("In line %d Conversation failed!", stroke_count);
+                    return 1;
+                }
+                *(int64_t *) variables[variables_count - 1].address = test_value;
+            }
+        }
+        else if (strcmp(command_name, "VAR_GET") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg1, "") == 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg2, "") == 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
+            if (variables_count == 0) {
+                fclose(pfile);
+                printf("In line %d No variables!", stroke_count);
+                return 1;
+            }
+            size_t id = 0;
+            bool is_exists = false;
+            for (size_t i= 0; i < variables_count; i++) {
+                if (strcmp(variables[i].name, arg1) == 0) {
+                    id = i;
+                    is_exists = true;
+                    break;
+                }
+            }
+            if (!is_exists) {
+                fclose(pfile);
+                printf("In line %d Variable not found!", stroke_count);
+                return 1;
+            }
+            if (variables[id].address == NULL) {
+                fclose(pfile);
+                printf("In line %d Invalid variable address!", stroke_count);
+                return 1;
+            }
+            if (strcmp(variables[id].type, "number") != 0) {
+                fclose(pfile);
+                printf("In line %d Type error!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg2, "a") == 0) {
+                registres[0] = *(int64_t*)variables[id].address;
+            }
+            else if (strcmp(arg2, "b") == 0) {
+                registres[1] = *(int64_t*)variables[id].address;
+            }
+            else if (strcmp(arg2, "c") == 0) {
+                registres[2] = *(int64_t*)variables[id].address;
+            }
+            else if (strcmp(arg2, "d") == 0) {
+                registres[3] = *(int64_t*)variables[id].address;
+            }
+            else if (strcmp(arg2, "e") == 0) {
+                registres[4] = *(int64_t*)variables[id].address;
+            }
+            else {
+                fclose(pfile);
+                printf("In line %d Unknown register!", stroke_count);
+                return 1;
+            }
+        }
+        else if (strcmp(command_name, "VAR_PUT") == 0) {
+            if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg1, "") == 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg2, "") == 0) {
+                fclose(pfile);
+                printf("In line %d Unknown arguments!", stroke_count);
+                return 1;
+            }
+            if (variables_count == 0) {
+                fclose(pfile);
+                printf("In line %d No variables!", stroke_count);
+                return 1;
+            }
+            size_t id = 0;
+            bool is_exists = false;
+            for (size_t i= 0; i < variables_count; i++) {
+                if (strcmp(variables[i].name, arg1) == 0) {
+                    id = i;
+                    is_exists = true;
+                    break;
+                }
+            }
+            if (!is_exists) {
+                fclose(pfile);
+                printf("In line %d Variable not found!", stroke_count);
+                return 1;
+            }
+            if (variables[id].address == NULL) {
+                fclose(pfile);
+                printf("In line %d Invalid variable address!", stroke_count);
+                return 1;
+            }
+            if (strcmp(variables[id].type, "number") != 0) {
+                fclose(pfile);
+                printf("In line %d Type error!", stroke_count);
+                return 1;
+            }
+            if (strcmp(arg2, "a") == 0) {
+                registres[0] = *(int64_t*)variables[id].address;
+            }
+            else if (strcmp(arg2, "b") == 0) {
+                registres[1] = *(int64_t*)variables[id].address;
+            }
+            else if (strcmp(arg2, "c") == 0) {
+                registres[2] = *(int64_t*)variables[id].address;
+            }
+            else if (strcmp(arg2, "d") == 0) {
+                registres[3] = *(int64_t*)variables[id].address;
+            }
+            else if (strcmp(arg2, "e") == 0) {
+                registres[4] = *(int64_t*)variables[id].address;
+            }
+            else {
+                fclose(pfile);
+                printf("In line %d Unknown register!", stroke_count);
+                return 1;
+            }
+        }
         /*                   Module (stack)                      */
         else if (strcmp(command_name, "PUSH") == 0) {
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
