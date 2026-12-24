@@ -1,0 +1,4 @@
+; @expect-exit: nonzero
+; @expect-error: Conver.*failed
+INT score 10
+VAR_PUT score not_a_number
