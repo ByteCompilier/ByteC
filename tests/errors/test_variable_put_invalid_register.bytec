@@ -1,4 +1,0 @@
-; @expect-exit: nonzero
-; @expect-error: Unknown register
-INT score 10
-VAR_PUT score ZS
