@@ -63,3 +63,5 @@ The variable tests cover:
 - Reading a variable into a register with `VAR_GET`.
 - Updating a variable from a register with `VAR_PUT` and reading the updated value back.
 - Rejecting duplicate declarations, missing variables, and invalid registers.
+
+- `VAR_PUT` accepts either a general-purpose register or an integer literal.
