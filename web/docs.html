@@ -80,7 +80,43 @@ ARG d 2
 ADD c d
 RET c
 : finish">Copy</button></div><p>Function argument and return conventions are still evolving; refer to the source and sample programs for the latest details.</p></section>
-<section class="doc-section reveal" id="stack"><div class="eyebrow">08 / STACK</div><h2>PUSH, POP and stack size</h2><p>The VM provides a data stack for temporary values. <code>PUSH</code> places a literal or register value on the stack; <code>POP</code> removes the most recently pushed value and writes it to a general-purpose register. The stack follows last-in, first-out (LIFO) order.</p><div class="code-block"><pre>MOV a 10\nPUSH a\nPUSH 20\nPOP b\nPR b\nPOP b\nPR b</pre><button class="copy-button" data-copy="MOV a 10\nPUSH a\nPUSH 20\nPOP b\nPR b\nPOP b\nPR b">Copy</button></div><p><code>STACK_SIZE</code> writes the current number of values on the stack to a register. The stack has a finite capacity; popping an empty stack or pushing beyond its capacity produces an error.</p></section>\n<section class="doc-section reveal" id="variables"><div class="eyebrow">09 / VARIABLES</div><h2>Named numeric variables</h2><p>ByteC 1.4.0 adds named variables that store signed 64-bit integer values. Variable names must be unique within a program. You can initialize a variable from an integer literal or a general-purpose register.</p><div class="code-block"><pre>INT score 10\nVAR_GET score a\nPR a\n\nMOV b 25\nVAR_PUT score b\nVAR_GET score c\nPR c\n\nVAR_PUT score 50\nVAR_GET score d\nPR d</pre><button class="copy-button" data-copy="INT score 10\nVAR_GET score a\nPR a\n\nMOV b 25\nVAR_PUT score b\nVAR_GET score c\nPR c\n\nVAR_PUT score 50\nVAR_GET score d\nPR d">Copy</button></div><ul><li><code>INT name value/reg</code> declares and initializes a variable.</li><li><code>VAR_GET name reg</code> reads its value into a register.</li><li><code>VAR_PUT name value/reg</code> updates it from an integer literal or register.</li></ul><p>Only general-purpose registers <code>a</code> through <code>e</code> are valid data registers; <code>ZS</code> is the condition register.</p></section>\n<section class="doc-section reveal" id="io"><div class="eyebrow">10 / OUTPUT</div><h2>PR — print values</h2><p>Use <code>PR</code> to print the contents of a register.</p><div class="code-block"><pre>MOV a 2026
+<section class="doc-section reveal" id="stack"><div class="eyebrow">08 / STACK</div><h2>PUSH, POP and stack size</h2><p>The VM provides a data stack for temporary values. <code>PUSH</code> places a literal or register value on the stack; <code>POP</code> removes the most recently pushed value and writes it to a general-purpose register. The stack follows last-in, first-out (LIFO) order.</p><div class="code-block"><pre>MOV a 10
+PUSH a
+PUSH 20
+POP b
+PR b
+POP b
+PR b</pre><button class="copy-button" data-copy="MOV a 10
+PUSH a
+PUSH 20
+POP b
+PR b
+POP b
+PR b">Copy</button></div><p><code>STACK_SIZE</code> writes the current number of values on the stack to a register. The stack has a finite capacity; popping an empty stack or pushing beyond its capacity produces an error.</p></section>
+<section class="doc-section reveal" id="variables"><div class="eyebrow">09 / VARIABLES</div><h2>Named numeric variables</h2><p>ByteC 1.4.0 adds named variables that store signed 64-bit integer values. Variable names must be unique within a program. You can initialize a variable from an integer literal or a general-purpose register.</p><div class="code-block"><pre>INT score 10
+VAR_GET score a
+PR a
+
+MOV b 25
+VAR_PUT score b
+VAR_GET score c
+PR c
+
+VAR_PUT score 50
+VAR_GET score d
+PR d</pre><button class="copy-button" data-copy="INT score 10
+VAR_GET score a
+PR a
+
+MOV b 25
+VAR_PUT score b
+VAR_GET score c
+PR c
+
+VAR_PUT score 50
+VAR_GET score d
+PR d">Copy</button></div><ul><li><code>INT name value/reg</code> declares and initializes a variable.</li><li><code>VAR_GET name reg</code> reads its value into a register.</li><li><code>VAR_PUT name value/reg</code> updates it from an integer literal or register.</li></ul><p>Only general-purpose registers <code>a</code> through <code>e</code> are valid data registers; <code>ZS</code> is the condition register.</p></section>
+<section class="doc-section reveal" id="io"><div class="eyebrow">10 / OUTPUT</div><h2>PR — print values</h2><p>Use <code>PR</code> to print the contents of a register.</p><div class="code-block"><pre>MOV a 2026
 PR a</pre><button class="copy-button" data-copy="MOV a 2026
 PR a">Copy</button></div></section>
 <section class="doc-section reveal" id="include"><div class="eyebrow">11 / REUSE</div><h2>INCLUDE — reuse source</h2><p>The project supports source inclusion for reusable code and standard-library files. Check the repository's <code>STD/</code> directory for the currently provided libraries and their exact interfaces.</p><div class="code-block"><pre>INCLUDE math.bytec</pre><button class="copy-button" data-copy="INCLUDE math.bytec">Copy</button></div><div class="notice">ByteC is actively evolving. This documentation is a companion guide; the repository and its tests are the authoritative source for exact current behavior.</div></section>
