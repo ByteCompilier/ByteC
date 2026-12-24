@@ -23,9 +23,9 @@
   <main id="top">
     <section class="hero wrap">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> A language with its own virtual machine</div>
+        <div class="eyebrow"><span class="pulse"></span> ByteC 1.4.0 · Variable Support</div>
         <h1>Small core.<br><span>Infinite possibilities.</span></h1>
-        <p class="hero-lead">Meet ByteC — a lightweight low-level programming language built around a custom 64-bit virtual processor. Designed to keep the core understandable while leaving room to build.</p>
+        <p class="hero-lead">Meet ByteC 1.4.0 — a lightweight low-level programming language built around a custom 64-bit virtual processor. The latest release adds named numeric variables while keeping the core compact.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://github.com/ByteCompilier/ByteC" target="_blank" rel="noreferrer">Explore the project <span>↗</span></a>
           <a class="button button-ghost" href="#quick-start">See the syntax <span>↓</span></a>
@@ -79,6 +79,8 @@
           <div class="instruction-row"><code>JMP · JIT · JIF</code><div><strong>Control flow</strong><span>Jump directly or conditionally to a label.</span></div></div>
           <div class="instruction-row"><code>CALL · ARG · RET</code><div><strong>Functions</strong><span>Call a function, access arguments and return a value.</span></div></div>
           <div class="instruction-row"><code>INCLUDE</code><div><strong>Reuse code</strong><span>Include a ByteC library in a program.</span></div></div>
+          <div class="instruction-row"><code>INT · VAR_GET · VAR_PUT</code><div><strong>Named variables</strong><span>Declare, read and update signed 64-bit integer variables.</span></div></div>
+          <div class="instruction-row"><code>PUSH · POP · STACK_SIZE</code><div><strong>Stack operations</strong><span>Store values temporarily and inspect the current stack size.</span></div></div>
         </div>
         <div class="code-card" id="quick-start">
           <div class="code-title"><span><i></i><i></i><i></i></span><b>hello.bytec</b><button class="copy-button" data-copy="MOV a 40&#10;ADD a 2&#10;PR a">Copy</button></div>
