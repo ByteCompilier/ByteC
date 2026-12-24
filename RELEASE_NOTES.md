@@ -1,39 +1,34 @@
-# ByteC 1.3.0 — Stack Size Support
+# ByteC 1.4.0 — Variable Support
 
-## New Instruction
+## New Feature: Variables
 
-### `STACK_SIZE <reg>`
+ByteC now supports named numeric variables.
 
-ByteC now officially supports the `STACK_SIZE` instruction.
-
-- Retrieves the current number of values stored on the data stack.
-- Stores the result in the specified register (`a`–`e`).
-- Returns `0` when the stack is empty.
-- Reflects changes after every successful `PUSH` and `POP`.
-- Rejects invalid registers and additional arguments.
+- `INT <name> <value/reg>` declares and initializes a variable.
+- `VAR_GET <name> <reg>` reads a variable into a general-purpose register.
+- `VAR_PUT <name> <reg>` writes a register value into an existing variable.
+- Variables currently store signed 64-bit integer values.
+- Variable names must be unique within a program.
 
 ## Examples and Tests
 
-- Added `examples/stack_size.bytec`.
-- Added tests for empty stacks.
-- Added tests for stack size changes.
-- Added register selection tests.
-- Added error tests for invalid registers and extra arguments.
+- Added a variable example demonstrating declaration, reading, updating, and reading the updated value.
+- Added VM tests for literal and register initialization, reading, and writing.
+- Added error tests for duplicate declarations, missing variables, and invalid registers.
+- Updated the test documentation.
 
 ## VS Code Extension
 
-- Added `STACK_SIZE` code completion.
-- Added syntax highlighting.
-- Added an instruction description.
-- Updated extension source version to `0.0.4`.
+- Added completion support for `INT`, `VAR_GET`, and `VAR_PUT`.
+- Added syntax highlighting for the new variable instructions.
+- Updated the extension source version to `0.0.5`.
 
 ## Documentation
 
-- Updated the main README.
+- Updated the main README with variable syntax, behavior, and an example.
 - Updated the VS Code extension README.
-- Updated test documentation.
-- Added the new example to the examples list.
+- Updated the test documentation.
 
 ## Compatibility
 
-This release introduces the `STACK_SIZE` instruction. Existing instructions remain unchanged.
+This release adds variable instructions. Existing instructions and register behavior remain unchanged.

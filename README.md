@@ -39,6 +39,31 @@ Since ByteC emulates an 64-bit architecture, it operates with strict hardware-li
 * `IN <reg>` — Input user to register
 * `PRINTSTR <text>` — Print your string
 
+### Variables
+
+ByteC supports named numeric variables. A variable is declared with `INT`, read with `VAR_GET`, and updated with `VAR_PUT`.
+
+```bytec
+INT score 10
+VAR_GET score a
+PR a
+
+MOV b 25
+VAR_PUT score b
+VAR_GET score a
+PR a
+```
+
+#### Variable instructions
+
+| Instruction | Syntax | Description |
+| :--- | :--- | :--- |
+| `INT` | `INT <name> <value/reg>` | Declare and initialize a numeric variable. The initial value can be an integer literal or one of the general-purpose registers (`a`–`e`). |
+| `VAR_GET` | `VAR_GET <name> <reg>` | Read a variable's value into a general-purpose register. |
+| `VAR_PUT` | `VAR_PUT <name> <reg>` | Write a general-purpose register's value into an existing variable. |
+
+Variable names must be unique within the running program. The current implementation supports signed 64-bit integer values. The source/destination register must be one of `a`, `b`, `c`, `d`, or `e`; `ZS` is not a general-purpose data register.
+
 ### Internal Modules: `MODULE`
 
 The `MODULE` instruction enables built-in ByteC modules, which provide additional commands. It is distinct from `INCLUDE`, which inserts source-library code.
