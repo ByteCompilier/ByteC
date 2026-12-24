@@ -3,7 +3,7 @@
   "displayName": "ByteC Language Tools",
   "description": "Syntax highlighting and language support for ByteC, including variables, stack, audio, and Windows FFI instructions.",
   "publisher": "ByteCompilier",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "main": "./extension.js",
   "repository": {
     "type": "git",
