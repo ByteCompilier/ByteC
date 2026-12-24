@@ -14,7 +14,7 @@ ByteC now supports named numeric variables.
 
 - Added a variable example demonstrating declaration, reading, updating, and reading the updated value.
 - Added VM tests for literal and register initialization, reading, and writing.
-- Added error tests for duplicate declarations, missing variables, and invalid registers.
+- Added error tests for duplicate declarations, missing variables, invalid registers, and invalid literal values.
 - Updated the test documentation.
 
 ## VS Code Extension
