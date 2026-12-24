@@ -6,7 +6,7 @@ const { analyzeProject } = require('./functionAnalyzer');
 const instructions = [
     'MOV', 'ADD', 'SUB', 'MUL', 'DIV', 'MOD',
     'NEG', 'PR', 'JMP', 'JIT', 'JIF', 'CMP',
-    'INC', 'DEC', 'PUSH', 'POP', 'STACK_SIZE', 'CALL', 'RET', 'ARG',
+    'INC', 'DEC', 'PUSH', 'POP', 'STACK_SIZE', 'INT', 'VAR_GET', 'VAR_PUT', 'CALL', 'RET', 'ARG',
     'INCLUDE', 'MODULE', 'IN', 'PRINTSTR'
 ];
 
@@ -128,6 +128,12 @@ function activate(context) {
                             detail = 'ByteC stack instruction — pop a value into a register';
                         } else if (name === 'STACK_SIZE') {
                             detail = 'ByteC stack instruction — write the current stack size into a register';
+                        } else if (name === 'INT') {
+                            detail = 'ByteC variable instruction — declare and initialize a numeric variable';
+                        } else if (name === 'VAR_GET') {
+                            detail = 'ByteC variable instruction — read a variable into a register';
+                        } else if (name === 'VAR_PUT') {
+                            detail = 'ByteC variable instruction — write a register value into a variable';
                         }
 
                         items.push(makeItem(

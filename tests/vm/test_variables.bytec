@@ -1,0 +1,14 @@
+; @expect-output: 10, 42, 7
+INT score 10
+VAR_GET score a
+PR a
+
+MOV b 42
+VAR_PUT score b
+VAR_GET score c
+PR c
+
+MOV d 7
+INT bonus d
+VAR_GET bonus e
+PR e
