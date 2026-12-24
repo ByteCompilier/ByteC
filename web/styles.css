@@ -41,3 +41,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 @media(max-width:620px){.page-hero{padding:65px 0 38px}.page-hero h1{letter-spacing:-2.7px}.page-cards{grid-template-columns:1fr}.doc-section{padding:19px}.playground-editor{min-height:230px}}
 
 .code-block pre{white-space:pre;}
+
+
+/* Seasonal snowfall overlay */
+.snow-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}.snowflake{position:absolute;top:-14px;color:#e7f3ff;opacity:.72;text-shadow:0 0 10px rgba(174,214,255,.8);animation:snow-fall linear infinite;will-change:transform}@keyframes snow-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.snowflake{display:none;animation:none}}
