@@ -106,3 +106,24 @@ if (exampleSearch) exampleSearch.addEventListener("input", () => {
 });
 
 
+
+
+// Seasonal snowfall; respects the visitor's reduced-motion preference.
+const snowLayer = document.createElement("div");
+snowLayer.className = "snow-layer";
+snowLayer.setAttribute("aria-hidden", "true");
+document.body.append(snowLayer);
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  for (let i = 0; i < 34; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = i % 3 === 0 ? "❄" : "·";
+    flake.style.left = `${Math.random() * 100}%`;
+    flake.style.fontSize = `${8 + Math.random() * 12}px`;
+    flake.style.opacity = `${0.35 + Math.random() * 0.5}`;
+    flake.style.animationDuration = `${9 + Math.random() * 14}s`;
+    flake.style.animationDelay = `${-Math.random() * 20}s`;
+    flake.style.setProperty("--drift", `${(Math.random() - 0.5) * 130}px`);
+    snowLayer.append(flake);
+  }
+}
