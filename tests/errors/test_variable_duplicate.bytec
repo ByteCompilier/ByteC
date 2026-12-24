@@ -1,0 +1,4 @@
+; @expect-exit: nonzero
+; @expect-error: Variable is exists
+INT score 10
+INT score 20

@@ -1,0 +1,3 @@
+; @expect-exit: nonzero
+; @expect-error: Variable not found
+VAR_GET missing a
