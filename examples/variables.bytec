@@ -9,3 +9,8 @@ VAR_PUT score b
 
 VAR_GET score c
 PR c
+
+; VAR_PUT also accepts an integer literal
+VAR_PUT score 50
+VAR_GET score d
+PR d
