@@ -1,34 +1,71 @@
 # ByteC 1.4.0 — Variable Support
 
-## New Feature: Variables
+ByteC 1.4.0 introduces **named variables**, making it easier to store, retrieve, and update values without relying exclusively on registers.
 
-ByteC now supports named numeric variables.
+## What's New
 
-- `INT <name> <value/reg>` declares and initializes a variable.
-- `VAR_GET <name> <reg>` reads a variable into a general-purpose register.
-- `VAR_PUT <name> <value/reg>` updates an existing variable from an integer literal or a general-purpose register.
-- Variables currently store signed 64-bit integer values.
-- Variable names must be unique within a program.
+### Variables
 
-## Examples and Tests
+Three new instructions are available:
 
-- Added a variable example demonstrating declaration, reading, updating, and reading the updated value.
-- Added VM tests for literal and register initialization, reading, and writing.
-- Added error tests for duplicate declarations, missing variables, invalid registers, and invalid literal values.
-- Updated the test documentation.
+- `INT <name> <value/reg>` — declares a variable and initializes it with an integer literal or register value.
+- `VAR_GET <name> <reg>` — reads a variable into a general-purpose register.
+- `VAR_PUT <name> <value/reg>` — updates an existing variable using an integer literal or register value.
+
+Variables store signed 64-bit integer values.
+
+### Example
+
+```asm
+INT score 10
+
+VAR_GET score a
+PR a
+
+MOV b 25
+VAR_PUT score b
+
+VAR_GET score a
+PR a
+
+VAR_PUT score 50
+VAR_GET score a
+PR a
+```
+
+Expected output:
+
+```text
+10
+25
+50
+```
 
 ## VS Code Extension
 
-- Added completion support for `INT`, `VAR_GET`, and `VAR_PUT`.
-- Added syntax highlighting for the new variable instructions.
-- Updated the extension source version to `0.0.6` and clarified literal `VAR_PUT` completion.
+The ByteC Language Support extension has also been updated:
+
+- Added syntax highlighting for variable instructions.
+- Added autocompletion for `INT`, `VAR_GET`, and `VAR_PUT`.
+- Updated variable instruction descriptions.
+
+Extension version: `0.0.6`.
+
+## Tests and Examples
+
+- Added variable usage examples.
+- Added tests for variable declaration, initialization, reading, and updating.
+- Added error tests for duplicate declarations, missing variables, invalid registers, and invalid values.
+- Updated test documentation.
 
 ## Documentation
 
-- Updated the main README with variable syntax, behavior, and an example.
-- Updated the VS Code extension README.
-- Updated the test documentation.
+Updated the main README and VS Code extension documentation to cover the new functionality.
 
 ## Compatibility
 
-This release adds variable instructions. Existing instructions and register behavior remain unchanged.
+ByteC 1.4.0 introduces variable support while retaining the existing instruction set and register behavior.
+
+---
+
+**ByteC 1.4.0 — Small core, endless possibilities.**
