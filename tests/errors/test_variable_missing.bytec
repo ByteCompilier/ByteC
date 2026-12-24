@@ -1,0 +1,4 @@
+; @expect-exit: nonzero
+; @expect-error: Variable not found
+INT score 1
+VAR_GET missing a

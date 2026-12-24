@@ -1,0 +1,11 @@
+; Variable declaration, reading, and updating example
+INT score 10
+
+VAR_GET score a
+PR a
+
+MOV b 25
+VAR_PUT score b
+
+VAR_GET score c
+PR c

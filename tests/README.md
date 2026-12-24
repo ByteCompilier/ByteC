@@ -52,3 +52,14 @@ The stack tests cover:
 - Random-number tests must be checked by range, not by comparing against one fixed output.
 - The generated arithmetic matrix avoids signed-overflow inputs and uses non-zero divisors.
 - A process crash is a test failure, not a successful error-handling result.
+
+
+## Variable test coverage
+
+The variable tests cover:
+
+- Declaring a numeric variable from an integer literal.
+- Initializing a variable from a general-purpose register.
+- Reading a variable into a register with `VAR_GET`.
+- Updating a variable from a register with `VAR_PUT` and reading the updated value back.
+- Rejecting duplicate declarations, missing variables, and invalid registers.

@@ -5,7 +5,8 @@ Syntax highlighting and language support for the ByteC programming language in V
 ## Features
 
 - Syntax highlighting for ByteC source files.
-- Code completion for built-in instructions, including `STACK_SIZE`.
+- Code completion for built-in instructions, including `STACK_SIZE`, `INT`, `VAR_GET`, and `VAR_PUT`.
+- Variable instruction suggestions for `INT`, `VAR_GET`, and `VAR_PUT`.
 - Register suggestions (`a`, `b`, `c`, `d`, `e`, `ZS`).
 - Automatic detection of functions and labels.
 - Code completion for audio module instructions when `MODULE audio` is enabled.
