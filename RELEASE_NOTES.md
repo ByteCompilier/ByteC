@@ -21,7 +21,7 @@ ByteC now supports named numeric variables.
 
 - Added completion support for `INT`, `VAR_GET`, and `VAR_PUT`.
 - Added syntax highlighting for the new variable instructions.
-- Updated the extension source version to `0.0.5`.
+- Updated the extension source version to `0.0.6` and clarified literal `VAR_PUT` completion.
 
 ## Documentation
 
