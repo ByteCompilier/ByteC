@@ -45,3 +45,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 
 /* Seasonal snowfall overlay */
 .snow-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}.snowflake{position:absolute;top:-14px;color:#e7f3ff;opacity:.72;text-shadow:0 0 10px rgba(174,214,255,.8);animation:snow-fall linear infinite;will-change:transform}@keyframes snow-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.snowflake{display:none;animation:none}}
+
+
+/* Friendly New Year greeting banner */
+.holiday-banner{display:inline-flex;align-items:center;gap:11px;max-width:100%;padding:10px 16px;border:1px solid rgba(151,190,255,.28);border-radius:999px;background:linear-gradient(110deg,rgba(35,57,91,.82),rgba(28,69,82,.72));box-shadow:0 8px 28px rgba(36,91,132,.18),inset 0 1px rgba(255,255,255,.08);color:#dcecff;font:11px var(--mono);letter-spacing:.35px}
+.holiday-message{white-space:nowrap}.holiday-message b{color:#9cf0df;font-weight:500}.holiday-sparkle{color:#ffe6a8;font-size:15px;text-shadow:0 0 12px rgba(255,230,168,.65);animation:holiday-twinkle 2.4s ease-in-out infinite alternate}.holiday-snow{color:#bcecff;font-size:16px;text-shadow:0 0 12px rgba(188,236,255,.7)}
+@keyframes holiday-twinkle{from{opacity:.55;transform:scale(.88) rotate(-10deg)}to{opacity:1;transform:scale(1.12) rotate(12deg)}}
+@media(max-width:420px){.holiday-banner{gap:7px;padding:9px 11px;font-size:9px}.holiday-sparkle,.holiday-snow{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.holiday-sparkle{animation:none}}
