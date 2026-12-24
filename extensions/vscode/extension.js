@@ -133,7 +133,7 @@ function activate(context) {
                         } else if (name === 'VAR_GET') {
                             detail = 'ByteC variable instruction — read a variable into a register';
                         } else if (name === 'VAR_PUT') {
-                            detail = 'ByteC variable instruction — write a register value into a variable';
+                            detail = 'ByteC variable instruction — write an integer literal or register value into a variable';
                         }
 
                         items.push(makeItem(
