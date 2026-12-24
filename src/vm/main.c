@@ -858,9 +858,14 @@ no_lib:
                 *(int64_t*)variables[id].address = registres[4];
             }
             else {
-                fclose(pfile);
-                printf("In line %d Unknown register!", stroke_count);
-                return 1;
+                char *endptr;
+                int64_t number = strtol(arg2, &endptr, 10);
+                if (endptr == arg2 || *endptr != '\0' || errno == ERANGE) {
+                    fclose(pfile);
+                    printf("In line %d Converation failed!", stroke_count);
+                    return 1;
+                }
+                *(int64_t*)variables[id].address = number;
             }
         }
         /*                   Module (stack)                      */
