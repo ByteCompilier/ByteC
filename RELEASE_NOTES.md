@@ -6,7 +6,7 @@ ByteC now supports named numeric variables.
 
 - `INT <name> <value/reg>` declares and initializes a variable.
 - `VAR_GET <name> <reg>` reads a variable into a general-purpose register.
-- `VAR_PUT <name> <reg>` writes a register value into an existing variable.
+- `VAR_PUT <name> <value/reg>` updates an existing variable from an integer literal or a general-purpose register.
 - Variables currently store signed 64-bit integer values.
 - Variable names must be unique within a program.
 
