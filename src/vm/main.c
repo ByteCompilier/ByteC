@@ -843,19 +843,19 @@ no_lib:
                 return 1;
             }
             if (strcmp(arg2, "a") == 0) {
-                registres[0] = *(int64_t*)variables[id].address;
+               *(int64_t*)variables[id].address = registres[0];
             }
             else if (strcmp(arg2, "b") == 0) {
-                registres[1] = *(int64_t*)variables[id].address;
+                *(int64_t*)variables[id].address = registres[1];
             }
             else if (strcmp(arg2, "c") == 0) {
-                registres[2] = *(int64_t*)variables[id].address;
+                *(int64_t*)variables[id].address = registres[2];
             }
             else if (strcmp(arg2, "d") == 0) {
-                registres[3] = *(int64_t*)variables[id].address;
+                *(int64_t*)variables[id].address = registres[3];
             }
             else if (strcmp(arg2, "e") == 0) {
-                registres[4] = *(int64_t*)variables[id].address;
+                *(int64_t*)variables[id].address = registres[4];
             }
             else {
                 fclose(pfile);
