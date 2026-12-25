@@ -53,3 +53,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 @keyframes holiday-twinkle{from{opacity:.55;transform:scale(.88) rotate(-10deg)}to{opacity:1;transform:scale(1.12) rotate(12deg)}}
 @media(max-width:420px){.holiday-banner{gap:7px;padding:9px 11px;font-size:9px}.holiday-sparkle,.holiday-snow{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.holiday-sparkle{animation:none}}
+
+/* Temporary primary-developer availability notice */
+.availability-notice{display:flex;align-items:flex-start;gap:15px;margin-top:24px;padding:17px 20px;border:1px solid rgba(140,168,255,.28);border-radius:12px;background:linear-gradient(110deg,rgba(34,51,82,.72),rgba(18,45,55,.68));box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.availability-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:rgba(140,168,255,.12);font-size:18px}
+.availability-notice strong{display:block;color:#eaf1ff;font-size:12px;margin:1px 0 4px}
+.availability-notice p{margin:0;color:#aab8ce;font-size:11px;line-height:1.75}
+.availability-notice b{color:#c8e8ee;font-weight:700}
+@media(max-width:620px){.availability-notice{margin-top:18px;padding:14px;gap:11px}.availability-notice p{font-size:10px}}
