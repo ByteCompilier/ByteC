@@ -1,4 +1,6 @@
 # ByteC 🚀
+
+> **Developer availability notice (December 25, 2026 – January 9, 2027):** The primary developer will be unavailable during this period. Development, maintenance, issue responses, and pull request reviews may be paused or delayed. Regular development activities are expected to resume on **January 10, 2027**. Thank you for your understanding!
 <!--
 <p align="center">
   <img src="./assets/bytec-rc2-coming-soon.svg" alt="ByteC Release Candidate 3 — Released" width="100%">
