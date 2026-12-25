@@ -13,6 +13,7 @@ This document contains planned development tasks and improvements for ByteC. Alr
 - [ ] Improve error reporting.
 - [ ] Improve the internal VM architecture.
 - [ ] Reduce unnecessary resource usage.
+- [ ] Make optimizer for interpretator.
 
 ## 2. Parser
 

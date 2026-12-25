@@ -75,10 +75,10 @@ static int ignore_iniparser_errors(const char *format, ...) {
 }
 
 typedef struct {
-    char type[20];
+    char type[10];
     void *address;
     char name[256];
-} Variable;
+} __attribute__((packed)) Variable;
 
 size_t variables_count = 0;
 size_t variables_capacity = 0;
@@ -192,6 +192,12 @@ int main(int argc, char *argv[]) {
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
         printf("Version Release 1.4.0!\n");
         return 0;
+    }
+    bool optimize = false;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--gen-opt") == 0) {
+            optimize = true;
+        }
     }
     if (argc < 2) {
         printf("Command line args error!\n");
@@ -859,7 +865,7 @@ no_lib:
             }
             else {
                 char *endptr;
-                int64_t number = strtol(arg2, &endptr, 10);
+                int64_t number = strtoll(arg2, &endptr, 10);
                 if (endptr == arg2 || *endptr != '\0' || errno == ERANGE) {
                     fclose(pfile);
                     printf("In line %d Converation failed!", stroke_count);
@@ -1091,8 +1097,8 @@ no_lib:
                 }
             } else {
                 char *endptr;
-                int64_t put123456789 = strtoll(arg2, &endptr, 10);
-                if (endptr == arg2 || *endptr != '\0' || errno == ERANGE) {
+                int64_t put123456789 = strtoll(arg1, &endptr, 10);
+                if (endptr == arg1 || *endptr != '\0' || errno == ERANGE) {
                     fclose(pfile);
                     printf("In line %d Conversation failed!", stroke_count);
                     return 1;
