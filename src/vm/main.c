@@ -5112,15 +5112,15 @@ no_lib:
                 return 1;
             }
             if (strcmp(arg1, "a") == 0) {
-                registres[0] = registres[0] - (registres[0] * 2);
+                registres[0] = -registres[0];
             } else if (strcmp(arg1, "b") == 0) {
-                registres[1] = registres[1] - (registres[1] * 2);
+                registres[1] = -registres[1];
             } else if (strcmp(arg1, "c") == 0) {
-                registres[2] = registres[2] - (registres[2] * 2);
+                registres[2] = -registres[2];
             } else if (strcmp(arg1, "d") == 0) {
-                registres[3] = registres[3] - (registres[3] * 2);
+                registres[3] = -registres[3];
             } else if (strcmp(arg1, "e") == 0) {
-                registres[4] = registres[4] - (registres[4] * 2);
+                registres[4] = -registres[4];
             } else {
                 fclose(pfile);
                 printf("In line %d Register not found\n", stroke_count);
