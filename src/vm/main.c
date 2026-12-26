@@ -18,13 +18,15 @@
 #include <stddef.h>
 #include <errno.h>
 #include <inttypes.h>
+#ifdef _WIN32
 #include <libloaderapi.h>
-
+#endif
 #include "../../third_party/iniparser/iniparser.h"
 #include "../preprocessor/preprocessor.h"
 #include "../parser/parser.h"
+#ifndef _NO_AUDIO
 #include "../../third_party/raylib/raylib.h"
-
+#endif
 #define COMMAND_SIZE 256 // our one command size
 #define COMMAND_NAME 50//our command name
 #define ARG1 50//our command first argument
@@ -39,6 +41,9 @@
 #define MINOR_VERSION 4
 #define PATCH_VERSION 0
 #define GROUP_VERSION "Release 1.4.0"
+
+
+#ifdef _WIN32
 
 typedef struct {
     bool is_free;
@@ -69,7 +74,7 @@ typedef void (*FFI_VOID_0)(void);
 typedef void (*FFI_VOID_1)(int64_t);
 
 typedef void (*FFI_VOID_2)(int64_t, int64_t);
-
+#endif
 static int ignore_iniparser_errors(const char *format, ...) {
     (void) format;
     return 0;
@@ -237,6 +242,7 @@ no_lib:
     Sound sound_alias[1000] = {0};
     int sound_alias_counter = 0;
     char filename[1000] = "prep.bc";
+#ifdef _WIN32
     Dll dll;
     dll.hModule = NULL;
     dll.is_free = true;
@@ -244,6 +250,7 @@ no_lib:
     ffi.returns_void = false;
     ffi.address = NULL;
     ffi.arg_count = 0;
+#endif
     /*
     Reg reg[5];
     for (int i = 0; i < 5; i++) {
@@ -3322,7 +3329,7 @@ no_lib:
         }
 
         /*           Module (audio)                  */
-
+#ifndef _NO_AUDIO
         else if (strcmp(command_name, "AUDIO_INIT") == 0 && audio_mod) {
             if (strcmp(arg1, "") != 0 || strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
@@ -3869,7 +3876,9 @@ no_lib:
             }
             WaveFormat(&wave[index], ind, ind_t, ind_t_t);
         }
+#endif
         /*                      Module (ffi)                                           */
+#ifdef _WIN32
         else if (strcmp(command_name, "LOAD_FFI") == 0 && ffi_mod) {
             if (!dll.is_free) {
                 fclose(pfile);
@@ -3987,6 +3996,7 @@ no_lib:
             dll.hModule = NULL;
             dll.is_free = true;
         }
+#endif
         /*                      Module (arithmetics operations)                        */
 
         else if (strcmp(command_name, "ADD") == 0) {
@@ -5341,11 +5351,13 @@ no_lib:
         arg4[0] = '\0';
         garbage[0] = '\0';
     }
+#ifdef _WIN32
     if (!dll.is_free && dll.hModule != NULL) {
         FreeLibrary(dll.hModule);
         dll.hModule = NULL;
         dll.is_free = true;
     }
+#endif
     fclose(pfile);
     pfile = NULL;
     return 0;
