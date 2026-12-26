@@ -60,3 +60,5 @@
 .release-card-assets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .release-card-assets .download-link{padding:7px 10px;font-size:.72rem}
 .release-card-assets .download-link small{opacity:.72;font-size:.65rem}
+
+.release-badge.archived{color:#aab5c8;border-color:rgba(170,181,200,.22);background:rgba(170,181,200,.06)}
