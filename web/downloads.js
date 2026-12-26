@@ -9,7 +9,15 @@
   let activeFilter = "all";
   let query = "";
 
-  const escapeText = (value) => String(value ?? "");
+  const escapeText = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+  const safeUrl = (value) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && url.hostname === "github.com" ? escapeText(url.href) : "https://github.com/ByteCompilier/ByteC/releases";
+    } catch {
+      return "https://github.com/ByteCompilier/ByteC/releases";
+    }
+  };
   const formatDate = (value) => {
     if (!value) return "Date unavailable";
     return new Intl.DateTimeFormat(undefined, {year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(value));
@@ -34,9 +42,9 @@
     const links = assets.map(asset => {
       const name = escapeText(asset.name);
       const size = formatSize(asset.size);
-      return '<a class="download-link' + (compact ? ' secondary' : '') + '" href="' + escapeText(asset.browser_download_url) + '" target="_blank" rel="noreferrer" download>' + name + (size ? ' <small>' + size + '</small>' : '') + '</a>';
+      return '<a class="download-link' + (compact ? ' secondary' : '') + '" href="' + safeUrl(asset.browser_download_url) + '" target="_blank" rel="noreferrer" download>' + name + (size ? ' <small>' + size + '</small>' : '') + '</a>';
     });
-    if (!assets.length) links.push('<a class="download-link secondary" href="' + escapeText(release.html_url) + '" target="_blank" rel="noreferrer">Open release assets ↗</a>');
+    if (!assets.length) links.push('<a class="download-link secondary" href="' + safeUrl(release.html_url) + '" target="_blank" rel="noreferrer">Open release assets ↗</a>');
     return links.join("");
   };
   const renderLatest = (release) => {
@@ -46,7 +54,7 @@
       '<div class="summary-top"><span class="summary-version">ByteC ' + escapeText(release.tag_name) + '</span><span class="summary-badges">' +
       badge("latest","Latest release") + badge(kind,stageLabel(kind)) +
       '</span></div><p class="summary-description"></p><div class="summary-meta"><span>Published ' + formatDate(release.published_at) + '</span><span>' + (release.assets || []).length + ' downloadable assets</span></div><div class="summary-actions">' +
-      assetLinks(release) + '<a class="download-link secondary" href="' + escapeText(release.html_url) + '" target="_blank" rel="noreferrer">Release notes ↗</a></div>';
+      assetLinks(release) + '<a class="download-link secondary" href="' + safeUrl(release.html_url) + '" target="_blank" rel="noreferrer">Release notes ↗</a></div>';
     latestBox.querySelector(".summary-description").textContent = description;
   };
   const render = () => {
@@ -67,8 +75,8 @@
       const assetCount = (release.assets || []).length;
       return '<article class="release-card"><div class="release-date">' + formatDate(release.published_at) + '</div><div class="release-main"><div class="release-card-head"><h3>ByteC ' + escapeText(release.tag_name) + '</h3><div class="release-badges">' +
         (isLatest ? badge("latest","Latest") : "") + badge(kind,stageLabel(kind)) +
-        '</div></div><p class="release-description"></p><div class="release-card-actions"><a href="' + escapeText(release.html_url) + '" target="_blank" rel="noreferrer">Release notes ↗</a><span class="asset-count">' + assetCount + ' asset' + (assetCount === 1 ? "" : "s") + '</span>' +
-        (assetCount ? '<a href="' + escapeText(release.html_url) + '" target="_blank" rel="noreferrer">Downloads ↗</a>' : '') + '</div></div></article>';
+        '</div></div><p class="release-description"></p><div class="release-card-actions"><a href="' + safeUrl(release.html_url) + '" target="_blank" rel="noreferrer">Release notes ↗</a><span class="asset-count">' + assetCount + ' asset' + (assetCount === 1 ? "" : "s") + '</span>' +
+        '</div><div class="release-card-assets">' + assetLinks(release,true) + '</div></div></article>';
     }).join("");
     [...list.querySelectorAll(".release-card")].forEach((card,index) => {
       card.querySelector(".release-description").textContent = plainDescription(filtered[index].body).slice(0,420) || "No release notes were provided for this version. Open the original GitHub release for details.";
