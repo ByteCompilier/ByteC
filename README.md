@@ -244,6 +244,9 @@ All standard-library functions that return a value place that result in register
    bytec --version  # To verify your installation
    bytec <filename> # To execute your ByteC code files
    ```
+## Macro flags
+Please add these flags at the top of main.c!\
+`#define _NO_AUDIO` - Off raylib audio library! COMMENT: good for linux or other OS without Windows!
 
 ## 🖥️ Supported Operating Systems
 
