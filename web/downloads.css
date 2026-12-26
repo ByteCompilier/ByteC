@@ -1,0 +1,64 @@
+/* Downloads and release history page */
+.downloads-page{padding-top:54px}
+.downloads-hero{padding:58px 0 72px}
+.downloads-hero h1{font-size:clamp(3.1rem,7vw,6.1rem);line-height:1.02;letter-spacing:-.065em;margin:20px 0}
+.downloads-hero h1 span{color:var(--cyan)}
+.downloads-lead{max-width:690px;color:var(--muted);font-size:1.08rem;margin:0 0 34px}
+.release-summary{max-width:900px;border:1px solid rgba(112,225,232,.25);background:linear-gradient(120deg,rgba(25,49,69,.9),rgba(16,24,39,.94));border-radius:18px;padding:26px;box-shadow:0 22px 70px rgba(0,0,0,.2)}
+.summary-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.summary-version{font:500 1.7rem var(--mono);color:var(--text)}
+.summary-badges,.release-badges{display:flex;gap:8px;flex-wrap:wrap}
+.release-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font:500 .68rem var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.035)}
+.release-badge.latest{color:#09151a;background:var(--cyan);border-color:var(--cyan)}
+.release-badge.stable{color:var(--green);border-color:rgba(138,240,195,.35);background:rgba(138,240,195,.08)}
+.release-badge.rc{color:#c6b5ff;border-color:rgba(168,139,255,.35);background:rgba(168,139,255,.08)}
+.release-badge.beta{color:#ffd18a;border-color:rgba(255,209,138,.35);background:rgba(255,209,138,.08)}
+.release-badge.alpha{color:#ffadbd;border-color:rgba(255,173,189,.3);background:rgba(255,173,189,.07)}
+.release-badge.draft{color:#ffcf83;border-color:rgba(255,207,131,.3)}
+.summary-description{color:var(--muted);margin:12px 0 18px;max-width:760px;white-space:pre-line}
+.summary-meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font: .76rem var(--mono)}
+.summary-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.download-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:9px;background:rgba(112,225,232,.12);border:1px solid rgba(112,225,232,.24);color:var(--cyan);font-size:.83rem;font-weight:700;transition:background .2s,transform .2s}
+.download-link:hover{background:rgba(112,225,232,.2);transform:translateY(-2px)}
+.download-link.secondary{color:var(--text);border-color:var(--line);background:rgba(255,255,255,.035)}
+.release-facts{display:flex;gap:44px;flex-wrap:wrap;margin-top:34px}
+.release-facts div{display:grid;gap:3px}
+.release-facts strong{font:500 1.1rem var(--mono);color:var(--text)}
+.release-facts span{font: .64rem var(--mono);letter-spacing:.09em;color:var(--muted)}
+.release-history{padding:38px 0 82px}
+.release-history .section-heading{margin-bottom:32px}
+.release-toolbar{display:grid;gap:16px;margin-bottom:22px}
+.release-search{height:48px;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid var(--line);border-radius:10px;background:rgba(16,24,39,.78);color:var(--muted)}
+.release-search span{font-size:1.4rem}
+.release-search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font:inherit}
+.release-search input::placeholder{color:#75839a}
+.release-filters{display:flex;gap:8px;flex-wrap:wrap}
+.release-filter{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);padding:8px 13px;border-radius:8px;font: .75rem var(--mono);cursor:pointer;transition:.2s}
+.release-filter:hover,.release-filter.active{color:var(--cyan);border-color:rgba(112,225,232,.45);background:rgba(112,225,232,.08)}
+.release-list{display:grid;gap:12px}
+.release-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:22px;border:1px solid var(--line);border-radius:14px;background:rgba(16,24,39,.72);transition:border-color .2s,transform .2s}
+.release-card:hover{border-color:rgba(112,225,232,.32);transform:translateY(-2px)}
+.release-date{font: .72rem var(--mono);color:var(--muted);padding-top:5px}
+.release-main{min-width:0}
+.release-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.release-card h3{font:500 1.15rem var(--mono);margin:0;color:var(--text)}
+.release-description{color:var(--muted);font-size:.9rem;white-space:pre-line;margin:12px 0 15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.release-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.release-card-actions a{font-size:.8rem;color:var(--cyan)}
+.release-card-actions a:hover{text-decoration:underline}
+.asset-count{font: .7rem var(--mono);color:var(--muted)}
+.release-loading,.release-empty,.release-error{padding:32px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+.loading-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:8px;animation:releasePulse 1s infinite alternate}
+@keyframes releasePulse{to{opacity:.25;transform:scale(.7)}}
+.release-footnote{font-size:.78rem;color:var(--muted);margin-top:22px}
+.download-help{padding:0 0 76px}
+.download-help-card{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(110deg,rgba(19,31,49,.95),rgba(16,24,39,.7))}
+.download-help-card h2{font-size:1.7rem;margin:8px 0}
+.download-help-card p{max-width:620px;color:var(--muted);margin:0}
+@media(max-width:700px){.downloads-page{padding-top:20px}.downloads-hero{padding:42px 0 52px}.release-summary{padding:20px}.release-facts{gap:22px}.release-card{grid-template-columns:1fr;gap:8px;padding:18px}.release-date{padding:0}.download-help-card{align-items:flex-start;flex-direction:column}.release-card-head{align-items:flex-start;flex-direction:column}}
+
+.release-card-assets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.release-card-assets .download-link{padding:7px 10px;font-size:.72rem}
+.release-card-assets .download-link small{opacity:.72;font-size:.65rem}
+
+.release-badge.archived{color:#aab5c8;border-color:rgba(170,181,200,.22);background:rgba(170,181,200,.06)}
