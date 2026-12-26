@@ -56,3 +56,7 @@
 .download-help-card h2{font-size:1.7rem;margin:8px 0}
 .download-help-card p{max-width:620px;color:var(--muted);margin:0}
 @media(max-width:700px){.downloads-page{padding-top:20px}.downloads-hero{padding:42px 0 52px}.release-summary{padding:20px}.release-facts{gap:22px}.release-card{grid-template-columns:1fr;gap:8px;padding:18px}.release-date{padding:0}.download-help-card{align-items:flex-start;flex-direction:column}.release-card-head{align-items:flex-start;flex-direction:column}}
+
+.release-card-assets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.release-card-assets .download-link{padding:7px 10px;font-size:.72rem}
+.release-card-assets .download-link small{opacity:.72;font-size:.65rem}
