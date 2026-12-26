@@ -36,7 +36,7 @@
   };
   const stageLabel = (kind) => ({stable:"Stable",rc:"Release candidate",beta:"Beta",alpha:"Alpha",draft:"Draft"}[kind] || "Release");
   const badge = (kind, label) => '<span class="release-badge ' + kind + '">' + label + '</span>';
-  const plainDescription = (body) => escapeText(body).replace(/^#+\s*/gm,"").replace(/\*\*/g,"").replace(/\`/g,"").replace(/^\s*[-*]\s*/gm,"• ").trim();
+  const plainDescription = (body) => String(body ?? "").replace(/^#+\s*/gm,"").replace(/\*\*/g,"").replace(/\`/g,"").replace(/^\s*[-*]\s*/gm,"• ").trim();
   const assetLinks = (release, compact = false) => {
     const assets = release.assets || [];
     const links = assets.map(asset => {
