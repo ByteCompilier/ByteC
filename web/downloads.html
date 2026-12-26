@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Download ByteC for Windows and explore every release from the first Alpha build to the latest stable version.">
+  <title>Downloads & Releases · ByteC</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="downloads.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ByteC home"><span class="brand-mark">B<span>c</span></span><span>ByteC</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav"><a href="index.html">Home</a><a href="docs.html">Documentation</a><a href="examples.html">Examples</a><a class="active" href="downloads.html" aria-current="page">Downloads</a><a class="nav-cta" href="https://github.com/ByteCompilier/ByteC" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></nav>
+  </header>
+
+  <main class="downloads-page">
+    <section class="downloads-hero wrap">
+      <div class="eyebrow">BYTEC / RELEASE CENTER</div>
+      <h1>Get ByteC.<br><span>Track every milestone.</span></h1>
+      <p class="downloads-lead">Download the latest release or travel through the complete public release history — from the first Alpha builds to the current stable version.</p>
+      <div class="release-summary" id="latest-release">
+        <div class="summary-loading"><span class="loading-dot"></span> Loading the latest release from GitHub…</div>
+      </div>
+      <div class="release-facts">
+        <div><strong id="release-count">—</strong><span>PUBLIC RELEASES</span></div>
+        <div><strong>Windows</strong><span>INSTALLER AVAILABLE</span></div>
+        <div><strong>MIT</strong><span>OPEN-SOURCE LICENSE</span></div>
+      </div>
+    </section>
+
+    <section class="release-history wrap" id="history">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / RELEASE ARCHIVE</div><h2>Every version<br>has a story.</h2></div>
+        <p>Browse the complete release timeline. Each entry links to its original GitHub release, notes and downloadable assets.</p>
+      </div>
+      <div class="release-toolbar">
+        <label class="release-search"><span aria-hidden="true">⌕</span><input id="release-search" type="search" placeholder="Search versions or changes…" autocomplete="off"></label>
+        <div class="release-filters" role="group" aria-label="Filter releases">
+          <button class="release-filter active" type="button" data-filter="all" aria-pressed="true">All releases</button>
+          <button class="release-filter" type="button" data-filter="stable" aria-pressed="false">Stable</button>
+          <button class="release-filter" type="button" data-filter="rc" aria-pressed="false">Release candidates</button>
+          <button class="release-filter" type="button" data-filter="beta" aria-pressed="false">Beta</button>
+          <button class="release-filter" type="button" data-filter="alpha" aria-pressed="false">Alpha</button>
+        </div>
+      </div>
+      <div class="release-list" id="release-list" aria-live="polite">
+        <div class="release-loading">Fetching release history…</div>
+      </div>
+      <p class="release-footnote">Release information and download links are retrieved from the public GitHub Releases API. Older releases are preserved for reference; use the latest stable version for normal use.</p>
+    </section>
+
+    <section class="download-help wrap">
+      <div class="download-help-card">
+        <div><div class="eyebrow">NEED THE SOURCE?</div><h2>Build ByteC yourself.</h2><p>Source code, build instructions, issues and the full commit history are available in the main repository.</p></div>
+        <a class="button button-primary" href="https://github.com/ByteCompilier/ByteC" target="_blank" rel="noreferrer">Open GitHub <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="index.html"><span class="brand-mark">B<span>c</span></span><span>ByteC</span></a><span>Simple Core. Infinite Possibilities.</span><div><a href="https://github.com/ByteCompilier/ByteC/releases" target="_blank" rel="noreferrer">GitHub Releases</a><a href="https://bytecompilier.github.io/BPM-registry/" target="_blank" rel="noreferrer">BPM Registry</a></div><small>© <span id="year"></span> ByteC Project · MIT License</small></footer>
+  <script src="script.js"></script>
+  <script src="downloads.js"></script>
+</body>
+</html>
