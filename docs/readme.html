@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ByteC — Documentation</title>
+
+  <meta name="description"
+        content="ByteC is a lightweight low-level programming language that emulates a 64-bit virtual processor.">
+
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #252525;
+      background: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+      line-height: 1.65;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+    }
+
+    header img {
+      width: 88px;
+      height: auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    h2 {
+      margin-top: 42px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h3 {
+      margin-top: 28px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    a {
+      color: #1769aa;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    code {
+      background: #f1f1f1;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    pre {
+      overflow-x: auto;
+      background: #f5f5f5;
+      padding: 16px;
+      border-radius: 6px;
+    }
+
+    .note {
+      border-left: 4px solid #777;
+      padding: 10px 16px;
+      background: #f7f7f7;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="https://github.com/ByteCompilier/ByteC">
+    <img src="logo.webp" alt="ByteC logo">
+  </a>
+
+  <div>
+    <h1>Welcome to ByteC</h1>
+    <p>Lightweight low-level programming language</p>
+  </div>
+</header>
+
+<nav aria-label="Main navigation">
+  <a href="#about">About</a>
+  <a href="#features">Features</a>
+  <a href="#installation">Installation</a>
+  <a href="#building">Building</a>
+  <a href="#bpm">Package manager</a>
+  <a href="#documentation">Documentation</a>
+  <a href="#license">License</a>
+</nav>
+
+<main>
+
+  <section id="about">
+    <h2>About ByteC</h2>
+
+    <p>
+      ByteC is a lightweight low-level programming language
+      that emulates a 64-bit virtual processor.
+      It is written in pure C11 and designed around
+      a compact virtual machine.
+    </p>
+
+    <p>
+      The project started as a virtual machine and evolved
+      into a programming language with its own instruction
+      set, runtime, package manager and development tools.
+    </p>
+
+    <p>
+      ByteC follows a simple idea:
+      <strong>small core, endless possibilities.</strong>
+    </p>
+
+    <p>
+      Visit the
+      <a href="https://github.com/ByteCompilier/ByteC">
+        official GitHub repository
+      </a>
+      to explore the source code and releases.
+    </p>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+
+    <ul>
+      <li>64-bit virtual processor.</li>
+      <li>Five general-purpose registers.</li>
+      <li>64-bit integer operations.</li>
+      <li>Labels and conditional jumps.</li>
+      <li>Functions and stack operations.</li>
+      <li>Modular instruction extensions.</li>
+      <li>Windows support.</li>
+      <li>Written in pure C11.</li>
+      <li>Own package manager: BPM.</li>
+      <li>VS Code language support.</li>
+    </ul>
+  </section>
+
+  <section id="installation">
+    <h2>Installing ByteC</h2>
+
+    <p>
+      ByteC is available for Windows.
+      You can obtain the program from the project's
+      official GitHub releases.
+    </p>
+
+    <p>
+      <a href="https://github.com/ByteCompilier/ByteC/releases">
+        Download ByteC
+      </a>
+    </p>
+
+    <p>
+      The distribution includes the ByteC interpreter
+      and its package management tools.
+      Consult the release information for the contents
+      and installation instructions of a particular version.
+    </p>
+  </section>
+
+  <section id="building">
+    <h2>Building ByteC</h2>
+
+    <p>
+      ByteC is written in C11 and uses CMake
+      as its build system.
+      A C compiler and CMake are required.
+    </p>
+
+    <h3>Requirements</h3>
+
+    <ul>
+      <li>C11-compatible compiler.</li>
+      <li>CMake.</li>
+      <li>Git (to clone the repository).</li>
+    </ul>
+
+    <h3>Getting the source code</h3>
+
+    <pre><code>git clone https://github.com/ByteCompilier/ByteC.git
+cd ByteC</code></pre>
+
+    <h3>Configuring the project</h3>
+
+    <pre><code>cmake -S . -B build</code></pre>
+
+    <h3>Building</h3>
+
+    <pre><code>cmake --build build</code></pre>
+
+    <p>
+      The exact compiler configuration and generated
+      executable locations depend on your build environment.
+    </p>
+  </section>
+
+  <section id="language">
+    <h2>The ByteC language</h2>
+
+    <p>
+      ByteC programs are built from instructions
+      executed by the virtual processor.
+      Instructions operate on registers, values,
+      the stack and the virtual machine state.
+    </p>
+
+    <h3>Registers</h3>
+
+    <p>
+      The virtual processor provides five general-purpose
+      registers:
+    </p>
+
+    <pre><code>a
+b
+c
+d
+e</code></pre>
+
+    <p>
+      The condition register <code>ZS</code> stores
+      the result of comparisons.
+    </p>
+
+    <h3>Functions</h3>
+
+    <p>
+      Functions are declared using the
+      <code>function</code> keyword.
+      Ordinary labels use the colon syntax.
+    </p>
+
+    <h3>Stack</h3>
+
+    <p>
+      ByteC supports stack operations such as
+      <code>PUSH</code> and <code>POP</code>.
+      The stack is part of the virtual machine.
+    </p>
+
+    <p>
+      See the language examples and project documentation
+      for syntax and instruction details.
+    </p>
+  </section>
+
+  <section id="bpm">
+    <h2>Byte Package Manager</h2>
+
+    <p>
+      BPM is the package manager of the ByteC ecosystem.
+      It provides commands for working with packages
+      and the package registry.
+    </p>
+
+    <ul>
+      <li>Install packages.</li>
+      <li>Remove packages.</li>
+      <li>Update packages.</li>
+      <li>List installed packages.</li>
+      <li>Search the registry.</li>
+      <li>Initialize packages.</li>
+    </ul>
+
+    <p>
+      The package registry is maintained separately:
+      <a href="https://github.com/ByteCompilier/BPM-registry">
+        BPM Registry
+      </a>.
+    </p>
+  </section>
+
+  <section id="documentation">
+    <h2>Documentation and resources</h2>
+
+    <ul>
+      <li>
+        <a href="https://github.com/ByteCompilier/ByteC">
+          Source code
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/ByteCompilier/ByteC/releases">
+          Releases
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/ByteCompilier/BPM-registry">
+          BPM package registry
+        </a>
+      </li>
+      <li>
+        <a href="https://marketplace.visualstudio.com/">
+          Visual Studio Code Marketplace
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="license">
+    <h2>License</h2>
+
+    <p>
+      ByteC is distributed under the license specified
+      in the project's
+      <a href="https://github.com/ByteCompilier/ByteC/blob/master/LICENSE">
+        LICENSE file
+      </a>.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>ByteC — Programming language and virtual processor.</p>
+  <p>
+    Source code:
+    <a href="https://github.com/ByteCompilier/ByteC">
+      GitHub
+    </a>
+  </p>
+</footer>
+
+</body>
+</html>

@@ -50,12 +50,13 @@ typedef struct {
     int arg_count;
     bool returns_void;
 } FFI_Function;
-
+/*
 typedef struct {
     bool is_pointer;
     bool is_free;
     char typeof_pointer;
 } Reg;
+*/
 
 typedef int64_t (*FFI_0)(void);
 
@@ -87,7 +88,7 @@ int main(int argc, char *argv[]) {
     iniparser_set_error_callback(ignore_iniparser_errors);
     //main function
     bool preprocess = true;
-    Variable *variables;
+    Variable *variables = NULL;
     int stroke_count = 0;
     long return_stack[STACK_SIZE] = {0};
     int stack_pointer = -1;
@@ -160,7 +161,7 @@ int main(int argc, char *argv[]) {
             iniparser_freedict(ini);
             goto no_lib;
         }
-        char final[1024] = "";
+        char final[1040] = "";
         char buff[1024] = "";
         snprintf(buff, sizeof(buff), "%s", buffer);
         snprintf(final, sizeof(final), "bpm install \"%s\"", buff);
@@ -175,7 +176,7 @@ int main(int argc, char *argv[]) {
             if (buffer == NULL) {
                 break;
             }
-            char final_s[1024] = "";
+            char final_s[1040] = "";
             char buff_s[1024] = "";
             snprintf(buff_s, sizeof(buff_s), "%s", buffer);
             snprintf(final_s, sizeof(final_s), "bpm install \"%s\"", buff_s);
@@ -193,12 +194,13 @@ int main(int argc, char *argv[]) {
         printf("Version Release 1.4.0!\n");
         return 0;
     }
+    /*
     bool optimize = false;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--gen-opt") == 0) {
             optimize = true;
         }
-    }
+    }*/
     if (argc < 2) {
         printf("Command line args error!\n");
         return 1;
@@ -242,12 +244,14 @@ no_lib:
     ffi.returns_void = false;
     ffi.address = NULL;
     ffi.arg_count = 0;
+    /*
     Reg reg[5];
     for (int i = 0; i < 5; i++) {
         reg[i].is_free = true;
         reg[i].is_pointer = false;
         reg[i].typeof_pointer = 'n';
     }
+    */
     if (custom_build) {
         filename[0] = '\0';
         snprintf(filename, sizeof(filename), "%s", filename_for);
@@ -759,6 +763,11 @@ no_lib:
                 return 1;
             }
             size_t id = 0;
+            if (variables == NULL) {
+                fclose(pfile);
+                printf("In line %d Memory error!", stroke_count);
+                return 1;
+            }
             bool is_exists = false;
             for (size_t i= 0; i < variables_count; i++) {
                 if (strcmp(variables[i].name, arg1) == 0) {
@@ -825,6 +834,11 @@ no_lib:
                 return 1;
             }
             size_t id = 0;
+            if (variables == NULL) {
+                fclose(pfile);
+                printf("In line %d Memory error!", stroke_count);
+                return 1;
+            }
             bool is_exists = false;
             for (size_t i= 0; i < variables_count; i++) {
                 if (strcmp(variables[i].name, arg1) == 0) {

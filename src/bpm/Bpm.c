@@ -40,9 +40,8 @@ int main(int argc, char *argv[]) {
                     return 1;
                 }
             }
-            char repo[1024] = "https://raw.githubusercontent.com/bytecompilier/BPM-registry/main/";
-            char final[1024] = "";
-            int result_s = snprintf(final, sizeof(final), "%s%s", repo, url);
+            char final[1100] = "";
+            int result_s = snprintf(final, sizeof(final), "https://raw.githubusercontent.com/bytecompilier/BPM-registry/main/%s",url);
             if (result_s < 0 || (size_t) result_s >= sizeof(final)) {
                 printf("Parse error from package %s!\n", url);
                 continue;
@@ -99,7 +98,7 @@ int main(int argc, char *argv[]) {
                 iniparser_freedict(ini);
                 continue;
             }
-            char final_k_k[1024] = "";
+            char final_k_k[1060] = "";
             snprintf(final_k_k, sizeof(final_k_k), "mkdir \".//libs//%s\" 2>nul",url);
             int result_t_t_t_t = system(final_k_k);
             if (result_t_t_t_t == -1) {
@@ -110,9 +109,8 @@ int main(int argc, char *argv[]) {
                 continue;
             }
             printf("Unpacking package %s!\n", url);
-            char array[1024] = "";
-            char comm[1024] = "tar -xf main.zip --strip-components=1 -C \".\\libs\\";
-            snprintf(array, sizeof(array), "%s%s\"", comm, url);
+            char array[1100] = "";
+            snprintf(array, sizeof(array), "tar -xf main.zip --strip-components=1 -C \".\\libs\\%s\"", url);
             int tar_res = system(array);
             if (tar_res != 0) {
                 iniparser_freedict(ini);
@@ -125,7 +123,7 @@ int main(int argc, char *argv[]) {
             if (d == NULL) {
                 d = dictionary_new(0);
             }
-            char key[1024] = "";
+            char key[1026] = "";
             snprintf(key, sizeof(key), ":%s", url);
             iniparser_set(d, "", NULL);
             iniparser_set(d, key, version);
@@ -136,7 +134,7 @@ int main(int argc, char *argv[]) {
                 printf("Cannot create configuration file!");
                 remove("url");
                 remove("main.zip");
-                char final_k_k_k[1024] = "";
+                char final_k_k_k[1050] = "";
                 snprintf(final_k_k_k, sizeof(final_k_k_k), "rmdir /s /q \".//libs//%s\"", url);
                 system(final_k_k_k);
                 return 1;
@@ -218,7 +216,7 @@ int main(int argc, char *argv[]) {
                 printf("File open error!\n");
                 return 1;
             }
-            char final_c[1024] = "";
+            char final_c[1026] = "";
             snprintf(final_c, sizeof(final_c), ":%s", name);
             iniparser_unset(ini, final_c);
             iniparser_dump_ini(ini, fp);
@@ -412,9 +410,8 @@ int main(int argc, char *argv[]) {
                 return 1;
             }
         }
-        char repo[1024] = "https://raw.githubusercontent.com/ByteCompilier/BPM-registry/main/";
-        char final[1024] = "";
-        snprintf(final, sizeof(final), "%s%s", repo, url);
+        char final[1100] = "";
+        snprintf(final, sizeof(final), "https://raw.githubusercontent.com/ByteCompilier/BPM-registry/main/%s",url);
         DeleteUrlCacheEntryA(final);
         HRESULT result = URLDownloadToFileA(NULL, final, "search_lib", 0, NULL);
         if (FAILED(result)) {

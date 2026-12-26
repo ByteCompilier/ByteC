@@ -36,7 +36,7 @@ int preprocess_file(char *input) {
         printf("Error opening file\n");
         return 1;
     }
-    char path[1024] = "";
+    char path[2040] = "";
     while (fgets(buffer, sizeof(buffer), fp) != NULL) {
         parser(buffer, command, arg1, arg2, arg3, arg4, garbage);
         snprintf(path, sizeof(path), "%s %s %s %s %s", arg1, arg2, arg3,arg4, garbage);

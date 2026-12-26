@@ -1,0 +1,2742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ByteC programming language reference manual">
+    <title>ByteC Reference Manual</title>
+
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #ffffff;
+            --outside: #eeeeee;
+            --text: #222222;
+            --muted: #666666;
+            --heading: #18345b;
+            --link: #244f83;
+            --border: #c9c9c9;
+            --soft: #f3f3f3;
+            --code: #f5f5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 12px;
+            background: var(--outside);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            line-height: 1.58;
+        }
+
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 35px 48px 55px;
+            background: var(--page);
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: #102e50;
+        }
+
+        header {
+            padding-bottom: 20px;
+            border-bottom: 2px solid #304b6b;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #18345b;
+            font-family: Verdana, Arial, sans-serif;
+            font-size: 34px;
+            font-weight: normal;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .metadata {
+            margin-top: 12px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .metadata span {
+            margin-right: 18px;
+        }
+
+        .topnav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            padding: 12px 0;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .topnav a {
+            text-decoration: none;
+        }
+
+        h2, h3, h4 {
+            color: var(--heading);
+            font-family: Verdana, Arial, sans-serif;
+            font-weight: normal;
+        }
+
+        h2 {
+            margin-top: 42px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #b8c3d0;
+            font-size: 23px;
+        }
+
+        h3 {
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        h4 {
+            margin-top: 22px;
+            font-size: 15px;
+        }
+
+        p {
+            margin: 12px 0;
+        }
+
+        ul, ol {
+            padding-left: 28px;
+        }
+
+        li {
+            margin: 4px 0;
+        }
+
+        code, pre {
+            font-family: Consolas, "Courier New", monospace;
+        }
+
+        code {
+            color: #263b54;
+            font-size: .94em;
+        }
+
+        pre {
+            overflow-x: auto;
+            padding: 14px 17px;
+            margin: 15px 0;
+            border: 1px solid #d2d2d2;
+            background: var(--code);
+            color: #222;
+            font-size: 13px;
+            line-height: 1.55;
+            tab-size: 4;
+        }
+
+        pre code {
+            color: inherit;
+        }
+
+        .output {
+            background: #fafafa;
+            border-left: 3px solid #8295aa;
+        }
+
+        table {
+            width: 100%;
+            margin: 15px 0 22px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 8px 10px;
+            border: 1px solid #c9c9c9;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #e9edf1;
+            color: #263e59;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) td {
+            background: #fafafa;
+        }
+
+        .note, .warning {
+            margin: 18px 0;
+            padding: 11px 15px;
+            border: 1px solid #c9c9c9;
+            background: #f7f7f7;
+        }
+
+        .warning {
+            border-left: 4px solid #a16b36;
+        }
+
+        .note {
+            border-left: 4px solid #66829e;
+        }
+
+        .contents {
+            padding: 16px 22px;
+            margin: 25px 0;
+            border: 1px solid var(--border);
+            background: #fafafa;
+        }
+
+        .contents h2 {
+            margin-top: 0;
+            border: 0;
+            font-size: 19px;
+        }
+
+        .contents ol {
+            columns: 2;
+            column-gap: 40px;
+        }
+
+        .contents li {
+            break-inside: avoid;
+            margin: 5px 0;
+        }
+
+        .contents a {
+            text-decoration: none;
+        }
+
+        .section-number {
+            margin-right: 7px;
+            color: #7b8794;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        hr {
+            margin: 35px 0;
+            border: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        footer {
+            margin-top: 55px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+            color: #666;
+            font-size: 12px;
+        }
+
+        .back {
+            float: right;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 0;
+            }
+
+            .page {
+                padding: 22px 17px 35px;
+                border: 0;
+            }
+
+            .contents ol {
+                columns: 1;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            header h1 {
+                font-size: 29px;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .page {
+                max-width: none;
+                border: 0;
+                box-shadow: none;
+            }
+
+            a {
+                color: inherit;
+            }
+
+            .topnav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page" id="top">
+
+    <header>
+        <h1>ByteC Reference Manual</h1>
+        <div class="subtitle">
+            Language reference, virtual machine architecture and toolchain documentation
+        </div>
+        <div class="metadata">
+            <span>Version: 1.4.0</span>
+            <span>Language: C11</span>
+            <span>Architecture: Virtual 64-bit processor</span>
+        </div>
+    </header>
+
+    <nav class="topnav">
+        <a href="#introduction">Introduction</a>
+        <a href="#quick-start">Quick start</a>
+        <a href="#language">Language</a>
+        <a href="#modules">Modules</a>
+        <a href="#libraries">Libraries</a>
+        <a href="#tools">Toolchain</a>
+        <a href="#examples">Examples</a>
+    </nav>
+
+    <div class="contents" id="contents">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#quick-start">Quick start</a></li>
+            <li><a href="#architecture">Virtual processor architecture</a></li>
+            <li><a href="#syntax">Source syntax</a></li>
+            <li><a href="#registers">Registers</a></li>
+            <li><a href="#instructions">Instruction reference</a></li>
+            <li><a href="#arithmetic">Arithmetic operations</a></li>
+            <li><a href="#comparison">Comparison and conditions</a></li>
+            <li><a href="#jumps">Labels and jumps</a></li>
+            <li><a href="#functions">Functions</a></li>
+            <li><a href="#stack">Data stack</a></li>
+            <li><a href="#variables">Variables</a></li>
+            <li><a href="#io">Input and output</a></li>
+            <li><a href="#preprocessor">Preprocessor and INCLUDE</a></li>
+            <li><a href="#modules">Built-in modules</a></li>
+            <li><a href="#audio">Audio module</a></li>
+            <li><a href="#ffi">Windows FFI</a></li>
+            <li><a href="#libraries">Standard library</a></li>
+            <li><a href="#syscalls">System calls</a></li>
+            <li><a href="#configuration">Configuration files</a></li>
+            <li><a href="#bpm">BPM package manager</a></li>
+            <li><a href="#installation">Installation and platforms</a></li>
+            <li><a href="#examples">Examples</a></li>
+            <li><a href="#testing">Testing</a></li>
+            <li><a href="#development">Development</a></li>
+            <li><a href="#troubleshooting">Troubleshooting</a></li>
+            <li><a href="#license">License</a></li>
+        </ol>
+    </div>
+
+
+    <!-- ====================================================== -->
+    <h2 id="introduction">
+        <span class="section-number">01</span>
+        Introduction
+    </h2>
+
+    <p>
+        ByteC is a lightweight low-level programming language that emulates a
+        custom virtual 64-bit processor. Programs are written as sequences of
+        instructions operating on registers, variables, a data stack and
+        control-flow labels.
+    </p>
+
+    <p>
+        The project is written in pure C11. Its design focuses on a compact
+        execution core while allowing additional functionality through source
+        libraries, built-in modules and the ByteC Package Manager.
+    </p>
+
+    <h3>Project components</h3>
+
+    <table>
+        <tr>
+            <th>Component</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>ByteC interpreter</td>
+            <td>Executes ByteC programs on the virtual processor.</td>
+        </tr>
+        <tr>
+            <td>Preprocessor</td>
+            <td>Processes source files and expands INCLUDE directives.</td>
+        </tr>
+        <tr>
+            <td>Standard library</td>
+            <td>Provides reusable mathematical and random-number routines.</td>
+        </tr>
+        <tr>
+            <td>Built-in modules</td>
+            <td>Provide additional functionality such as audio and Windows FFI.</td>
+        </tr>
+        <tr>
+            <td>BPM</td>
+            <td>Installs and manages external ByteC packages.</td>
+        </tr>
+        <tr>
+            <td>Installer</td>
+            <td>Installs the ByteC toolchain on Windows.</td>
+        </tr>
+        <tr>
+            <td>Uninstaller</td>
+            <td>Removes the installed ByteC files.</td>
+        </tr>
+        <tr>
+            <td>VS Code extension</td>
+            <td>Provides syntax highlighting and code completion.</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        <strong>Design principle:</strong>
+        Small core, endless possibilities. ByteC keeps its basic instruction
+        set compact and provides additional functionality through libraries
+        and modules.
+    </div>
+
+
+    <!-- ====================================================== -->
+    <h2 id="quick-start">
+        <span class="section-number">02</span>
+        Quick start
+    </h2>
+
+    <h3>Installing ByteC on Windows</h3>
+
+    <ol>
+        <li>Open the
+            <a href="https://github.com/ByteCompilier/ByteC/releases/latest">
+                latest ByteC release
+            </a>.
+        </li>
+        <li>Download <code>bytec_installer.exe</code>.</li>
+        <li>Run the installer.</li>
+        <li>Open Command Prompt or Windows Terminal in the installation directory.</li>
+        <li>Check the installed version.</li>
+    </ol>
+
+    <pre><code>bytec --version</code></pre>
+
+    <p>
+        The documented default installation directory is:
+    </p>
+
+    <pre><code>C:\Program Files\ByteC</code></pre>
+
+    <h3>Your first program</h3>
+
+    <p>Create a file named <code>hello.bytec</code>:</p>
+
+    <pre><code>; My first ByteC program
+
+MOV a 40
+ADD a 2
+PR a</code></pre>
+
+    <p>Run the program:</p>
+
+    <pre><code>bytec hello.bytec</code></pre>
+
+    <p>Expected output:</p>
+
+    <pre class="output"><code>42</code></pre>
+
+    <p>
+        The interpreter normally preprocesses the source file and executes
+        the generated program. The default preprocessor output filename is
+        <code>prep.bc</code>.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="architecture">
+        <span class="section-number">03</span>
+        Virtual processor architecture
+    </h2>
+
+    <p>
+        ByteC exposes a virtual processor rather than the physical registers
+        of the host CPU. The machine is designed around signed 64-bit integer
+        values.
+    </p>
+
+    <table>
+        <tr>
+            <th>Component</th>
+            <th>Width / capacity</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td><code>a</code></td>
+            <td>64-bit</td>
+            <td>General-purpose register.</td>
+        </tr>
+        <tr>
+            <td><code>b</code></td>
+            <td>64-bit</td>
+            <td>General-purpose register.</td>
+        </tr>
+        <tr>
+            <td><code>c</code></td>
+            <td>64-bit</td>
+            <td>General-purpose register.</td>
+        </tr>
+        <tr>
+            <td><code>d</code></td>
+            <td>64-bit</td>
+            <td>General-purpose register.</td>
+        </tr>
+        <tr>
+            <td><code>e</code></td>
+            <td>64-bit</td>
+            <td>General-purpose register.</td>
+        </tr>
+        <tr>
+            <td><code>ZS</code></td>
+            <td>8-bit</td>
+            <td>Condition register used by comparisons.</td>
+        </tr>
+        <tr>
+            <td>Data stack</td>
+            <td>1000 values</td>
+            <td>Temporary storage for PUSH and POP.</td>
+        </tr>
+        <tr>
+            <td>Variables</td>
+            <td>Signed 64-bit</td>
+            <td>Named numeric storage.</td>
+        </tr>
+    </table>
+
+    <h3>Execution model</h3>
+
+    <ol>
+        <li>The interpreter receives a source filename or configuration file.</li>
+        <li>The preprocessor processes INCLUDE directives.</li>
+        <li>The preprocessor writes the resulting program to <code>prep.bc</code>.</li>
+        <li>The interpreter reads and executes the processed instructions.</li>
+        <li>Instructions modify registers, variables, the stack, condition state or execution position.</li>
+    </ol>
+
+    <p>
+        ByteC is integer-oriented. Its general-purpose registers and documented
+        named variables use signed 64-bit integer values.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="syntax">
+        <span class="section-number">04</span>
+        Source syntax
+    </h2>
+
+    <h3>Instruction names</h3>
+
+    <p>
+        Instruction names are case-insensitive. Uppercase names are recommended
+        for readability.
+    </p>
+
+    <pre><code>MOV a 10
+mov b 20
+Add a b
+PR a</code></pre>
+
+    <h3>Arguments</h3>
+
+    <p>
+        Arguments are separated by whitespace. Commas are not used as
+        separators between instruction arguments.
+    </p>
+
+    <pre><code>MOV a 10
+ADD a b
+CMP a == 10</code></pre>
+
+    <h3>Comments</h3>
+
+    <p>
+        A comment begins with a semicolon. The semicolon is placed at the
+        beginning of the comment line.
+    </p>
+
+    <pre><code>; This is a comment
+MOV a 10
+
+; This is another comment
+PR a</code></pre>
+
+    <div class="warning">
+        Use full-line comments. Do not assume that text following an instruction
+        on the same line is treated as an inline comment.
+    </div>
+
+    <h3>Labels</h3>
+
+    <p>
+        Labels are written using a colon, followed by a space and the label name.
+    </p>
+
+    <pre><code>: loop
+PR a
+JMP loop</code></pre>
+
+    <h3>Source files</h3>
+
+    <p>
+        ByteC source files conventionally use the <code>.bytec</code> extension.
+    </p>
+
+    <h3>Instruction line structure</h3>
+
+    <p>
+        An instruction consists of an instruction name followed by its
+        arguments. The parser uses a limited number of argument fields.
+        Instructions should be written using only the arguments specified
+        in their respective syntax descriptions.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="registers">
+        <span class="section-number">05</span>
+        Registers
+    </h2>
+
+    <p>
+        ByteC has five general-purpose registers:
+        <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code> and
+        <code>e</code>.
+    </p>
+
+    <p>
+        Each register stores a signed 64-bit integer. Registers are used
+        for arithmetic, input, output, function arguments and intermediate
+        calculations.
+    </p>
+
+    <h3>Moving values between registers</h3>
+
+    <pre><code>MOV a 12
+MOV b 30
+
+; Copy the value of a into c
+MOV c a
+
+ADD c b
+PR c</code></pre>
+
+    <p>
+        The instruction <code>MOV c a</code> copies the current value of
+        register <code>a</code> into register <code>c</code>.
+    </p>
+
+    <h3>Condition register ZS</h3>
+
+    <p>
+        <code>ZS</code> is a separate 8-bit condition register. It is updated
+        by the <code>CMP</code> instruction and is used by conditional jumps.
+    </p>
+
+    <p>
+        <code>ZS</code> is not a general-purpose data register. Ordinary
+        register operations use <code>a</code> through <code>e</code>.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="instructions">
+        <span class="section-number">06</span>
+        Instruction reference
+    </h2>
+
+    <p>
+        The following tables describe the documented core instruction set.
+        Module-specific commands are described in their own sections.
+    </p>
+
+    <h3>Data movement and arithmetic</h3>
+
+    <table>
+        <tr>
+            <th>Instruction</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>MOV</code></td>
+            <td><code>MOV reg value/reg</code></td>
+            <td>Assign an integer value or copy another register.</td>
+        </tr>
+        <tr>
+            <td><code>ADD</code></td>
+            <td><code>ADD reg value/reg</code></td>
+            <td>Add an operand to the destination register.</td>
+        </tr>
+        <tr>
+            <td><code>SUB</code></td>
+            <td><code>SUB reg value/reg</code></td>
+            <td>Subtract an operand from the destination register.</td>
+        </tr>
+        <tr>
+            <td><code>MUL</code></td>
+            <td><code>MUL reg value/reg</code></td>
+            <td>Multiply the destination register by an operand.</td>
+        </tr>
+        <tr>
+            <td><code>DIV</code></td>
+            <td><code>DIV reg value/reg</code></td>
+            <td>Perform integer division.</td>
+        </tr>
+        <tr>
+            <td><code>MOD</code></td>
+            <td><code>MOD reg value/reg</code></td>
+            <td>Store the remainder after integer division.</td>
+        </tr>
+        <tr>
+            <td><code>NEG</code></td>
+            <td><code>NEG reg</code></td>
+            <td>Negate the value in a register.</td>
+        </tr>
+        <tr>
+            <td><code>INC</code></td>
+            <td><code>INC reg</code></td>
+            <td>Increment a register by one.</td>
+        </tr>
+        <tr>
+            <td><code>DEC</code></td>
+            <td><code>DEC reg</code></td>
+            <td>Decrement a register by one.</td>
+        </tr>
+    </table>
+
+    <h3>Comparison and control flow</h3>
+
+    <table>
+        <tr>
+            <th>Instruction</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>CMP</code></td>
+            <td><code>CMP left operator right</code></td>
+            <td>Compare two operands and update ZS.</td>
+        </tr>
+        <tr>
+            <td><code>JMP</code></td>
+            <td><code>JMP label</code></td>
+            <td>Jump unconditionally to a label.</td>
+        </tr>
+        <tr>
+            <td><code>JIT</code></td>
+            <td><code>JIT label</code></td>
+            <td>Jump when the comparison result is true.</td>
+        </tr>
+        <tr>
+            <td><code>JIF</code></td>
+            <td><code>JIF label</code></td>
+            <td>Jump when the comparison result is false.</td>
+        </tr>
+    </table>
+
+    <h3>Stack operations</h3>
+
+    <table>
+        <tr>
+            <th>Instruction</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>PUSH</code></td>
+            <td><code>PUSH value/reg</code></td>
+            <td>Push an integer value or register value onto the stack.</td>
+        </tr>
+        <tr>
+            <td><code>POP</code></td>
+            <td><code>POP reg</code></td>
+            <td>Remove the last stack value and place it in a register.</td>
+        </tr>
+        <tr>
+            <td><code>STACK_SIZE</code></td>
+            <td><code>STACK_SIZE reg</code></td>
+            <td>Write the current stack depth into a register.</td>
+        </tr>
+    </table>
+
+    <h3>Function operations</h3>
+
+    <table>
+        <tr>
+            <th>Instruction</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>CALL</code></td>
+            <td><code>CALL name [arg1] [arg2]</code></td>
+            <td>Call a function label with optional arguments.</td>
+        </tr>
+        <tr>
+            <td><code>ARG</code></td>
+            <td><code>ARG reg number</code></td>
+            <td>Copy a function argument into a register.</td>
+        </tr>
+        <tr>
+            <td><code>RET</code></td>
+            <td><code>RET reg</code></td>
+            <td>Return from a function using a register value.</td>
+        </tr>
+    </table>
+
+    <h3>Variables</h3>
+
+    <table>
+        <tr>
+            <th>Instruction</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>INT</code></td>
+            <td><code>INT name value/reg</code></td>
+            <td>Declare and initialize a numeric variable.</td>
+        </tr>
+        <tr>
+            <td><code>VAR_GET</code></td>
+            <td><code>VAR_GET name reg</code></td>
+            <td>Read a variable into a register.</td>
+        </tr>
+        <tr>
+            <td><code>VAR_PUT</code></td>
+            <td><code>VAR_PUT name value/reg</code></td>
+            <td>Update an existing variable.</td>
+        </tr>
+    </table>
+
+    <h3>Input, output and source processing</h3>
+
+    <table>
+        <tr>
+            <th>Instruction</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>PR</code></td>
+            <td><code>PR reg</code></td>
+            <td>Print a register value.</td>
+        </tr>
+        <tr>
+            <td><code>IN</code></td>
+            <td><code>IN reg</code></td>
+            <td>Read user input into a register.</td>
+        </tr>
+        <tr>
+            <td><code>PRINTSTR</code></td>
+            <td><code>PRINTSTR text</code></td>
+            <td>Print text.</td>
+        </tr>
+        <tr>
+            <td><code>INCLUDE</code></td>
+            <td><code>INCLUDE path</code></td>
+            <td>Include another ByteC source file during preprocessing.</td>
+        </tr>
+        <tr>
+            <td><code>MODULE</code></td>
+            <td><code>MODULE name</code></td>
+            <td>Enable a built-in module.</td>
+        </tr>
+    </table>
+
+
+    <!-- ====================================================== -->
+    <h2 id="arithmetic">
+        <span class="section-number">07</span>
+        Arithmetic operations
+    </h2>
+
+    <p>
+        Arithmetic instructions operate directly on the first register
+        argument. The second operand can be an integer literal or another
+        general-purpose register.
+    </p>
+
+    <h3>ADD</h3>
+
+    <pre><code>MOV a 10
+ADD a 5
+PR a</code></pre>
+
+    <p>Result: <code>15</code>.</p>
+
+    <h3>SUB</h3>
+
+    <pre><code>MOV a 20
+SUB a 7
+PR a</code></pre>
+
+    <p>Result: <code>13</code>.</p>
+
+    <h3>MUL</h3>
+
+    <pre><code>MOV a 6
+MUL a 7
+PR a</code></pre>
+
+    <p>Result: <code>42</code>.</p>
+
+    <h3>DIV</h3>
+
+    <pre><code>MOV a 20
+DIV a 4
+PR a</code></pre>
+
+    <p>Result: <code>5</code>.</p>
+
+    <h3>MOD</h3>
+
+    <pre><code>MOV a 17
+MOD a 5
+PR a</code></pre>
+
+    <p>Result: <code>2</code>.</p>
+
+    <h3>NEG</h3>
+
+    <pre><code>MOV a 25
+NEG a
+PR a</code></pre>
+
+    <p>Result: <code>-25</code>.</p>
+
+    <h3>INC and DEC</h3>
+
+    <pre><code>MOV a 10
+INC a
+PR a
+
+DEC a
+PR a</code></pre>
+
+    <p>The first output is <code>11</code>, and the second is <code>10</code>.</p>
+
+    <div class="warning">
+        <strong>Division by zero:</strong>
+        DIV and MOD require a non-zero divisor. ByteC uses integer arithmetic;
+        these operations are not floating-point operations.
+    </div>
+
+
+    <!-- ====================================================== -->
+    <h2 id="comparison">
+        <span class="section-number">08</span>
+        Comparison and conditions
+    </h2>
+
+    <p>
+        The <code>CMP</code> instruction compares two operands and updates
+        the condition register <code>ZS</code>.
+    </p>
+
+    <h3>Comparison operators</h3>
+
+    <table>
+        <tr>
+            <th>Operator</th>
+            <th>Meaning</th>
+        </tr>
+        <tr><td><code>==</code></td><td>Equal to</td></tr>
+        <tr><td><code>!=</code></td><td>Not equal to</td></tr>
+        <tr><td><code>&gt;</code></td><td>Greater than</td></tr>
+        <tr><td><code>&lt;</code></td><td>Less than</td></tr>
+        <tr><td><code>&gt;=</code></td><td>Greater than or equal to</td></tr>
+        <tr><td><code>&lt;=</code></td><td>Less than or equal to</td></tr>
+    </table>
+
+    <h3>Comparing two registers</h3>
+
+    <pre><code>MOV a 25
+MOV b 25
+
+CMP a == b
+JIT equal
+
+PR 0
+JMP finish
+
+: equal
+PR 1
+
+: finish</code></pre>
+
+    <h3>Comparing a register and a literal</h3>
+
+    <pre><code>MOV a 15
+
+CMP a > 10
+JIT greater
+
+PR 0
+JMP finish
+
+: greater
+PR 1
+
+: finish</code></pre>
+
+    <h3>Condition register behavior</h3>
+
+    <p>
+        A comparison writes a true or false result to the condition state.
+        Conditional jumps use that result to decide whether to transfer
+        execution to a label.
+    </p>
+
+    <p>
+        <code>JIT</code> performs a jump when the comparison is true.
+        <code>JIF</code> performs a jump when the comparison is false.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="jumps">
+        <span class="section-number">09</span>
+        Labels and jumps
+    </h2>
+
+    <p>
+        Labels identify positions in a ByteC program. They are used by
+        unconditional jumps, conditional jumps and function calls.
+    </p>
+
+    <h3>Unconditional jump</h3>
+
+    <pre><code>JMP finish
+
+PR 100
+
+: finish
+PR 200</code></pre>
+
+    <p>The instruction <code>PR 100</code> is skipped.</p>
+
+    <h3>Conditional jump</h3>
+
+    <pre><code>MOV a 5
+
+CMP a == 5
+JIT correct
+
+PR 0
+JMP end
+
+: correct
+PR 1
+
+: end</code></pre>
+
+    <h3>Counting loop</h3>
+
+    <pre><code>; Count from 1 to 10
+
+MOV a 1
+
+: loop
+PR a
+
+CMP a == 10
+JIT end
+
+INC a
+JMP loop
+
+: end</code></pre>
+
+    <h3>Factorial example</h3>
+
+    <pre><code>; Calculate 5! (120)
+
+MOV a 5
+MOV b 1
+
+: factorial_loop
+CMP a == 1
+JIT done
+
+MUL b a
+DEC a
+JMP factorial_loop
+
+: done
+PR b</code></pre>
+
+
+    <!-- ====================================================== -->
+    <h2 id="functions">
+        <span class="section-number">10</span>
+        Functions
+    </h2>
+
+    <p>
+        ByteC functions are implemented using labels and the
+        <code>CALL</code>, <code>ARG</code> and <code>RET</code> instructions.
+        A function is represented by a label in the program.
+    </p>
+
+    <h3>Calling a function</h3>
+
+    <pre><code>CALL sum 18 24
+PR a
+JMP end
+
+: sum
+ARG a 1
+ARG b 2
+
+ADD a b
+RET a
+
+: end</code></pre>
+
+    <p>The example calculates the sum of two arguments.</p>
+
+    <h3>CALL</h3>
+
+    <p>Syntax:</p>
+
+    <pre><code>CALL function_name [argument1] [argument2]</code></pre>
+
+    <p>
+        CALL transfers execution to the specified function label and passes
+        the supplied arguments.
+    </p>
+
+    <h3>ARG</h3>
+
+    <p>Syntax:</p>
+
+    <pre><code>ARG register argument_number</code></pre>
+
+    <p>
+        ARG copies a function argument into the selected general-purpose
+        register.
+    </p>
+
+    <table>
+        <tr>
+            <th>Instruction</th>
+            <th>Meaning</th>
+        </tr>
+        <tr>
+            <td><code>ARG a 1</code></td>
+            <td>Copy the first argument into register a.</td>
+        </tr>
+        <tr>
+            <td><code>ARG b 2</code></td>
+            <td>Copy the second argument into register b.</td>
+        </tr>
+    </table>
+
+    <h3>RET</h3>
+
+    <p>Syntax:</p>
+
+    <pre><code>RET register</code></pre>
+
+    <p>
+        RET returns from the function using the value in the specified
+        register.
+    </p>
+
+    <h3>Why use JMP after CALL?</h3>
+
+    <p>
+        A function body is represented by a label in the program. When
+        execution reaches the function body through normal sequential
+        execution, it would otherwise execute that code as well.
+    </p>
+
+    <p>
+        A jump after the call site can skip over the function definition
+        during normal execution.
+    </p>
+
+    <div class="note">
+        The repository examples use ordinary colon labels for functions.
+        The CALL instruction refers to the function label by name.
+    </div>
+
+
+    <!-- ====================================================== -->
+    <h2 id="stack">
+        <span class="section-number">11</span>
+        Data stack
+    </h2>
+
+    <p>
+        ByteC provides a data stack for temporary integer values. The stack
+        follows the last-in, first-out (LIFO) principle.
+    </p>
+
+    <p>
+        The documented stack capacity is 1000 values.
+    </p>
+
+    <h3>PUSH</h3>
+
+    <p>
+        PUSH places a literal or a register value onto the stack.
+    </p>
+
+    <pre><code>MOV a 10
+PUSH a
+PUSH 20</code></pre>
+
+    <p>
+        PUSH copies the value. It does not clear or modify the source register.
+    </p>
+
+    <h3>POP</h3>
+
+    <p>
+        POP removes the last value from the stack and stores it in a
+        general-purpose register.
+    </p>
+
+    <pre><code>PUSH 10
+PUSH 20
+
+POP a
+PR a
+
+POP a
+PR a</code></pre>
+
+    <p>Output:</p>
+
+    <pre class="output"><code>20
+10</code></pre>
+
+    <h3>STACK_SIZE</h3>
+
+    <p>
+        STACK_SIZE stores the current number of values on the data stack
+        in the specified register.
+    </p>
+
+    <pre><code>STACK_SIZE a
+PR a
+
+PUSH 42
+
+STACK_SIZE a
+PR a
+
+PUSH 84
+
+STACK_SIZE a
+PR a</code></pre>
+
+    <p>Output:</p>
+
+    <pre class="output"><code>0
+1
+2</code></pre>
+
+    <h3>Stack errors</h3>
+
+    <ul>
+        <li>Stack underflow occurs when POP is used on an empty stack.</li>
+        <li>Stack overflow occurs when a value is pushed beyond the stack capacity.</li>
+    </ul>
+
+
+    <!-- ====================================================== -->
+    <h2 id="variables">
+        <span class="section-number">12</span>
+        Named variables
+    </h2>
+
+    <p>
+        ByteC supports named numeric variables. Variables store signed
+        64-bit integer values.
+    </p>
+
+    <h3>INT — declaration</h3>
+
+    <p>Syntax:</p>
+
+    <pre><code>INT name value_or_register</code></pre>
+
+    <p>
+        INT declares a variable and initializes it with an integer literal
+        or the current value of a general-purpose register.
+    </p>
+
+    <h3>VAR_GET — reading a variable</h3>
+
+    <p>Syntax:</p>
+
+    <pre><code>VAR_GET name register</code></pre>
+
+    <p>
+        VAR_GET reads a variable and copies its value into the specified
+        general-purpose register.
+    </p>
+
+    <h3>VAR_PUT — updating a variable</h3>
+
+    <p>Syntax:</p>
+
+    <pre><code>VAR_PUT name value_or_register</code></pre>
+
+    <p>
+        VAR_PUT changes the value of an existing variable. The new value
+        can be an integer literal or a general-purpose register.
+    </p>
+
+    <h3>Complete example</h3>
+
+    <pre><code>INT score 10
+
+VAR_GET score a
+PR a
+
+MOV b 25
+VAR_PUT score b
+
+VAR_GET score c
+PR c
+
+VAR_PUT score 50
+
+VAR_GET score d
+PR d</code></pre>
+
+    <p>Expected output:</p>
+
+    <pre class="output"><code>10
+25
+50</code></pre>
+
+    <h3>Variable rules</h3>
+
+    <ul>
+        <li>Variables must be declared with INT before they are used.</li>
+        <li>Variable names must be unique within the running program.</li>
+        <li>INT requires an initial value.</li>
+        <li>VAR_GET requires an existing variable.</li>
+        <li>VAR_PUT requires an existing variable.</li>
+        <li>Register operands must use a general-purpose register from a through e.</li>
+        <li>ZS is not a general-purpose data register.</li>
+    </ul>
+
+
+    <!-- ====================================================== -->
+    <h2 id="io">
+        <span class="section-number">13</span>
+        Input and output
+    </h2>
+
+    <h3>PR — printing a register</h3>
+
+    <p>
+        PR prints the current value of a general-purpose register.
+    </p>
+
+    <pre><code>MOV a 2026
+PR a</code></pre>
+
+    <h3>IN — reading input</h3>
+
+    <p>
+        IN reads user input and stores the resulting value in a register.
+    </p>
+
+    <pre><code>IN a
+PR a</code></pre>
+
+    <h3>PRINTSTR — printing text</h3>
+
+    <p>
+        PRINTSTR prints text.
+    </p>
+
+    <pre><code>PRINTSTR Hello from ByteC</code></pre>
+
+    <h3>Interactive calculator example</h3>
+
+    <pre><code>; Input the first number
+IN b
+
+; Select an operation:
+; 1 = addition
+; 2 = subtraction
+; 3 = multiplication
+; 4 = division
+IN d
+
+; Input the second number
+IN c
+
+CMP d == 1
+JIT add
+
+CMP d == 2
+JIT sub
+
+CMP d == 3
+JIT mul
+
+CMP d == 4
+JIT div
+
+: add
+ADD b c
+PR b
+JMP end
+
+: sub
+SUB b c
+PR b
+JMP end
+
+: mul
+MUL b c
+PR b
+JMP end
+
+: div
+CMP c == 0
+JIT end
+DIV b c
+PR b
+JMP end
+
+: end</code></pre>
+
+
+    <!-- ====================================================== -->
+    <h2 id="preprocessor">
+        <span class="section-number">14</span>
+        Preprocessor and INCLUDE
+    </h2>
+
+    <p>
+        The ByteC preprocessor handles source-file inclusion. It allows
+        programs to reuse code stored in separate ByteC files.
+    </p>
+
+    <h3>INCLUDE</h3>
+
+    <p>Syntax:</p>
+
+    <pre><code>INCLUDE path</code></pre>
+
+    <p>
+        INCLUDE inserts source-library code into the program during
+        preprocessing.
+    </p>
+
+    <h3>Including the math library</h3>
+
+    <pre><code>INCLUDE .\\std\\math.bytec
+
+CALL abs -42
+PR a</code></pre>
+
+    <div class="warning">
+        <strong>Important path detail:</strong>
+        In the ByteC source examples, Windows-style paths use doubled
+        backslashes. For example:
+        <code>INCLUDE .\\std\\math.bytec</code>.
+        Do not replace them with a single backslash in these examples.
+    </div>
+
+    <h3>Preprocessor output</h3>
+
+    <p>
+        The default preprocessor output filename is:
+    </p>
+
+    <pre><code>prep.bc</code></pre>
+
+    <p>
+        The processed program is then executed by the interpreter.
+    </p>
+
+    <h3>INCLUDE and MODULE are different</h3>
+
+    <table>
+        <tr>
+            <th>Instruction</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td><code>INCLUDE</code></td>
+            <td>Includes source code from another file.</td>
+        </tr>
+        <tr>
+            <td><code>MODULE</code></td>
+            <td>Enables functionality built into the interpreter.</td>
+        </tr>
+    </table>
+
+    <p>
+        Use INCLUDE for reusable ByteC source code and MODULE for built-in
+        interpreter functionality.
+    </p>
+
+    <div class="note">
+        Do not use the generated <code>prep.bc</code> file as the input
+        source file for the normal preprocessing workflow.
+    </div>
+
+
+    <!-- ====================================================== -->
+    <h2 id="modules">
+        <span class="section-number">15</span>
+        Built-in modules
+    </h2>
+
+    <p>
+        ByteC supports built-in modules. A module enables additional
+        interpreter commands.
+    </p>
+
+    <h3>Available modules</h3>
+
+    <table>
+        <tr>
+            <th>Module</th>
+            <th>Purpose</th>
+            <th>Platform</th>
+        </tr>
+        <tr>
+            <td><code>audio</code></td>
+            <td>Audio device, Wave and Sound operations.</td>
+            <td>Depends on the supported Raylib audio environment.</td>
+        </tr>
+        <tr>
+            <td><code>ffi</code></td>
+            <td>Loading Windows DLLs and calling exported functions.</td>
+            <td>Windows only.</td>
+        </tr>
+    </table>
+
+    <h3>Enabling a module</h3>
+
+    <pre><code>MODULE audio</code></pre>
+
+    <p>
+        The module declaration should appear before commands belonging
+        to that module.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="audio">
+        <span class="section-number">16</span>
+        Audio module
+    </h2>
+
+    <p>
+        ByteC's Audio module is built on Raylib audio functionality.
+        Enable it with <code>MODULE audio</code>.
+    </p>
+
+    <h3>Basic audio program</h3>
+
+    <pre><code>MODULE audio
+
+AUDIO_INIT
+
+AUDIO_READY
+PR a
+
+AUDIO_VOLUME 5
+
+AUDIO_GET_VOLUME
+PR a
+
+AUDIO_CLOSE</code></pre>
+
+    <h3>Audio device and master volume</h3>
+
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>AUDIO_INIT</code></td>
+            <td><code>AUDIO_INIT</code></td>
+            <td>Initialize the audio device and set initial master volume.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_CLOSE</code></td>
+            <td><code>AUDIO_CLOSE</code></td>
+            <td>Close the audio device.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_READY</code></td>
+            <td><code>AUDIO_READY</code></td>
+            <td>Store device readiness as 1 or 0 in register a.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_VOLUME</code></td>
+            <td><code>AUDIO_VOLUME value</code></td>
+            <td>Set master volume on ByteC's 0–10 scale.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_GET_VOLUME</code></td>
+            <td><code>AUDIO_GET_VOLUME</code></td>
+            <td>Read master volume into register a, scaled from 0 to 10.</td>
+        </tr>
+    </table>
+
+    <p>
+        On the documented scale, a volume value of 5 represents 50%.
+    </p>
+
+    <h3>Wave resources</h3>
+
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>AUDIO_LOAD_WAVE</code></td>
+            <td><code>AUDIO_LOAD_WAVE file</code></td>
+            <td>Load a Wave file.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_UNLOAD_WAVE</code></td>
+            <td><code>AUDIO_UNLOAD_WAVE index</code></td>
+            <td>Unload a Wave resource.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_IS_WAVE_VALID</code></td>
+            <td><code>AUDIO_IS_WAVE_VALID index</code></td>
+            <td>Check Wave validity; result is stored in register a.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_WAVE_CROP</code></td>
+            <td><code>AUDIO_WAVE_CROP index start end</code></td>
+            <td>Crop Wave data to a frame range.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_EXPORT_WAVE</code></td>
+            <td><code>AUDIO_EXPORT_WAVE index file</code></td>
+            <td>Export Wave data to an audio file.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_EXPORT_WAVE_AS_CODE</code></td>
+            <td><code>AUDIO_EXPORT_WAVE_AS_CODE index file</code></td>
+            <td>Export Wave data as source code.</td>
+        </tr>
+    </table>
+
+    <h3>Sound resources</h3>
+
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>AUDIO_LOAD_SOUND</code></td>
+            <td><code>AUDIO_LOAD_SOUND file</code></td>
+            <td>Load a Sound file.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_LOAD_SOUND_FROM_WAVE</code></td>
+            <td><code>AUDIO_LOAD_SOUND_FROM_WAVE index</code></td>
+            <td>Create a Sound from a loaded Wave.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_LOAD_SOUND_ALIAS</code></td>
+            <td><code>AUDIO_LOAD_SOUND_ALIAS index</code></td>
+            <td>Create an alias of an existing Sound.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_UNLOAD_SOUND</code></td>
+            <td><code>AUDIO_UNLOAD_SOUND index</code></td>
+            <td>Unload a Sound resource.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_UNLOAD_SOUND_ALIAS</code></td>
+            <td><code>AUDIO_UNLOAD_SOUND_ALIAS index</code></td>
+            <td>Unload a Sound alias.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_IS_SOUND_VALID</code></td>
+            <td><code>AUDIO_IS_SOUND_VALID index</code></td>
+            <td>Check Sound validity; result is stored in register a.</td>
+        </tr>
+    </table>
+
+    <h3>Playback and sound settings</h3>
+
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>AUDIO_PLAY_SOUND</code></td>
+            <td><code>AUDIO_PLAY_SOUND index</code></td>
+            <td>Play a Sound. The current implementation waits for playback to finish.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_STOP_SOUND</code></td>
+            <td><code>AUDIO_STOP_SOUND index</code></td>
+            <td>Stop a Sound.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_PAUSE_SOUND</code></td>
+            <td><code>AUDIO_PAUSE_SOUND index</code></td>
+            <td>Pause a Sound.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_RESUME_SOUND</code></td>
+            <td><code>AUDIO_RESUME_SOUND index</code></td>
+            <td>Resume a paused Sound.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_IS_SOUND_PLAYING</code></td>
+            <td><code>AUDIO_IS_SOUND_PLAYING index</code></td>
+            <td>Check playback status; result is stored in register a.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_SET_SOUND_VOLUME</code></td>
+            <td><code>AUDIO_SET_SOUND_VOLUME index volume</code></td>
+            <td>Set Sound volume from 0.0 to 1.0.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_SET_SOUND_PITCH</code></td>
+            <td><code>AUDIO_SET_SOUND_PITCH index pitch</code></td>
+            <td>Set Sound pitch. 1.0 is normal pitch.</td>
+        </tr>
+        <tr>
+            <td><code>AUDIO_SET_SOUND_PAN</code></td>
+            <td><code>AUDIO_SET_SOUND_PAN index pan</code></td>
+            <td>Set stereo pan from -1.0 (left) to 1.0 (right).</td>
+        </tr>
+    </table>
+
+    <h3>Audio example: playing a Sound</h3>
+
+    <pre><code>MODULE audio
+
+AUDIO_INIT
+
+; Place audio.wav beside the program
+AUDIO_LOAD_SOUND audio.wav
+
+AUDIO_IS_SOUND_VALID 0
+PR a
+
+AUDIO_PLAY_SOUND 0
+
+AUDIO_UNLOAD_SOUND 0
+AUDIO_CLOSE</code></pre>
+
+    <h3>Audio example: changing Sound settings</h3>
+
+    <pre><code>MODULE audio
+
+AUDIO_INIT
+AUDIO_LOAD_SOUND audio.wav
+
+AUDIO_SET_SOUND_VOLUME 0 0.75
+AUDIO_SET_SOUND_PITCH 0 1.25
+AUDIO_SET_SOUND_PAN 0 -0.5
+
+AUDIO_PLAY_SOUND 0
+
+AUDIO_UNLOAD_SOUND 0
+AUDIO_CLOSE</code></pre>
+
+    <h3>Resource management</h3>
+
+    <ul>
+        <li>Wave and Sound resources use separate index lists.</li>
+        <li>Resource indices start at zero.</li>
+        <li>Sound aliases have their own index list.</li>
+        <li>Use the alias-specific unload command for Sound aliases.</li>
+        <li>Unload resources when they are no longer needed.</li>
+        <li>Close the audio device before exiting the program.</li>
+    </ul>
+
+    <div class="warning">
+        Wave frame ranges depend on the loaded audio file. Use a suitable
+        start and end frame for the actual resource.
+    </div>
+
+
+    <!-- ====================================================== -->
+    <h2 id="ffi">
+        <span class="section-number">17</span>
+        Windows FFI module
+    </h2>
+
+    <p>
+        The FFI module allows ByteC programs to load a Windows DLL and call
+        a limited set of exported native functions.
+    </p>
+
+    <p>Enable the module:</p>
+
+    <pre><code>MODULE ffi</code></pre>
+
+    <h3>Available commands</h3>
+
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>Syntax</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>LOAD_FFI</code></td>
+            <td><code>LOAD_FFI dll_path</code></td>
+            <td>Load a Windows DLL.</td>
+        </tr>
+        <tr>
+            <td><code>CALL_FFI</code></td>
+            <td><code>CALL_FFI function return_type [arg1] [arg2]</code></td>
+            <td>Call an exported function.</td>
+        </tr>
+        <tr>
+            <td><code>FREE_FFI</code></td>
+            <td><code>FREE_FFI</code></td>
+            <td>Unload the currently loaded DLL.</td>
+        </tr>
+    </table>
+
+    <h3>Supported return types</h3>
+
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>i64</code></td>
+            <td>64-bit integer return value. The result is stored in register a.</td>
+        </tr>
+        <tr>
+            <td><code>void</code></td>
+            <td>No return value.</td>
+        </tr>
+    </table>
+
+    <h3>Arguments</h3>
+
+    <p>
+        The current interface supports zero, one or two integer arguments.
+        Arguments are decimal integer literals.
+    </p>
+
+    <h3>Example: GetCurrentProcessId</h3>
+
+    <pre><code>MODULE ffi
+
+LOAD_FFI kernel32.dll
+
+CALL_FFI GetCurrentProcessId i64
+
+PR a
+
+FREE_FFI</code></pre>
+
+    <p>
+        This example loads <code>kernel32.dll</code>, calls the exported
+        <code>GetCurrentProcessId</code> function and prints the returned
+        integer value.
+    </p>
+
+    <div class="warning">
+        <strong>FFI limitations and safety:</strong>
+        FFI is Windows-only. The DLL function's real signature must match
+        the selected return type and argument count exactly.
+        The current interface does not support pointers, strings,
+        floating-point arguments, structures or callbacks.
+        A DLL executes native code inside the ByteC process.
+        Only load DLL files that you trust.
+    </div>
+
+
+    <!-- ====================================================== -->
+    <h2 id="libraries">
+        <span class="section-number">18</span>
+        Standard library
+    </h2>
+
+    <p>
+        ByteC's standard library is distributed as source files in the
+        repository's <code>std/</code> directory.
+        Library files are included with <code>INCLUDE</code>, and their
+        functions are called using <code>CALL</code>.
+    </p>
+
+    <h3>Math library — std/math.bytec</h3>
+
+    <p>Include the library:</p>
+
+    <pre><code>INCLUDE .\\std\\math.bytec</code></pre>
+
+    <h4>Available functions</h4>
+
+    <table>
+        <tr>
+            <th>Function</th>
+            <th>Arguments</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>abs</code></td>
+            <td>value</td>
+            <td>Returns the absolute value of an integer.</td>
+        </tr>
+        <tr>
+            <td><code>min</code></td>
+            <td>first, second</td>
+            <td>Returns the smaller of two integers.</td>
+        </tr>
+        <tr>
+            <td><code>max</code></td>
+            <td>first, second</td>
+            <td>Returns the larger of two integers.</td>
+        </tr>
+        <tr>
+            <td><code>sign</code></td>
+            <td>value</td>
+            <td>Returns -1, 0 or 1 according to the sign.</td>
+        </tr>
+        <tr>
+            <td><code>pow</code></td>
+            <td>base, exponent</td>
+            <td>Raises an integer base to a non-negative integer exponent using multiplication.</td>
+        </tr>
+    </table>
+
+    <h4>Math example</h4>
+
+    <pre><code>INCLUDE .\\std\\math.bytec
+
+CALL abs -42
+PR a
+
+CALL min 12 30
+PR a
+
+CALL max 12 30
+PR a
+
+CALL sign -15
+PR a
+
+CALL pow 2 8
+PR a</code></pre>
+
+    <h3>Random library — std/random.bytec</h3>
+
+    <p>Include the library:</p>
+
+    <pre><code>INCLUDE .\\std\\random.bytec</code></pre>
+
+    <h4>Available functions</h4>
+
+    <table>
+        <tr>
+            <th>Function</th>
+            <th>Arguments</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>setrandom</code></td>
+            <td>seed</td>
+            <td>Sets the random-number seed. Pass -1 to seed from the current time. Returns 0.</td>
+        </tr>
+        <tr>
+            <td><code>random</code></td>
+            <td>minimum, maximum</td>
+            <td>Returns an integer in the inclusive range.</td>
+        </tr>
+        <tr>
+            <td><code>random_bool</code></td>
+            <td>—</td>
+            <td>Returns 0 or 1.</td>
+        </tr>
+        <tr>
+            <td><code>random_sign</code></td>
+            <td>—</td>
+            <td>Returns -1 or 1, never zero.</td>
+        </tr>
+        <tr>
+            <td><code>random_bit</code></td>
+            <td>—</td>
+            <td>Returns 0 or 1.</td>
+        </tr>
+        <tr>
+            <td><code>random_digit</code></td>
+            <td>—</td>
+            <td>Returns an integer from 0 to 9.</td>
+        </tr>
+        <tr>
+            <td><code>random_percent</code></td>
+            <td>—</td>
+            <td>Returns an integer from 0 to 100.</td>
+        </tr>
+        <tr>
+            <td><code>random_byte</code></td>
+            <td>—</td>
+            <td>Returns an integer from 0 to 255.</td>
+        </tr>
+        <tr>
+            <td><code>random_positive</code></td>
+            <td>minimum, maximum</td>
+            <td>Returns a positive integer in the requested range. Returns 0 if the bounds cannot describe a valid positive range.</td>
+        </tr>
+        <tr>
+            <td><code>random_negative</code></td>
+            <td>minimum, maximum</td>
+            <td>Generates values until it finds a negative integer. The minimum must be negative.</td>
+        </tr>
+        <tr>
+            <td><code>random_nonzero</code></td>
+            <td>minimum, maximum</td>
+            <td>Generates values until it finds a non-zero integer. The range must contain a non-zero value.</td>
+        </tr>
+    </table>
+
+    <h4>Random example</h4>
+
+    <pre><code>INCLUDE .\\std\\random.bytec
+
+; Use the current time as the seed
+CALL setrandom -1
+
+; Generate a number from 1 to 100
+CALL random 1 100
+PR a
+
+; Generate a boolean value
+CALL random_bool
+PR a
+
+; Generate a byte
+CALL random_byte
+PR a</code></pre>
+
+    <div class="note">
+        Standard-library functions that return a value place the result
+        in register <code>a</code>. The random functions use ByteC's
+        internal random system calls.
+    </div>
+
+
+    <!-- ====================================================== -->
+    <h2 id="syscalls">
+        <span class="section-number">19</span>
+        System calls
+    </h2>
+
+    <p>
+        ByteC provides internal system-call functionality used by the
+        standard random library.
+    </p>
+
+    <table>
+        <tr>
+            <th>System call</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>__syscall__-&gt;SETRANDOM</code></td>
+            <td>Sets the random-number seed.</td>
+        </tr>
+        <tr>
+            <td><code>__syscall__-&gt;RANDOM</code></td>
+            <td>Generates a random integer.</td>
+        </tr>
+    </table>
+
+    <p>
+        These are low-level runtime facilities. Most programs should use
+        the functions provided by <code>std/random.bytec</code>.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="configuration">
+        <span class="section-number">20</span>
+        Project configuration
+    </h2>
+
+    <p>
+        ByteC supports INI configuration files. A configuration file can
+        specify preprocessing options, package dependencies and the file
+        to execute.
+    </p>
+
+    <h3>Creating a configuration</h3>
+
+    <p>Run the following command in your project directory:</p>
+
+    <pre><code>bpm init</code></pre>
+
+    <p>The command creates:</p>
+
+    <ul>
+        <li><code>conf.ini</code></li>
+        <li><code>libs/</code> directory</li>
+        <li><code>libs/.parsed_version</code> package metadata file</li>
+    </ul>
+
+    <div class="warning">
+        <strong>Important:</strong>
+        BPM init creates or overwrites conf.ini and resets
+        libs/.parsed_version. Back up those files first if they contain
+        settings or package metadata that you want to keep.
+        Existing package directories inside libs are not removed.
+    </div>
+
+    <h3>Configuration example</h3>
+
+    <pre><code>[preprocess]
+preprocess_file = true
+preprocess_filename = main.bytec
+
+[library]
+libraries = raylib,json,sqlite
+
+[run]
+file = prep.bc</code></pre>
+
+    <h3>[preprocess]</h3>
+
+    <table>
+        <tr>
+            <th>Key</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>preprocess_file</code></td>
+            <td>Enables or disables preprocessing. When omitted, preprocessing defaults to enabled.</td>
+        </tr>
+        <tr>
+            <td><code>preprocess_filename</code></td>
+            <td>Input source file passed to the preprocessor.</td>
+        </tr>
+    </table>
+
+    <p>
+        For the normal preprocessing workflow, enable preprocessing,
+        set <code>preprocess_filename</code> to the source file and
+        set <code>[run] file</code> to <code>prep.bc</code>.
+    </p>
+
+    <pre><code>[preprocess]
+preprocess_file = true
+preprocess_filename = main.bytec
+
+[run]
+file = prep.bc</code></pre>
+
+    <p>
+        If preprocessing is enabled and preprocess_filename is omitted,
+        ByteC falls back to the path from [run] file as the preprocessor
+        input. This is not the normal way to run a preprocessed program.
+    </p>
+
+    <p>
+        If <code>preprocess_file = false</code>, preprocessing is skipped.
+        In this case, [run] file must point directly to the ByteC source file.
+        The preprocess_filename setting is ignored.
+    </p>
+
+    <h3>[library]</h3>
+
+    <p>
+        The <code>libraries</code> key contains an optional comma-separated
+        list of package names. ByteC invokes BPM to install each package
+        before execution.
+    </p>
+
+    <pre><code>[library]
+libraries = raylib,json,sqlite</code></pre>
+
+    <p>
+        If the section or key is omitted, or its value is empty,
+        dependency installation is skipped. Avoid spaces around commas.
+    </p>
+
+    <h3>[run]</h3>
+
+    <table>
+        <tr>
+            <th>Key</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>file</code></td>
+            <td>Path to the ByteC file opened by the interpreter. Required.</td>
+        </tr>
+    </table>
+
+    <h3>Running a configured project</h3>
+
+    <pre><code>bytec --conf conf.ini</code></pre>
+
+    <h3>Configuration checklist</h3>
+
+    <ul>
+        <li>Provide the required [run] file key.</li>
+        <li>For preprocessing, set preprocess_file to true.</li>
+        <li>Set preprocess_filename to the original source file.</li>
+        <li>Normally set [run] file to prep.bc when preprocessing is enabled.</li>
+        <li>When preprocessing is disabled, point [run] file directly to the source file.</li>
+        <li>Use valid paths relative to the process working directory or valid absolute paths.</li>
+    </ul>
+
+
+    <!-- ====================================================== -->
+    <h2 id="bpm">
+        <span class="section-number">21</span>
+        ByteC Package Manager (BPM)
+    </h2>
+
+    <p>
+        BPM is the official ByteC package manager. It downloads and manages
+        libraries from the
+        <a href="https://github.com/ByteCompilier/BPM-registry">BPM registry</a>.
+    </p>
+
+    <h3>Available commands</h3>
+
+    <table>
+        <tr>
+            <th>Command</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>bpm install name [name ...]</code></td>
+            <td>Download and install one or more packages.</td>
+        </tr>
+        <tr>
+            <td><code>bpm remove name [name ...]</code></td>
+            <td>Remove installed packages. Prompts for confirmation by default.</td>
+        </tr>
+        <tr>
+            <td><code>bpm remove name -y</code></td>
+            <td>Remove packages without confirmation.</td>
+        </tr>
+        <tr>
+            <td><code>bpm update</code></td>
+            <td>Check installed packages and update outdated versions.</td>
+        </tr>
+        <tr>
+            <td><code>bpm list</code></td>
+            <td>Display installed package names and versions.</td>
+        </tr>
+        <tr>
+            <td><code>bpm init</code></td>
+            <td>Initialize a project configuration and local package metadata.</td>
+        </tr>
+        <tr>
+            <td><code>bpm search name</code></td>
+            <td>Search for a package in the registry.</td>
+        </tr>
+        <tr>
+            <td><code>bpm help</code></td>
+            <td>Display the command help menu.</td>
+        </tr>
+    </table>
+
+    <h3>Installing packages</h3>
+
+    <pre><code>bpm install std</code></pre>
+
+    <p>
+        Multiple package names can be supplied in one command.
+    </p>
+
+    <pre><code>bpm install std raylib json</code></pre>
+
+    <h3>Listing installed packages</h3>
+
+    <pre><code>bpm list</code></pre>
+
+    <h3>Updating packages</h3>
+
+    <pre><code>bpm update</code></pre>
+
+    <h3>Searching the registry</h3>
+
+    <pre><code>bpm search std</code></pre>
+
+    <h3>Removing packages</h3>
+
+    <pre><code>bpm remove std</code></pre>
+
+    <p>To skip the confirmation prompt:</p>
+
+    <pre><code>bpm remove std -y</code></pre>
+
+    <h3>Package metadata</h3>
+
+    <p>
+        Registry packages use a simple key-value metadata format.
+    </p>
+
+    <pre><code>url=https://example.com/package.zip
+version=1.0.0
+author=package-author
+description=Short package description</code></pre>
+
+    <table>
+        <tr>
+            <th>Key</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>url</code></td>
+            <td>Download URL for the package archive.</td>
+        </tr>
+        <tr>
+            <td><code>version</code></td>
+            <td>Package version.</td>
+        </tr>
+        <tr>
+            <td><code>author</code></td>
+            <td>Package author.</td>
+        </tr>
+        <tr>
+            <td><code>description</code></td>
+            <td>Short package description.</td>
+        </tr>
+    </table>
+
+
+    <!-- ====================================================== -->
+    <h2 id="installation">
+        <span class="section-number">22</span>
+        Installation and platform support
+    </h2>
+
+    <h3>Windows</h3>
+
+    <p>
+        The official installer and uninstaller are Windows executables.
+        The project README documents support for the following versions:
+    </p>
+
+    <table>
+        <tr>
+            <th>Operating system</th>
+            <th>Support information</th>
+        </tr>
+        <tr>
+            <td>Windows 7</td>
+            <td>Supported after required Windows updates, including Service Pack 1.</td>
+        </tr>
+        <tr>
+            <td>Windows 8</td>
+            <td>Supported after required Windows updates.</td>
+        </tr>
+        <tr>
+            <td>Windows 8.1</td>
+            <td>Fully supported without additional compatibility updates.</td>
+        </tr>
+        <tr>
+            <td>Windows 10</td>
+            <td>No additional compatibility updates required.</td>
+        </tr>
+        <tr>
+            <td>Windows 11</td>
+            <td>No additional compatibility updates required.</td>
+        </tr>
+    </table>
+
+    <h3>Linux</h3>
+
+    <p>
+        Linux support is partial. The main ByteC interpreter can run on Linux,
+        but the complete Windows toolchain is not available there.
+    </p>
+
+    <p>
+        The installer, uninstaller and BPM are not currently supported on Linux.
+    </p>
+
+    <h3>Uninstalling ByteC</h3>
+
+    <ol>
+        <li>Open the ByteC installation directory.</li>
+        <li>Run <code>bytec_uninstaller.exe</code>.</li>
+        <li>Allow the uninstaller to remove the installed program files.</li>
+    </ol>
+
+    <p>
+        Current release assets are available on the
+        <a href="https://github.com/ByteCompilier/ByteC/releases">GitHub Releases page</a>.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="examples">
+        <span class="section-number">23</span>
+        Examples
+    </h2>
+
+    <p>
+        The repository contains runnable examples covering the core language,
+        standard library, FFI and audio module.
+    </p>
+
+    <h3>Core language examples</h3>
+
+    <table>
+        <tr>
+            <th>File</th>
+            <th>Subject</th>
+        </tr>
+        <tr><td><code>arithmetics.bytec</code></td><td>Arithmetic operations and registers.</td></tr>
+        <tr><td><code>calc.bytec</code></td><td>Interactive calculator.</td></tr>
+        <tr><td><code>comparison.bytec</code></td><td>Comparisons and conditional jumps.</td></tr>
+        <tr><td><code>count_loop.bytec</code></td><td>Counting loop.</td></tr>
+        <tr><td><code>factorial.bytec</code></td><td>Factorial calculation.</td></tr>
+        <tr><td><code>functions.bytec</code></td><td>Function calls, arguments and return values.</td></tr>
+        <tr><td><code>stack.bytec</code></td><td>PUSH and POP operations.</td></tr>
+        <tr><td><code>stack_size.bytec</code></td><td>Inspecting the data stack size.</td></tr>
+        <tr><td><code>variables.bytec</code></td><td>Declaring, reading and updating variables.</td></tr>
+        <tr><td><code>input_compare.bytec</code></td><td>User input and comparisons.</td></tr>
+        <tr><td><code>rand_game.bytec</code></td><td>Random-number guessing game.</td></tr>
+        <tr><td><code>random_number.bytec</code></td><td>Generating a random number.</td></tr>
+        <tr><td><code>ffi_process_id.bytec</code></td><td>Calling a Windows function through FFI.</td></tr>
+    </table>
+
+    <h3>Audio examples</h3>
+
+    <table>
+        <tr>
+            <th>File</th>
+            <th>Subject</th>
+        </tr>
+        <tr><td><code>audio_device.bytec</code></td><td>Audio device and master volume.</td></tr>
+        <tr><td><code>audio_play_sound.bytec</code></td><td>Loading and playing a Sound.</td></tr>
+        <tr><td><code>audio_sound_settings.bytec</code></td><td>Sound volume, pitch and pan.</td></tr>
+        <tr><td><code>audio_wave_export.bytec</code></td><td>Loading and exporting Wave data.</td></tr>
+        <tr><td><code>audio_wave_crop.bytec</code></td><td>Cropping Wave frames.</td></tr>
+        <tr><td><code>audio_alias.bytec</code></td><td>Creating and unloading a Sound alias.</td></tr>
+    </table>
+
+    <h3>Running an example</h3>
+
+    <p>
+        Run examples from the repository root so relative paths resolve
+        as expected.
+    </p>
+
+    <pre><code>bytec examples\\count_loop.bytec</code></pre>
+
+    <p>
+        The complete examples directory is available at
+        <a href="https://github.com/ByteCompilier/ByteC/tree/master/examples">
+            GitHub — ByteC examples
+        </a>.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="testing">
+        <span class="section-number">24</span>
+        Testing
+    </h2>
+
+    <p>
+        The repository contains automated tests for the virtual machine,
+        standard library, errors, FFI and regression cases.
+    </p>
+
+    <h3>Running the complete test suite</h3>
+
+    <pre><code>python tests/run_tests.py path\\to\\ByteC.exe</code></pre>
+
+    <p>
+        Each test runs in a separate ByteC process. Generated test files
+        are temporary and are removed after the test run.
+    </p>
+
+    <p>
+        Windows-only FFI tests are skipped on other operating systems.
+    </p>
+
+    <h3>Running individual tests</h3>
+
+    <pre><code>bytec tests\\vm\\test_add.bytec
+bytec tests\\vm\\test_call.bytec
+bytec tests\\vm\\test_stack_lifo.bytec
+bytec tests\\errors\\test_stack_underflow.bytec
+bytec tests\\std\\test_math_abs.bytec</code></pre>
+
+    <h3>Expected output</h3>
+
+    <p>
+        Test programs can contain expected-output directives in comments.
+        Random-number tests should be checked by their valid range rather
+        than one fixed output.
+    </p>
+
+    <p>
+        See
+        <a href="https://github.com/ByteCompilier/ByteC/blob/master/tests/README.md">
+            tests/README.md
+        </a>
+        for the test layout and additional information.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="development">
+        <span class="section-number">25</span>
+        Development overview
+    </h2>
+
+    <p>
+        The ByteC repository is divided into several components.
+    </p>
+
+    <table>
+        <tr>
+            <th>Path</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td><code>src/vm/</code></td>
+            <td>Virtual-machine interpreter.</td>
+        </tr>
+        <tr>
+            <td><code>src/parser/</code></td>
+            <td>Instruction-line parsing.</td>
+        </tr>
+        <tr>
+            <td><code>src/preprocessor/</code></td>
+            <td>Source preprocessing and INCLUDE expansion.</td>
+        </tr>
+        <tr>
+            <td><code>src/bpm/</code></td>
+            <td>ByteC Package Manager.</td>
+        </tr>
+        <tr>
+            <td><code>src/installer/</code></td>
+            <td>Windows installer and uninstaller.</td>
+        </tr>
+        <tr>
+            <td><code>src/dictionary/</code></td>
+            <td>Dictionary support used by configuration and metadata handling.</td>
+        </tr>
+        <tr>
+            <td><code>std/</code></td>
+            <td>Standard-library source files.</td>
+        </tr>
+        <tr>
+            <td><code>examples/</code></td>
+            <td>Runnable ByteC programs.</td>
+        </tr>
+        <tr>
+            <td><code>tests/</code></td>
+            <td>Automated tests and test runner.</td>
+        </tr>
+        <tr>
+            <td><code>extensions/vscode/</code></td>
+            <td>Visual Studio Code language-support extension.</td>
+        </tr>
+        <tr>
+            <td><code>third_party/</code></td>
+            <td>Third-party dependencies.</td>
+        </tr>
+    </table>
+
+    <h3>Build system</h3>
+
+    <p>
+        The project uses CMake and declares the C11 language standard.
+        The build configuration includes the interpreter, BPM, installer
+        and uninstaller, along with dependencies required by specific
+        features.
+    </p>
+
+    <p>
+        For the authoritative build configuration, consult
+        <a href="https://github.com/ByteCompilier/ByteC/blob/master/CMakeLists.txt">
+            CMakeLists.txt
+        </a>.
+    </p>
+
+    <h3>Contributing</h3>
+
+    <p>
+        Bug reports, reproducible test cases, documentation improvements
+        and focused contributions are welcome.
+    </p>
+
+    <p>
+        Use the
+        <a href="https://github.com/ByteCompilier/ByteC/issues">
+            GitHub issue tracker
+        </a>
+        to report problems or discuss proposed changes.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="troubleshooting">
+        <span class="section-number">26</span>
+        Troubleshooting
+    </h2>
+
+    <h3>Error opening file</h3>
+
+    <p>
+        Check that the source file exists and that the current working
+        directory is correct. Relative paths are resolved from the
+        process working directory.
+    </p>
+
+    <h3>Preprocessor error</h3>
+
+    <p>
+        Check every INCLUDE path and make sure that the referenced file
+        exists. Do not use prep.bc as the input file in the normal
+        preprocessing workflow.
+    </p>
+
+    <h3>Unknown register</h3>
+
+    <p>
+        General-purpose register operands must use one of the following:
+        <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>
+        or <code>e</code>.
+        <code>ZS</code> is the condition register.
+    </p>
+
+    <h3>Stack underflow or overflow</h3>
+
+    <p>
+        Make sure that each POP has a preceding PUSH and that the stack
+        does not exceed its documented capacity.
+    </p>
+
+    <h3>Variable errors</h3>
+
+    <p>
+        Declare each variable once with INT before reading or updating it.
+        VAR_GET and VAR_PUT require an existing variable name.
+    </p>
+
+    <h3>FFI call fails</h3>
+
+    <p>
+        Confirm that the program runs on Windows, that the DLL can be
+        loaded, that the export exists and that the function signature
+        matches the selected return type and argument count.
+    </p>
+
+    <h3>Audio does not initialize</h3>
+
+    <p>
+        Confirm that MODULE audio appears before audio commands and
+        that the audio device can be initialized on the current system.
+    </p>
+
+
+    <!-- ====================================================== -->
+    <h2 id="license">
+        <span class="section-number">27</span>
+        License
+    </h2>
+
+    <p>
+        ByteC is distributed under the MIT License.
+        See the repository's
+        <a href="https://github.com/ByteCompilier/ByteC/blob/master/LICENSE">
+            LICENSE
+        </a>
+        file for the complete license text.
+    </p>
+
+    <hr>
+
+    <footer>
+        <strong>ByteC Reference Manual</strong>
+        <span class="back"><a href="#top">Back to top</a></span>
+        <p>
+            Version 1.4.0 · Written in C11
+        </p>
+        <p>
+            <a href="https://github.com/ByteCompilier/ByteC">
+                ByteC GitHub repository
+            </a>
+            ·
+            <a href="https://github.com/ByteCompilier/BPM-registry">
+                BPM registry
+            </a>
+        </p>
+        <p>Small core. Endless possibilities.</p>
+    </footer>
+
+</div>
+</body>
+</html>
