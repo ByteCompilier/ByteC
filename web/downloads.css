@@ -62,3 +62,17 @@
 .release-card-assets .download-link small{opacity:.72;font-size:.65rem}
 
 .release-badge.archived{color:#aab5c8;border-color:rgba(170,181,200,.22);background:rgba(170,181,200,.06)}
+
+/* Larger, colorful release-stage filters */
+.release-filters{display:flex;gap:12px;flex-wrap:wrap}
+.release-filter{min-height:46px;padding:11px 19px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.045);color:var(--text);font:600 .82rem var(--mono);cursor:pointer;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.release-filter:hover{transform:translateY(-2px);filter:brightness(1.16)}
+.release-filter:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.release-filter[data-filter="all"]{--filter-rgb:112,225,232}
+.release-filter[data-filter="stable"]{--filter-rgb:138,240,195}
+.release-filter[data-filter="rc"]{--filter-rgb:168,139,255}
+.release-filter[data-filter="beta"]{--filter-rgb:255,209,138}
+.release-filter[data-filter="alpha"]{--filter-rgb:255,145,174}
+.release-filter.active{color:rgb(var(--filter-rgb));border-color:rgba(var(--filter-rgb),.72);background:rgba(var(--filter-rgb),.16);box-shadow:0 0 0 1px rgba(var(--filter-rgb),.12),0 7px 24px rgba(var(--filter-rgb),.09)}
+.release-badge.prerelease{color:#9ed7ff;border-color:rgba(113,190,255,.38);background:rgba(113,190,255,.1)}
+@media(max-width:700px){.release-filter{min-height:42px;padding:10px 14px;font-size:.74rem}}
