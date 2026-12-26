@@ -10,9 +10,9 @@
   const stage=release=>{
     const identity=(String(release.tag_name||"")+" "+String(release.name||"")).trim().toLowerCase();
     if(release.draft)return "draft";
-    if(/(^|[^a-z])rc(?:\\d+|[\\s._/-]+\\d+)?(?=$|[^a-z])|release[-_ ]?candidate/.test(identity))return "rc";
-    if(/(^|[^a-z])beta(?:\\d+|[\\s._/-]+\\d+)?(?=$|[^a-z])/.test(identity))return "beta";
-    if(/(^|[^a-z])alpha(?:\\d+|[\\s._/-]+\\d+)?(?=$|[^a-z])/.test(identity))return "alpha";
+    if(/(^|[^a-z])rc(?:\d+|[\s._/-]+\d+)?(?=$|[^a-z])|release[-_ ]?candidate/.test(identity))return "rc";
+    if(/(^|[^a-z])beta(?:\d+|[\s._/-]+\d+)?(?=$|[^a-z])/.test(identity))return "beta";
+    if(/(^|[^a-z])alpha(?:\d+|[\s._/-]+\d+)?(?=$|[^a-z])/.test(identity))return "alpha";
     return release.prerelease?"prerelease":"stable";
   };
   const stageLabel=kind=>({stable:"Stable",rc:"Release candidate",beta:"Beta",alpha:"Alpha",prerelease:"Pre-release",draft:"Draft"}[kind]||"Release");
