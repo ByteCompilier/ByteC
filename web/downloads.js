@@ -60,7 +60,7 @@
   const render = () => {
     const filtered = releases.filter(release => {
       const kind = stage(release);
-      const matchesFilter = activeFilter === "all" || kind === activeFilter;
+      const matchesFilter = activeFilter === "all" || (activeFilter === "archived" ? release.id !== releases[0].id : kind === activeFilter);
       const haystack = [release.tag_name,release.name,release.body].join(" ").toLowerCase();
       return matchesFilter && haystack.includes(query);
     });
@@ -74,7 +74,7 @@
       const description = plainDescription(release.body).slice(0,420) || "No release notes were provided for this version. Open the original GitHub release for details.";
       const assetCount = (release.assets || []).length;
       return '<article class="release-card"><div class="release-date">' + formatDate(release.published_at) + '</div><div class="release-main"><div class="release-card-head"><h3>ByteC ' + escapeText(release.tag_name) + '</h3><div class="release-badges">' +
-        (isLatest ? badge("latest","Latest") : "") + badge(kind,stageLabel(kind)) +
+        (isLatest ? badge("latest","Latest") : badge("archived","Archived")) + badge(kind,stageLabel(kind)) +
         '</div></div><p class="release-description"></p><div class="release-card-actions"><a href="' + safeUrl(release.html_url) + '" target="_blank" rel="noreferrer">Release notes ↗</a><span class="asset-count">' + assetCount + ' asset' + (assetCount === 1 ? "" : "s") + '</span>' +
         '</div><div class="release-card-assets">' + assetLinks(release,true) + '</div></div></article>';
     }).join("");
