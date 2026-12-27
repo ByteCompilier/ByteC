@@ -39,8 +39,8 @@
 #define NAME_VERSION "Release"
 #define MAJOR_VERSION 1
 #define MINOR_VERSION 4
-#define PATCH_VERSION 0
-#define GROUP_VERSION "Release 1.4.0"
+#define PATCH_VERSION 1
+#define GROUP_VERSION "Release 1.4.1"
 
 
 #ifdef _WIN32
@@ -196,7 +196,7 @@ int main(int argc, char *argv[]) {
         iniparser_freedict(ini);
     }
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version Release 1.4.0!\n");
+        printf("Version Release 1.4.1!\n");
         return 0;
     }
     /*

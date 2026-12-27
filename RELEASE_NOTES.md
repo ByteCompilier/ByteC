@@ -1,71 +1,51 @@
-# ByteC 1.4.0 — Variable Support
+# ByteC 1.4.1
 
-ByteC 1.4.0 introduces **named variables**, making it easier to store, retrieve, and update values without relying exclusively on registers.
+## Overview
 
-## What's New
+This update focuses on documentation, website improvements, release management, platform-related build preparation, and several internal fixes.
 
-### Variables
+## Website & Documentation
 
-Three new instructions are available:
+- Refreshed the official ByteC website for version 1.4.0.
+- Added a comprehensive HTML language manual.
+- Expanded online documentation with instruction references and examples.
+- Added examples demonstrating named variables and stack operations.
+- Improved website navigation, styling, and responsive layouts.
+- Added a seasonal New Year banner and snowfall effect.
+- Added a developer availability notice.
 
-- `INT <name> <value/reg>` — declares a variable and initializes it with an integer literal or register value.
-- `VAR_GET <name> <reg>` — reads a variable into a general-purpose register.
-- `VAR_PUT <name> <value/reg>` — updates an existing variable using an integer literal or register value.
+## Downloads & Release History
 
-Variables store signed 64-bit integer values.
+- Introduced a dedicated Downloads and Releases page.
+- Added automatic release retrieval through the GitHub Releases API.
+- Added direct download links for release assets.
+- Added release search and stage filters.
+- Added archived release labels.
+- Improved automatic detection of Alpha, Beta, and Release Candidate versions, including numbered stages.
+- Added downloadable file sizes and improved release presentation.
 
-### Example
+## Core & Internal Improvements
 
-```asm
-INT score 10
+- Improved integer parsing for signed 64-bit values.
+- Fixed numeric argument handling in variable operations.
+- Simplified the implementation of the `NEG` instruction.
+- Reduced the size of internal variable type storage.
+- Added initial platform-specific compilation guards.
+- Added a compile-time option to disable audio support using `_NO_AUDIO`.
+- Restricted Windows-specific FFI code to Windows builds.
 
-VAR_GET score a
-PR a
+## Build System
 
-MOV b 25
-VAR_PUT score b
+- Started separating Windows-specific build components from the main interpreter.
+- Added conditional handling for Windows resource compilation and installer components.
+- Prepared parts of the project for future cross-platform build support.
 
-VAR_GET score a
-PR a
+## Notes
 
-VAR_PUT score 50
-VAR_GET score a
-PR a
-```
+This update primarily improves the project's documentation, website, release distribution experience, and internal implementation.
 
-Expected output:
-
-```text
-10
-25
-50
-```
-
-## VS Code Extension
-
-The ByteC Language Support extension has also been updated:
-
-- Added syntax highlighting for variable instructions.
-- Added autocompletion for `INT`, `VAR_GET`, and `VAR_PUT`.
-- Updated variable instruction descriptions.
-
-Extension version: `0.0.6`.
-
-## Tests and Examples
-
-- Added variable usage examples.
-- Added tests for variable declaration, initialization, reading, and updating.
-- Added error tests for duplicate declarations, missing variables, invalid registers, and invalid values.
-- Updated test documentation.
-
-## Documentation
-
-Updated the main README and VS Code extension documentation to cover the new functionality.
-
-## Compatibility
-
-ByteC 1.4.0 introduces variable support while retaining the existing instruction set and register behavior.
+Full Linux support is not yet guaranteed.
 
 ---
 
-**ByteC 1.4.0 — Small core, endless possibilities.**
+**Small core. Endless possibilities.**
