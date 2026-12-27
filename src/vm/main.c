@@ -228,19 +228,23 @@ no_lib:
     char arg3[ARG3] = "";
     char arg4[ARG3] = "";
     char garbage[1000] = "";
+#ifndef _NO_AUDIO
     Wave wave[1000] = {0};
     Sound sound[1000] = {0};
     int sound_counter = 0;
     int counter = 0;
     bool audio_mod = false;
+#endif
     bool ffi_mod = false;
     int8_t code_if = 0;
     /*
     Music music[1000];
     int music_counter = 0;
     */
+#ifndef _NO_AUDIo
     Sound sound_alias[1000] = {0};
     int sound_alias_counter = 0;
+#endif
     char filename[1000] = "prep.bc";
 #ifdef _WIN32
     Dll dll;
