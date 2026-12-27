@@ -241,7 +241,7 @@ no_lib:
     Music music[1000];
     int music_counter = 0;
     */
-#ifndef _NO_AUDIo
+#ifndef _NO_AUDIO
     Sound sound_alias[1000] = {0};
     int sound_alias_counter = 0;
 #endif
