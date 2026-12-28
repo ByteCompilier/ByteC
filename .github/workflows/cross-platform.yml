@@ -58,6 +58,7 @@ jobs:
       # Windows dependencies are installed only on Windows runners.
       - name: Set up Windows MinGW-w64 toolchain
         if: runner.os == 'Windows'
+        id: msys2
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
@@ -80,6 +81,8 @@ jobs:
       - name: Configure Windows dependencies
         if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
         run: ./scripts/ci/setup-windows.ps1
 
       - name: Build ByteC and run tests
