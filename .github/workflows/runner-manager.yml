@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: bytec-runner-manager
@@ -33,6 +34,7 @@ jobs:
         run: python scripts/ci/runner_manager.py
 
       - name: Open or update a pull request
+        id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -51,3 +53,9 @@ jobs:
             No setup scripts, build scripts, source files, tests, examples, or
             CMake configuration are modified. Review the runner changes before
             merging.
+
+      - name: Run cross-platform CI on the proposed matrix
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run cross-platform.yml --ref automation/runner-matrix-updates
