@@ -72,3 +72,47 @@ jobs:
 
       - name: Run ByteC test suite
         run: python tests/run_tests.py build/ByteC
+  windows-server-tests:
+    name: Experimental build and test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-2022
+          - windows-2025
+          - windows-2025-vs2026
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Set up MinGW-w64
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-make
+
+      - name: Configure ByteC
+        shell: msys2 {0}
+        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build ByteC executable
+        shell: msys2 {0}
+        run: cmake --build build --target ByteC
+
+      - name: Run ByteC tests
+        shell: cmd
+        run: python tests\\run_tests.py build\\ByteC.exe
