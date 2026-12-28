@@ -70,6 +70,32 @@ def api_get(url, token):
         raise RuntimeError(f"GitHub API request failed: {error}") from error
 
 
+def get_available_labels(token):
+    """Return only runner labels listed in the official deployed-images table."""
+    url = "https://raw.githubusercontent.com/actions/runner-images/main/README.md"
+    headers = {"User-Agent": "ByteC-Runner-Manager"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        with urlopen(Request(url, headers=headers), timeout=30) as response:
+            readme = response.read().decode("utf-8")
+    except (HTTPError, URLError, TimeoutError, UnicodeDecodeError) as error:
+        raise RuntimeError(f"Could not fetch official runner image list: {error}") from error
+
+    section = re.search(
+        r"^## Available Images\\s*$([\\s\\S]*?)^### Label scheme\\s*$",
+        readme,
+        re.IGNORECASE | re.MULTILINE,
+    )
+    if not section:
+        raise RuntimeError("Could not locate Available Images in official runner-images README")
+
+    labels = set(re.findall(r"`([A-Za-z0-9_.-]+)`", section.group(1)))
+    if not labels:
+        raise RuntimeError("Official Available Images table contained no runner labels")
+    return labels
+
+
 def get_announcements(token):
     issues, url, pages = [], ANNOUNCEMENTS, 0
     while url and pages < 10:
@@ -288,7 +314,15 @@ def main():
 
     today = datetime.now(timezone.utc).date()
     announcements = get_announcements(token)
+    available = get_available_labels(token)
+    lines = original.splitlines(keepends=True)
+    start, end = matrix_range(lines)
+    current = labels_in_range(lines, start, end)
+
     remove, add, sources = set(), set(), []
+    # Reconcile the matrix against the current official deployed-image list.
+    # Historical announcements alone must never resurrect retired labels.
+    remove.update(current - available)
 
     for issue in announcements:
         title = str(issue.get("title", ""))
@@ -301,7 +335,7 @@ def main():
                 remove.update(affected)
                 sources.append(f"{target.isoformat()}: {issue.get('html_url', '')}")
 
-        add.update(announced_new_labels(title, body))
+        add.update(announced_new_labels(title, body) & available)
 
     updated, removed, added = update_matrix(original, remove, add)
     print(f"Official announcements scanned: {len(announcements)}")
