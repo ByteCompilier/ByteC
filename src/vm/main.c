@@ -5,11 +5,11 @@
 // // TODO: Check error texts
 // // TODO: ADD, SUB, MUL owerflow fix for RC 3
 
-
-#include <stdio.h>//include stdio.h library
-#include <string.h> // include string.h library
+// STDC include libraries required C11 C standart
+#include <stdio.h>
+#include <string.h>
 #include <stdint.h>
-#include <stdlib.h> //include stdint.h library
+#include <stdlib.h>
 #include <time.h>
 #include <stdbool.h>
 #include <ctype.h>
@@ -18,15 +18,19 @@
 #include <stddef.h>
 #include <errno.h>
 #include <inttypes.h>
+// Operating system libraries optional but if you delete FFI doesn't works
 #ifdef _WIN32
 #include <libloaderapi.h>
 #endif
+// External dependencies (INIPARSER and RAYLIB)
 #include "../../third_party/iniparser/iniparser.h"
-#include "../preprocessor/preprocessor.h"
-#include "../parser/parser.h"
 #ifndef _NO_AUDIO
 #include "../../third_party/raylib/raylib.h"
 #endif
+// Required libraries!
+#include "../preprocessor/preprocessor.h"
+#include "../parser/parser.h"
+// Arrays sizes
 #define COMMAND_SIZE 256 // our one command size
 #define COMMAND_NAME 50//our command name
 #define ARG1 50//our command first argument
@@ -35,26 +39,27 @@
 #define STACK_SIZE 10000
 #define ARG_SIZE 50
 #define REG_STACK_SIZE 1000
-
+// Macroses for versions
 #define NAME_VERSION "Release"
 #define MAJOR_VERSION 1
-#define MINOR_VERSION 4
-#define PATCH_VERSION 1
-#define GROUP_VERSION "Release 1.4.1"
+#define MINOR_VERSION 5
+#define PATCH_VERSION 0
+#define GROUP_VERSION "Release 1.5.0"
 
-
+// For windows FFI!
 #ifdef _WIN32
-
+// DLL structure
 typedef struct {
     bool is_free;
     HMODULE hModule;
 } Dll;
-
+// Function structure
 typedef struct {
     FARPROC address;
     int arg_count;
     bool returns_void;
 } FFI_Function;
+// for future
 /*
 typedef struct {
     bool is_pointer;
@@ -62,7 +67,14 @@ typedef struct {
     char typeof_pointer;
 } Reg;
 */
-
+// for future!
+/*
+typedef struct {
+    char *value;
+    char *name;
+}Macro;
+*/
+// FFI functions pointers types
 typedef int64_t (*FFI_0)(void);
 
 typedef int64_t (*FFI_1)(int64_t);
@@ -75,34 +87,35 @@ typedef void (*FFI_VOID_1)(int64_t);
 
 typedef void (*FFI_VOID_2)(int64_t, int64_t);
 #endif
+//Function for iniparser errors ignore
 static int ignore_iniparser_errors(const char *format, ...) {
     (void) format;
     return 0;
 }
-
+// variable structure!
 typedef struct {
     char type[10];
     void *address;
     char name[256];
 } __attribute__((packed)) Variable;
-
+// variable parameters
 size_t variables_count = 0;
 size_t variables_capacity = 0;
 
-int main(int argc, char *argv[]) {
-    iniparser_set_error_callback(ignore_iniparser_errors);
+int main(int argc, char *argv[]) { // main function when program parse and handle commands
+    iniparser_set_error_callback(ignore_iniparser_errors); // for errors! comment: ByteC have it's errors
     //main function
-    bool preprocess = true;
-    Variable *variables = NULL;
-    int stroke_count = 0;
-    long return_stack[STACK_SIZE] = {0};
-    int stack_pointer = -1;
+    bool preprocess = true; // for configuration preprocess
+    Variable *variables = NULL; // Variable array
+    int stroke_count = 0;// For error stroke printing
+    long return_stack[STACK_SIZE] = {0}; // positions returns for functions stack
+    int stack_pointer = -1; // Pointer
     const char *array_s;
     bool custom_build = false;
     bool config = false;
     bool no_preprocess = false;
     char filename_for[1000] = "";
-    if (argc >= 3 && strcmp(argv[1], "--conf") == 0) {
+    if (argc >= 3 && strcmp(argv[1], "--conf") == 0) { // Configurations
         config = true;
         char conf_file[1000] = "";
         if (strlen(argv[2]) > sizeof(conf_file) - 1) {
@@ -195,8 +208,8 @@ int main(int argc, char *argv[]) {
         free(dup);
         iniparser_freedict(ini);
     }
-    if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        printf("Version Release 1.4.1!\n");
+    if (argc == 2 && strcmp(argv[1], "--version") == 0) { // ByteC version output
+        printf("Version Release 1.5.0!\n");
         return 0;
     }
     /*
@@ -206,47 +219,58 @@ int main(int argc, char *argv[]) {
             optimize = true;
         }
     }*/
-    if (argc < 2) {
+    if (argc < 2) { // Invalid args
         printf("Command line args error!\n");
         return 1;
     }
 no_lib:
     if (!config) {
-        if (preprocess_file(argv[1]) != 0) {
+        if (preprocess_file(argv[1]) != 0) { // preprocessing
             printf("Preprocessor error!\n");
             return 1;
         }
     }
+    // for local and global registers
     int64_t register_stack[STACK_SIZE][5] = {0};
+    // for functions arguments
     int64_t arguments[STACK_SIZE][2] = {0};
+    // Stack
     int64_t stack[REG_STACK_SIZE] = {0};
+    // stack pointer
     int16_t stack_top = -1;
+    // Instruction and parsed arguments
     char command[COMMAND_SIZE] = ""; // our command buffer
     char command_name[COMMAND_SIZE] = ""; //our command name var
     char arg1[ARG1] = "";
     char arg2[ARG2] = "";
     char arg3[ARG3] = "";
     char arg4[ARG3] = "";
+    // Unnecessary arguments
     char garbage[1000] = "";
 #ifndef _NO_AUDIO
+    // Raylib audio
     Wave wave[1000] = {0};
     Sound sound[1000] = {0};
     int sound_counter = 0;
     int counter = 0;
     bool audio_mod = false;
 #endif
+    // FFi module
     bool ffi_mod = false;
     int8_t code_if = 0;
+    // for future
     /*
     Music music[1000];
     int music_counter = 0;
     */
 #ifndef _NO_AUDIO
+    // Raylib audio
     Sound sound_alias[1000] = {0};
     int sound_alias_counter = 0;
 #endif
     char filename[1000] = "prep.bc";
 #ifdef _WIN32
+    // FFI declaration
     Dll dll;
     dll.hModule = NULL;
     dll.is_free = true;
@@ -255,6 +279,7 @@ no_lib:
     ffi.address = NULL;
     ffi.arg_count = 0;
 #endif
+    // for future
     /*
     Reg reg[5];
     for (int i = 0; i < 5; i++) {
@@ -267,6 +292,7 @@ no_lib:
         filename[0] = '\0';
         snprintf(filename, sizeof(filename), "%s", filename_for);
     }
+    // Registers(their is a typo but fix it may be hard
     int64_t registres[5] = {0};
     FILE *pfile = fopen(filename, "r"); //opens file in read mode
     if (pfile == NULL) {
@@ -277,15 +303,15 @@ no_lib:
     //if file opened successfully
     while (fgets(command, COMMAND_SIZE, pfile) != NULL) {
         // input one command for testing
-        int result_t = parser(command, command_name, arg1, arg2, arg3, arg4, garbage);
+        int result_t = parser(command, command_name, arg1, arg2, arg3, arg4, garbage);// parsing arguments
         /*             Ignore commands            */
         stroke_count++;
-        for (int i = 0; command_name[i] != '\0'; i++) {
+        for (int i = 0; command_name[i] != '\0'; i++) { // command letters to upper
             command_name[i] = (char) toupper((unsigned char) command_name[i]);
         }
-        if (strcmp(command_name, "\n") == 0 || strcmp(command_name, " ") == 0 || strcmp(command_name, "") == 0 ||
+        if (strcmp(command_name, "\n") == 0 || strcmp(command_name, " ") == 0 || strcmp(command_name, "") == 0 || // ingnoring commands
             strcmp(command_name, ":") == 0 || strcmp(command_name, ";") == 0 || strcmp(command_name, "INCLUDE") ==
-            0) {
+            0 || strcmp(command_name, "ERROR") == 0 || strcmp(command_name, "WARNING") == 0) {
             command_name[0] = '\0';
             command[0] = '\0';
             arg1[0] = '\0';
@@ -295,20 +321,20 @@ no_lib:
             garbage[0] = '\0';
             continue;
         }
-        if (result_t == EOF) {
+        if (result_t == EOF) { // Parse error
             fclose(pfile);
             printf("In line %d Parse error!", stroke_count);
             return 1;
         }
-        if (strcmp(garbage, "") != 0) {
+        if (strcmp(garbage, "") != 0) { // Extra arguments
             fclose(pfile);
             printf("In line %d Invalid extra arguments!", stroke_count);
             return 1;
         }
 
-        /*                       module (memory)                          */
+        /*                       module (memory)                          */ // this module is for memory registers control
 
-        if (strcmp(command_name, "MOV") == 0) {
+        if (strcmp(command_name, "MOV") == 0) { // Moves number or register to another register
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -458,7 +484,7 @@ no_lib:
             }
         }
         /*                   Module (pointers and dynamic memory)
-        else if (strcmp(command_name, "ADDR") == 0) {
+        else if (strcmp(command_name, "ADDR") == 0) { // This module is for future pointers and dynamic memory
             if (strcmp(arg1, "reg") == 0) {
                 if (strcmp(arg2, "a") == 0) {
                     if (strcmp(arg3, "a") == 0) {
@@ -675,8 +701,8 @@ no_lib:
                 return 1;
             }
         }*/
-        /*                   Module (variables)                  */
-        else if (strcmp(command_name, "INT") == 0) {
+        /*                   Module (variables)                  */ // Variables control module
+        else if (strcmp(command_name, "INT") == 0) { // Variable declaration
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -752,7 +778,7 @@ no_lib:
                 *(int64_t *) variables[variables_count - 1].address = test_value;
             }
         }
-        else if (strcmp(command_name, "VAR_GET") == 0) {
+        else if (strcmp(command_name, "VAR_GET") == 0) { // Moves variable's value to register
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -823,7 +849,7 @@ no_lib:
                 return 1;
             }
         }
-        else if (strcmp(command_name, "VAR_PUT") == 0) {
+        else if (strcmp(command_name, "VAR_PUT") == 0) { // Moves register or value to variable
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -899,8 +925,8 @@ no_lib:
                 *(int64_t*)variables[id].address = number;
             }
         }
-        /*                   Module (stack)                      */
-        else if (strcmp(command_name, "PUSH") == 0) {
+        /*                   Module (stack)                      */ // This module is for stack
+        else if (strcmp(command_name, "PUSH") == 0) { // Push register or value to stack
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -932,7 +958,7 @@ no_lib:
                 }
                 stack[stack_top] = put;
             }
-        } else if (strcmp(command_name, "POP") == 0) {
+        } else if (strcmp(command_name, "POP") == 0) { // Pops stack value and put to register
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -959,7 +985,7 @@ no_lib:
                 return 1;
             }
             stack_top--;
-        } else if (strcmp(command_name, "STACK_SIZE") == 0) {
+        } else if (strcmp(command_name, "STACK_SIZE") == 0) { // Returns stack size
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -981,9 +1007,9 @@ no_lib:
                 return 1;
             }
         }
-        /*                   Module (random)                     */
+        /*                   Module (random)                     */ // Random numbers generation module
 
-        else if (strcmp(command_name, "__SYSCALL__->SETRANDOM") == 0) {
+        else if (strcmp(command_name, "__SYSCALL__->SETRANDOM") == 0) { // Sets seed
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -1001,7 +1027,7 @@ no_lib:
                 }
                 srand((unsigned int) put);
             }
-        } else if (strcmp(command_name, "__SYSCALL__->RANDOM") == 0) {
+        } else if (strcmp(command_name, "__SYSCALL__->RANDOM") == 0) { // Generates random number from seed
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -1165,7 +1191,7 @@ no_lib:
             registres[0] = res;
         }
 
-        /*               Module (compare)                  */
+        /*               Module (compare)                  */ // Compare function if is true ZS = 1 else ZS = 0
 
         else if (strcmp(command_name, "CMP") == 0) {
             if (strcmp(arg4, "") != 0) {
@@ -2852,7 +2878,7 @@ no_lib:
                 printf("In line %d Unknown operator!", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "JIF") == 0) {
+        } else if (strcmp(command_name, "JIF") == 0) { // Jumps if ZS is 0 or jump if false
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -2895,7 +2921,7 @@ no_lib:
                 }
             exitg:;
             }
-        } else if (strcmp(command_name, "JIT") == 0) {
+        } else if (strcmp(command_name, "JIT") == 0) { // Jumps if ZS is 1 or jump if true
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -2942,7 +2968,7 @@ no_lib:
 
         /*                Module (labels and jumps)         */
 
-        else if (strcmp(command_name, "JMP") == 0) {
+        else if (strcmp(command_name, "JMP") == 0) { // Jumps to label label syntax- : space name
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -2985,9 +3011,9 @@ no_lib:
         labelh:;
         }
 
-        /*            Module (functions)       */
+        /*            Module (functions)       */ // This module is function module
 
-        else if (strcmp(command_name, "CALL") == 0) {
+        else if (strcmp(command_name, "CALL") == 0) { // Calling functions
             if (strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown argument!", stroke_count);
@@ -3222,7 +3248,7 @@ no_lib:
                 }
             }
         labelg:;
-        } else if (strcmp(command_name, "ARG") == 0) {
+        } else if (strcmp(command_name, "ARG") == 0) { //  Move arguments to register
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -3288,7 +3314,7 @@ no_lib:
                 printf("In line %d register not found!\n", stack_pointer);
                 return 1;
             }
-        } else if (strcmp(command_name, "RET") == 0) {
+        } else if (strcmp(command_name, "RET") == 0) { // Return value
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -3332,7 +3358,7 @@ no_lib:
             stack_pointer--;
         }
 
-        /*           Module (audio)                  */
+        /*           Module (audio)                  */ // Audio module uses Raylib audio :)
 #ifndef _NO_AUDIO
         else if (strcmp(command_name, "AUDIO_INIT") == 0 && audio_mod) {
             if (strcmp(arg1, "") != 0 || strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
@@ -3881,9 +3907,9 @@ no_lib:
             WaveFormat(&wave[index], ind, ind_t, ind_t_t);
         }
 #endif
-        /*                      Module (ffi)                                           */
+        /*                      Module (ffi)                                           */ // FFI module uses Win API
 #ifdef _WIN32
-        else if (strcmp(command_name, "LOAD_FFI") == 0 && ffi_mod) {
+        else if (strcmp(command_name, "LOAD_FFI") == 0 && ffi_mod) { // Load dll
             if (!dll.is_free) {
                 fclose(pfile);
                 printf("In line %d Cant load dll!", stroke_count);
@@ -3898,7 +3924,7 @@ no_lib:
                 return 1;
             }
             dll.is_free = false;
-        } else if (strcmp(command_name, "CALL_FFI") == 0 && ffi_mod) {
+        } else if (strcmp(command_name, "CALL_FFI") == 0 && ffi_mod) { // Call function
             if (dll.is_free || dll.hModule == NULL) {
                 fclose(pfile);
                 printf("In line %d Library not found!", stroke_count);
@@ -3990,7 +4016,7 @@ no_lib:
                 int64_t result = function(name, name_t);
                 registres[0] = result;
             }
-        } else if (strcmp(command_name, "FREE_FFI") == 0 && ffi_mod) {
+        } else if (strcmp(command_name, "FREE_FFI") == 0 && ffi_mod) { // Free dll
             if (dll.is_free || dll.hModule == NULL) {
                 fclose(pfile);
                 printf("In line %d Library not found!", stroke_count);
@@ -4001,9 +4027,9 @@ no_lib:
             dll.is_free = true;
         }
 #endif
-        /*                      Module (arithmetics operations)                        */
+        /*                      Module (arithmetics operations)                        */ // Registers arithmetics operators
 
-        else if (strcmp(command_name, "ADD") == 0) {
+        else if (strcmp(command_name, "ADD") == 0) { // adding instuction
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -4119,7 +4145,7 @@ no_lib:
                 printf("In line %d Register not found!", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "MUL") == 0) {
+        } else if (strcmp(command_name, "MUL") == 0) { // Multiply instruction
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -4235,7 +4261,7 @@ no_lib:
                 printf("In line %d Register not found!", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "SUB") == 0) {
+        } else if (strcmp(command_name, "SUB") == 0) { // Sub instuction
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -4351,7 +4377,7 @@ no_lib:
                 printf("In line %d Register not found!", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "DIV") == 0) {
+        } else if (strcmp(command_name, "DIV") == 0) { // Division instruction
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -4742,7 +4768,7 @@ no_lib:
                 printf("In line %d Register not found!", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "MOD") == 0) {
+        } else if (strcmp(command_name, "MOD") == 0) { // Mod instuction
             if (strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -5133,7 +5159,7 @@ no_lib:
                 printf("In line %d Register not found!", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "NEG") == 0) {
+        } else if (strcmp(command_name, "NEG") == 0) { // Negative instruction
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -5154,7 +5180,7 @@ no_lib:
                 printf("In line %d Register not found\n", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "INC") == 0) {
+        } else if (strcmp(command_name, "INC") == 0) { // Increment instuction
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -5200,7 +5226,7 @@ no_lib:
                 printf("In line %d Register not found\n", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "DEC") == 0) {
+        } else if (strcmp(command_name, "DEC") == 0) { // Decrement instruction
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -5248,9 +5274,9 @@ no_lib:
             }
         }
 
-        /*           Module (I/O)           */
+        /*           Module (I/O)           */ // Module Input and Output
 
-        else if (strcmp(command_name, "IN") == 0) {
+        else if (strcmp(command_name, "IN") == 0) { // Input number function
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -5278,7 +5304,7 @@ no_lib:
                 printf("In line %d Register not found\n", stroke_count);
                 return 1;
             }
-        } else if (strcmp(command_name, "PR") == 0) {
+        } else if (strcmp(command_name, "PR") == 0) { // Print number
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -5312,15 +5338,15 @@ no_lib:
                 }
                 printf("%" PRId64 "\n", put);
             }
-        } else if (strcmp(command_name, "PRINTSTR") == 0) {
+        } else if (strcmp(command_name, "PRINTSTR") == 0) { // Print string
             char final[10000];
             snprintf(final, sizeof(final), "%s %s %s %s", arg1, arg2, arg3, arg4);
             printf("%s", final);
         }
 
-        /*         Module (Modules)         */
+        /*         Module (Modules)         */ // module modules
 
-        else if (strcmp(command_name, "MODULE") == 0) {
+        else if (strcmp(command_name, "MODULE") == 0) { // Enables module
             if (strcmp(arg2, "") != 0 || strcmp(arg3, "") != 0 || strcmp(arg4, "") != 0) {
                 fclose(pfile);
                 printf("In line %d Unknown arguments!", stroke_count);
@@ -5355,7 +5381,7 @@ no_lib:
         arg4[0] = '\0';
         garbage[0] = '\0';
     }
-#ifdef _WIN32
+#ifdef _WIN32 // Free library if it ins't free
     if (!dll.is_free && dll.hModule != NULL) {
         FreeLibrary(dll.hModule);
         dll.hModule = NULL;

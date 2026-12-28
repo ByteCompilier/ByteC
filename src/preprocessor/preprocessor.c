@@ -30,6 +30,7 @@ int preprocess_file(char *input) {
     char arg3[256] = "";
     char arg4[256] = "";
     char garbage[1000] = "";
+    char error_message[2048] = "";
     FILE *fp_lib = fopen("prep.bc", "w+");
     if (fp_lib == NULL) {
         fclose(fp);
@@ -61,6 +62,15 @@ int preprocess_file(char *input) {
             }
             fclose(fp2);
         }
+        else if (strcmp(command, "ERROR") == 0) {
+            snprintf(error_message, sizeof(error_message), "%s %s %s %s %s", arg1, arg2, arg3, arg4, garbage);
+            printf("Error: %s\n", error_message);
+            exit(EXIT_FAILURE);
+        }
+        else if (strcmp(command, "WARNING") == 0) {
+            snprintf(error_message, sizeof(error_message), "%s %s %s %s %s", arg1, arg2, arg3, arg4, garbage);
+            printf("Warning: %s\n", error_message);
+        }
         arg1[0] = '\0';
         arg2[0] = '\0';
         arg3[0] = '\0';
@@ -69,6 +79,7 @@ int preprocess_file(char *input) {
         buffer_k[0] = '\0';
         arg4[0] = '\0';
         garbage[0] = '\0';
+        error_message[0] = '\0';
         path[0] = '\0';
     }
     rewind(fp);
