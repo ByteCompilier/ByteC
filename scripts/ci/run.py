@@ -59,7 +59,7 @@ def _gcc_version(candidate: str) -> tuple[int, ...]:
         ).strip()
     except (OSError, subprocess.CalledProcessError):
         return ()
-    match = re.search(r"\\d+(?:\\.\\d+)+", output)
+    match = re.search(r"\d+(?:\.\d+)+", output)
     return tuple(int(part) for part in match.group(0).split(".")) if match else ()
 
 
@@ -237,8 +237,8 @@ def prepare_source(temp_root: Path) -> Path:
     # The test files and the real repository remain untouched.
     if os.name != "nt":
         for include_path, target_path in (
-            (r".\\STD\\math.bytec", Path("std/math.bytec")),
-            (r".\\STD\\random.bytec", Path("std/random.bytec")),
+            (r".\STD\math.bytec", Path("std/math.bytec")),
+            (r".\STD\random.bytec", Path("std/random.bytec")),
         ):
             target = source / target_path
             alias = source / include_path
@@ -254,7 +254,7 @@ def adapt_cmake(source: Path) -> None:
     content = cmake_file.read_text(encoding="utf-8")
     # This warning option is not recognized by GCC (including Ubuntu's GCC).
     # Remove it only from the disposable CI copy; do not edit project CMake.
-    content = re.sub(r"(?<!\\S)-Wanalyzer-fd-leak(?=\\s|$)", "", content)
+    content = re.sub(r"(?<!\S)-Wanalyzer-fd-leak(?=\s|$)", "", content)
     if sys.platform != "win32":
         for target in ("bpm", "bytec_uninstaller", "bytec_installer"):
             content = re.sub(
