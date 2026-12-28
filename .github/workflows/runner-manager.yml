@@ -79,7 +79,7 @@ jobs:
             merging.
 
       - name: Run cross-platform CI on the proposed matrix
-        if: steps.cpr.outputs.pull-request-number != ''
+        if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run cross-platform.yml --ref automation/runner-matrix-updates
