@@ -1,4 +1,6 @@
 # ByteC 🚀
+[![Cross-Platform CI](https://github.com/ByteCompilier/ByteC/actions/workflows/cross-platform.yml/badge.svg?branch=master)](https://github.com/ByteCompilier/ByteC/actions/workflows/cross-platform.yml)
+[![Windows Tests](https://github.com/ByteCompilier/ByteC/actions/workflows/tests-windows.yml/badge.svg?branch=master)](https://github.com/ByteCompilier/ByteC/actions/workflows/tests-windows.yml)
 
 > **Developer availability notice (December 25, 2026 – January 9, 2027):** The primary developer will be unavailable during this period. Development, maintenance, issue responses, and pull request reviews may be paused or delayed. Regular development activities are expected to resume on **January 10, 2027**. Thank you for your understanding!
 <!--
