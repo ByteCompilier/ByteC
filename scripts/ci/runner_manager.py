@@ -108,11 +108,18 @@ def find_retirement_date(title, body):
     ):
         return None
 
-    match = DATE_RE.search(title)
-    if match:
-        parsed = parse_date(match.group(1))
-        if parsed:
-            return parsed
+    # Use the date after the final-retirement wording, not an earlier
+    # deprecation-start date that may also appear in the title.
+    for marker in re.finditer(
+        r"\\b(will be removed|will be retired|removal date|retirement date|end of support|end of life|fully unsupported by)\\b",
+        title,
+        re.IGNORECASE,
+    ):
+        match = DATE_RE.search(title[marker.end():])
+        if match:
+            parsed = parse_date(match.group(1))
+            if parsed:
+                return parsed
 
     # Prefer the date stated after the retirement/removal wording. This avoids
     # accidentally using an earlier deprecation-start or brownout date.
