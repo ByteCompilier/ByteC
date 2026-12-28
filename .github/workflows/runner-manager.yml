@@ -55,8 +55,6 @@ jobs:
           python-version: "3.x"
 
       - name: Inspect GitHub runner announcements
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/ci/runner_manager.py
 
       - name: Open or update a pull request
