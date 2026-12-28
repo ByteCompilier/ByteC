@@ -37,10 +37,9 @@ CHECKLIST = {
 
 LABEL_RE = re.compile(
     r"(?<![A-Za-z0-9_-])"
-    r"(ubuntu-(?:slim|\d{2}\.\d{2}(?:-arm)?))|"
-    r"(windows-(?:latest|20\d{2}|20\d{2}-vs\d{4}|11-arm|11-vs\d{4}-arm))|"
-    r"(macos-(?:latest|\d{2}(?:-intel)?))|"
-    r"(xcode-\d+)"
+    r"(ubuntu-(?:slim|\d{2}\.\d{2}(?:-arm)?)|"
+    r"windows-(?:latest|20\d{2}(?:-vs\d{4})?|11-arm|11-vs\d{4}-arm)|"
+    r"macos-(?:latest|\d{2}(?:-intel)?)|xcode-\d+)"
     r"(?![A-Za-z0-9_-])",
     re.IGNORECASE,
 )
@@ -162,7 +161,7 @@ def affected_labels(body):
 
 def announced_new_labels(title, body):
     text = f"{title}\n{body}".lower()
-    if not re.search(r"\b(runner|runner image|hosted image)\b", title, re.IGNORECASE):
+    if not re.search(r"\b(ubuntu|windows|macos|xcode)\b", title, re.IGNORECASE):
         return set()
     if not re.search(
         r"generally available|now available|is now available|became available|"
@@ -181,7 +180,7 @@ def announced_new_labels(title, body):
     result = set()
     for candidate in candidates:
         for match in LABEL_RE.finditer(candidate):
-            result.add(next(group for group in match.groups() if group).lower())
+            result.add(match.group(1).lower())
     return result
 
 
