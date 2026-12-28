@@ -83,7 +83,7 @@ def get_available_labels(token):
         raise RuntimeError(f"Could not fetch official runner image list: {error}") from error
 
     section = re.search(
-        r"^## Available Images\\s*$([\\s\\S]*?)^### Label scheme\\s*$",
+        r"^## Available Images\s*$([\s\S]*?)^### Label scheme\s*$",
         readme,
         re.IGNORECASE | re.MULTILINE,
     )
