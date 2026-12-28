@@ -1,0 +1,85 @@
+name: ByteC Runner Manager
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/ci/runner_manager.py
+      - .github/workflows/runner-manager.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bytec-runner-manager
+  cancel-in-progress: false
+
+jobs:
+  validate-manager:
+    if: github.event_name == 'pull_request'
+    name: Validate runner manager
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Check Python syntax
+        run: python -m py_compile scripts/ci/runner_manager.py
+
+  update-runner-matrix:
+    if: github.event_name != 'pull_request'
+    name: Check official runner announcements
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Inspect GitHub runner announcements
+        run: python scripts/ci/runner_manager.py
+
+      - name: Open or update a pull request
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/runner-matrix-updates
+          delete-branch: true
+          add-paths: .github/workflows/cross-platform.yml
+          commit-message: "ci: update supported runner labels"
+          title: "ci: update GitHub Actions runner labels"
+          body: |
+            This automated pull request updates only the runner label list under
+            `matrix.runner` in `.github/workflows/cross-platform.yml`.
+
+            Changes are based on official announcements in
+            https://github.com/actions/runner-images/issues?q=is%3Aissue+label%3AAnnouncement
+
+            No setup scripts, build scripts, source files, tests, examples, or
+            CMake configuration are modified. Review the runner changes before
+            merging.
+
+      - name: Run cross-platform CI on the proposed matrix
+        if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run cross-platform.yml --ref automation/runner-matrix-updates
