@@ -5353,13 +5353,7 @@ no_lib:
                 return 1;
             }
             if (strcmp(arg1, "audio") == 0) {
-#ifndef _NO_AUDIO
                 audio_mod = true;
-#else
-                fclose(pfile);
-                printf("In line %d Audio module is not available in this build!\n", stroke_count);
-                return 1;
-#endif
             } else if (!ffi_mod && strcmp(arg1, "ffi") == 0) {
                 ffi_mod = true;
             } else {
