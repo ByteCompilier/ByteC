@@ -142,27 +142,27 @@ def checklist_to_labels(name):
     if name in CHECKLIST:
         return CHECKLIST[name]
 
-    match = re.fullmatch(r"ubuntu (\\d{2}\\.\\d{2})( arm64)?", name)
+    match = re.fullmatch(r"ubuntu (\d{2}\.\d{2})( arm64)?", name)
     if match:
         suffix = "-arm" if match.group(2) else ""
         return {f"ubuntu-{match.group(1)}{suffix}"}
 
-    match = re.fullmatch(r"macos (\\d{2})( arm64)?", name)
+    match = re.fullmatch(r"macos (\d{2})( arm64)?", name)
     if match:
         suffix = "" if match.group(2) else "-intel"
         return {f"macos-{match.group(1)}{suffix}"}
 
-    match = re.fullmatch(r"windows server (20\\d{2})(?: with visual studio (20\\d{2}))?", name)
+    match = re.fullmatch(r"windows server (20\d{2})(?: with visual studio (20\d{2}))?", name)
     if match:
         suffix = f"-vs{match.group(2)}" if match.group(2) else ""
         return {f"windows-{match.group(1)}{suffix}"}
 
-    match = re.fullmatch(r"windows desktop 11(?: with visual studio (20\\d{2}))?", name)
+    match = re.fullmatch(r"windows desktop 11(?: with visual studio (20\d{2}))?", name)
     if match:
         suffix = f"-vs{match.group(1)}" if match.group(1) else ""
         return {f"windows-11{suffix}-arm"}
 
-    match = re.fullmatch(r"xcode (\\d+) arm64", name)
+    match = re.fullmatch(r"xcode (\d+) arm64", name)
     if match:
         return {f"xcode-{match.group(1)}"}
 
