@@ -50,6 +50,67 @@ def run(command: list[str], *, cwd: Path | None = None, env: dict[str, str] | No
     print("+", " ".join(command), flush=True)
     subprocess.run(command, cwd=cwd, env=env, check=True)
 
+def _gcc_version(candidate: str) -> tuple[int, ...]:
+    try:
+        output = subprocess.check_output(
+            [candidate, "-dumpfullversion", "-dumpversion"],
+            text=True,
+            stderr=subprocess.STDOUT,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ()
+    match = re.search(r"\\d+(?:\\.\\d+)+", output)
+    return tuple(int(part) for part in match.group(0).split(".")) if match else ()
+
+
+def _windows_gcc_candidates() -> list[tuple[tuple[int, ...], str]]:
+    directories = [Path(item.strip('"')) for item in os.environ.get("PATH", "").split(os.pathsep) if item]
+    directories.extend((
+        Path("C:/msys64/mingw64/bin"),
+        Path("C:/msys2/mingw64/bin"),
+        Path("C:/mingw64/bin"),
+    ))
+    found: dict[str, tuple[tuple[int, ...], str]] = {}
+    for directory in directories:
+        candidate = directory / "gcc.exe"
+        if not candidate.is_file():
+            continue
+        path = str(candidate.resolve())
+        if path not in found:
+            version = _gcc_version(path)
+            if version:
+                found[path] = (version, path)
+    return sorted(found.values(), reverse=True)
+
+
+def _refresh_msys2_gcc() -> None:
+    pacman = shutil.which("pacman")
+    if not pacman:
+        for candidate in (
+            Path("C:/msys64/usr/bin/pacman.exe"),
+            Path("C:/msys2/usr/bin/pacman.exe"),
+            Path("C:/usr/bin/pacman.exe"),
+        ):
+            if candidate.is_file():
+                pacman = str(candidate)
+                break
+    if not pacman:
+        raise RuntimeError(
+            "The available MinGW GCC is older than 15.2, and MSYS2 pacman was not found "
+            "to update the MINGW64 toolchain."
+        )
+
+    print("Refreshing the MSYS2 MINGW64 toolchain because the preinstalled GCC is too old.")
+    update = subprocess.run([pacman, "-Syu", "--noconfirm"], check=False)
+    if update.returncode != 0:
+        print("MSYS2 requested another update pass; retrying the full update.")
+        subprocess.run([pacman, "-Syu", "--noconfirm"], check=True)
+    subprocess.run(
+        [pacman, "-S", "--needed", "--noconfirm", "mingw-w64-x86_64-gcc"],
+        check=True,
+    )
+
+
 def gcc_path() -> str:
     if sys.platform == "darwin":
         for version in range(20, 10, -1):
@@ -64,6 +125,24 @@ def gcc_path() -> str:
             if candidate.is_file() and os.access(candidate, os.X_OK):
                 return str(candidate)
         raise RuntimeError("Homebrew GCC was installed, but no versioned gcc executable was found.")
+
+    if sys.platform == "win32":
+        candidates = _windows_gcc_candidates()
+        compatible = [item for item in candidates if item[0] >= (15, 2)]
+        if not compatible:
+            _refresh_msys2_gcc()
+            candidates = _windows_gcc_candidates()
+            compatible = [item for item in candidates if item[0] >= (15, 2)]
+        if not compatible:
+            versions = ", ".join(f"{'.'.join(map(str, version))} ({path})" for version, path in candidates)
+            raise RuntimeError(
+                "Raylib 6.2's official MinGW archive requires the compatible GCC 15.2+ "
+                f"toolchain. Available GCC candidates: {versions or 'none'}"
+            )
+        version, candidate = compatible[0]
+        print(f"Selected compatible MinGW GCC {'.'.join(map(str, version))}: {candidate}")
+        return candidate
+
     candidate = shutil.which("gcc")
     if not candidate:
         raise RuntimeError("GCC is required; no gcc executable was found on PATH.")
@@ -151,11 +230,31 @@ def prepare_source(temp_root: Path) -> Path:
         ".git", ".github", "build", "cmake-build-*", "__pycache__", "prep.bc"
     )
     shutil.copytree(ROOT, source, ignore=ignored)
+
+    # ByteC's existing tests use Windows-style INCLUDE paths such as
+    # ".\\STD\\math.bytec". On POSIX, backslashes are ordinary filename
+    # characters, so provide temporary aliases in the disposable CI copy.
+    # The test files and the real repository remain untouched.
+    if os.name != "nt":
+        for include_path, target_path in (
+            (r".\\STD\\math.bytec", Path("std/math.bytec")),
+            (r".\\STD\\random.bytec", Path("std/random.bytec")),
+        ):
+            target = source / target_path
+            alias = source / include_path
+            if target.is_file() and not alias.exists():
+                try:
+                    alias.symlink_to(target_path)
+                except OSError:
+                    shutil.copy2(target, alias)
     return source
 
 def adapt_cmake(source: Path) -> None:
     cmake_file = source / "CMakeLists.txt"
     content = cmake_file.read_text(encoding="utf-8")
+    # This warning option is not recognized by GCC (including Ubuntu's GCC).
+    # Remove it only from the disposable CI copy; do not edit project CMake.
+    content = re.sub(r"(?<!\\S)-Wanalyzer-fd-leak(?=\\s|$)", "", content)
     if sys.platform != "win32":
         for target in ("bpm", "bytec_uninstaller", "bytec_installer"):
             content = re.sub(
