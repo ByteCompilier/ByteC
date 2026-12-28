@@ -49,7 +49,7 @@ MONTHS = (
     "November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
 )
 DATE_RE = re.compile(
-    rf"({MONTHS}\s+\d{{1,2}},\s+\d{{4}}|\d{{4}}-\d{{2}}-\d{{2}})",
+    rf"({MONTHS}\s+\d{{1,2}}(?:st|nd|rd|th)?,\s+\d{{4}}|\d{{4}}-\d{{2}}-\d{{2}})",
     re.IGNORECASE,
 )
 
@@ -90,6 +90,7 @@ def get_announcements(token):
 
 def parse_date(value):
     value = value.strip().rstrip(".,;")
+    value = re.sub(r"(\d)(st|nd|rd|th)\\b", r"\1", value, flags=re.IGNORECASE)
     for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d"):
         try:
             return datetime.strptime(value, fmt).date()
@@ -102,7 +103,7 @@ def find_retirement_date(title, body):
     if not re.search(r"\b(runner|image)\b", title, re.IGNORECASE):
         return None
     if not re.search(
-        r"\b(will be removed|will be retired|removal date|retirement date|end of support|end of life)\b",
+        r"\b(will be removed|will be retired|removal date|retirement date|end of support|end of life|fully unsupported by)\b",
         title,
         re.IGNORECASE,
     ):
@@ -113,6 +114,17 @@ def find_retirement_date(title, body):
         parsed = parse_date(match.group(1))
         if parsed:
             return parsed
+
+    # Prefer the date stated after the retirement/removal wording. This avoids
+    # accidentally using an earlier deprecation-start or brownout date.
+    for line in body.splitlines():
+        marker = re.search(r"\\b(retirement|retired|removal|fully unsupported|end of support|end of life)\\b", line, re.IGNORECASE)
+        if marker:
+            date_match = DATE_RE.search(line[marker.end():])
+            if date_match:
+                parsed = parse_date(date_match.group(1))
+                if parsed:
+                    return parsed
 
     section = re.search(
         r"(?:Target date|Removal date|Retirement date|End of support|End of life)"
@@ -164,7 +176,7 @@ def announced_new_labels(title, body):
     candidates = [title]
     candidates.extend(
         line for line in body.splitlines()
-        if re.search(r"\brunner labels?\b", line, re.IGNORECASE)
+        if re.search(r"\b(runner labels?|image labels?|runs-on)\b", line, re.IGNORECASE)
     )
     result = set()
     for candidate in candidates:
