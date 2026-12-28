@@ -61,7 +61,7 @@ jobs:
         id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.ADMIN_TOKEN }}
           branch: automation/runner-matrix-updates
           delete-branch: true
           add-paths: .github/workflows/cross-platform.yml
@@ -81,5 +81,5 @@ jobs:
       - name: Run cross-platform CI on the proposed matrix
         if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: gh workflow run cross-platform.yml --ref automation/runner-matrix-updates
