@@ -90,7 +90,7 @@ def get_announcements(token):
 
 def parse_date(value):
     value = value.strip().rstrip(".,;")
-    value = re.sub(r"(\d)(st|nd|rd|th)\\b", r"\1", value, flags=re.IGNORECASE)
+    value = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", value, flags=re.IGNORECASE)
     for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d"):
         try:
             return datetime.strptime(value, fmt).date()
@@ -118,7 +118,7 @@ def find_retirement_date(title, body):
     # Prefer the date stated after the retirement/removal wording. This avoids
     # accidentally using an earlier deprecation-start or brownout date.
     for line in body.splitlines():
-        marker = re.search(r"\\b(retirement|retired|removal|fully unsupported|end of support|end of life)\\b", line, re.IGNORECASE)
+        marker = re.search(r"\b(retirement|retired|removal|fully unsupported|end of support|end of life)\b", line, re.IGNORECASE)
         if marker:
             date_match = DATE_RE.search(line[marker.end():])
             if date_match:
