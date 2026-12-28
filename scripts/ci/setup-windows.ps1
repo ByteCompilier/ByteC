@@ -4,30 +4,22 @@ if ($env:RUNNER_OS -ne "Windows") {
     throw "setup-windows.ps1 must run on Windows."
 }
 
-# setup-msys2 adds the selected MINGW environment to PATH. Its installation
-# directory is managed by the action and must not be hard-coded here.
-$gccCommand = Get-Command gcc.exe -CommandType Application -ErrorAction SilentlyContinue |
-    Select-Object -First 1
-$makeCommand = Get-Command mingw32-make.exe -CommandType Application -ErrorAction SilentlyContinue |
-    Select-Object -First 1
-
-if ($null -eq $gccCommand) {
-    throw "MSYS2 MINGW64 GCC was not found in PATH. Check the msys2/setup-msys2 step and its install packages."
-}
-if ($null -eq $makeCommand) {
-    throw "MSYS2 MINGW64 make was not found in PATH. Check the msys2/setup-msys2 step and its install packages."
+# Use the exact installation created by msys2/setup-msys2. Do not resolve
+# gcc from the runner's preinstalled C:\mingw64, which may use a different CRT.
+$msys2Root = $env:MSYS2_LOCATION
+if ([string]::IsNullOrWhiteSpace($msys2Root)) {
+    throw "MSYS2_LOCATION is missing. Expose the msys2-location output from msys2/setup-msys2."
 }
 
-$gcc = $gccCommand.Source
-$make = $makeCommand.Source
-$mingwBin = Split-Path -Parent $gcc
+$mingwBin = Join-Path $msys2Root "mingw64\bin"
+$gcc = Join-Path $mingwBin "gcc.exe"
+$make = Join-Path $mingwBin "mingw32-make.exe"
 
-if ((Split-Path -Parent $make) -ne $mingwBin) {
-    throw "GCC and make must come from the same MinGW environment. GCC: $gcc; make: $make"
+if (-not (Test-Path $gcc -PathType Leaf)) {
+    throw "MSYS2 MINGW64 GCC was not found: $gcc"
 }
-if ((Split-Path -Leaf $mingwBin) -ne "bin" -or
-    (Split-Path -Leaf (Split-Path -Parent $mingwBin)) -ne "mingw64") {
-    throw "Expected the MSYS2 MINGW64 toolchain, but found GCC at: $gcc"
+if (-not (Test-Path $make -PathType Leaf)) {
+    throw "MSYS2 MINGW64 make was not found: $make"
 }
 
 python -m pip install --upgrade "cmake>=4.3,<5"
