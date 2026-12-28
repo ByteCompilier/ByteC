@@ -33,7 +33,6 @@ jobs:
           - windows-latest
           - windows-2025
           - windows-2025-vs2026
-          - windows-2022
           # Windows ARM64: x64 MinGW under Windows x64 emulation
           - windows-11-arm
           - windows-11-vs2026-arm
@@ -46,6 +45,8 @@ jobs:
           - macos-26
           - xcode-27
 
+          - macos-11
+          - macos-12
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
