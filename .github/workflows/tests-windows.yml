@@ -30,6 +30,7 @@ jobs:
           python-version: "3.x"
 
       - name: Set up Windows MinGW-w64 toolchain
+        id: msys2
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
@@ -41,6 +42,8 @@ jobs:
 
       - name: Configure Windows build environment
         shell: pwsh
+        env:
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
         run: ./scripts/ci/setup-windows.ps1
 
       - name: Configure ByteC
