@@ -111,7 +111,7 @@ def find_retirement_date(title, body):
     # Use the date after the final-retirement wording, not an earlier
     # deprecation-start date that may also appear in the title.
     for marker in re.finditer(
-        r"\\b(will be removed|will be retired|removal date|retirement date|end of support|end of life|fully unsupported by)\\b",
+        r"\b(will be removed|will be retired|removal date|retirement date|end of support|end of life|fully unsupported by)\b",
         title,
         re.IGNORECASE,
     ):
