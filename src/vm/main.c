@@ -5357,7 +5357,7 @@ no_lib:
                 audio_mod = true;
 #else
                 fclose(pfile);
-                printf("In line %d Audio module is not available in this build!\\n", stroke_count);
+                printf("In line %d Audio module is not available in this build!\n", stroke_count);
                 return 1;
 #endif
             } else if (!ffi_mod && strcmp(arg1, "ffi") == 0) {
