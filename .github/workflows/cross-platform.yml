@@ -37,9 +37,6 @@ jobs:
           # Windows ARM64: x64 MinGW under Windows x64 emulation
           - windows-11-arm
           - windows-11-vs2026-arm
-          # macOS Intel
-          - macos-15-intel
-          - macos-26-intel
           # macOS Apple Silicon
           - macos-latest
           - macos-15
