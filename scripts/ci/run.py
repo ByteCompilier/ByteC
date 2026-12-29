@@ -318,6 +318,7 @@ def adapt_cmake(source: Path) -> None:
         "-framework CoreVideo"
         "-framework CoreAudio"
         "-framework CoreFoundation"
+        "-framework QuartzCore"
 )"""
     elif system == "Linux":
         replacement = """target_link_libraries(ByteC PRIVATE
