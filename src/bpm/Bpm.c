@@ -1,6 +1,5 @@
-// Copyright (c) 2026 ByteCompilier
+// Copyright (c) 2027 ByteCompilier
 // SPDX-License-Identifier: MIT
-
 
 #include <stdbool.h>
 #include <stdio.h>

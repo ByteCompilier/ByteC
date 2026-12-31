@@ -1,6 +1,12 @@
+//Copyright (c) 2027 ByteCompilier
+//SPDX-License-Identifier: MIT
+
 #ifndef BYTEC_PREPROCESSOR_H
 #define BYTEC_PREPROCESSOR_H
-
-int preprocess_file(const char *input);
+typedef struct {
+    char *name;
+    char *value;
+}Macro;
+int preprocess_file(char *input);
 
 #endif

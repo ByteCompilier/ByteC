@@ -1,9 +1,16 @@
+//Copyright (c) 2027 ByteCompilier
+//SPDX-License-Identifier: MIT
+
+
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "../parser/parser.h"
+#include "preprocessor.h"
+
+#include <stdbool.h>
 
 int preprocess_file(char *input) {
 #ifdef _WIN32
@@ -83,7 +90,6 @@ int preprocess_file(char *input) {
         path[0] = '\0';
     }
     rewind(fp);
-
     while (fgets(file_prep, sizeof(file_prep), fp) != NULL) {
         fputs(file_prep, fp_lib);
         file_prep[0] = '\0';

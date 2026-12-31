@@ -1,7 +1,7 @@
-//Copyright (c) 2026 ByteCompilier
+//Copyright (c) 2027 ByteCompilier
 //SPDX-License-Identifier: MIT
 
-
+// TODO: Make all preprocessor directives in c or c++
 // // TODO: Check error texts
 // // TODO: ADD, SUB, MUL owerflow fix for RC 3
 
@@ -59,6 +59,7 @@ typedef struct {
     int arg_count;
     bool returns_void;
 } FFI_Function;
+
 // for future
 /*
 typedef struct {
