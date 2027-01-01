@@ -59,7 +59,7 @@ jobs:
 
       - name: Open or update a pull request
         id: cpr
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.ADMIN_TOKEN }}
           branch: automation/runner-matrix-updates
