@@ -42,6 +42,8 @@ Since ByteC emulates an 64-bit architecture, it operates with strict hardware-li
 * `MODULE <module name>` — Enable a built-in module (for example, `MODULE audio`).
 * `IN <reg>` — Input user to register
 * `PRINTSTR <text>` — Print your string
+* `WARNING <message>` — Print a preprocessing warning and continue processing the source file.
+* `ERROR <message>` — Print a preprocessing error and stop processing with a non-zero exit status.
 
 ### Variables
 
@@ -496,3 +498,25 @@ version=1.0.0
 author=username
 description=Short description of the ByteC library
 ```
+
+
+### Preprocessor diagnostics: `WARNING` and `ERROR`
+
+ByteC supports two preprocessor directives for reporting diagnostics. They are handled before the resulting program is executed.
+
+```bytec
+WARNING This value is experimental
+MOV a 42
+PR a
+```
+
+`WARNING` prints the supplied message and continues preprocessing, so the program can still run. `ERROR` prints an error message and terminates preprocessing with a failure status; instructions after it are not executed:
+
+```bytec
+ERROR Required configuration is missing
+; This line is never processed after ERROR
+MOV a 42
+PR a
+```
+
+Use `WARNING` for non-fatal situations and `ERROR` when the source cannot safely continue.
