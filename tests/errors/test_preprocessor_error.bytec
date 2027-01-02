@@ -1,0 +1,5 @@
+; @expect-exit: nonzero
+; @expect-error: Error: intentional preprocessor failure
+ERROR intentional preprocessor failure
+MOV a 99
+PR a
