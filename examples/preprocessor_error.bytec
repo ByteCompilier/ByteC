@@ -1,0 +1,5 @@
+; ERROR is fatal: preprocessing stops here and the instructions below are not executed.
+ERROR This example demonstrates a fatal preprocessing diagnostic
+
+MOV a 42
+PR a
