@@ -4,8 +4,9 @@ Syntax highlighting and language support for the ByteC programming language in V
 
 ## Features
 
-- Syntax highlighting for ByteC source files.
-- Code completion for built-in instructions, including `STACK_SIZE`, `INT`, `VAR_GET`, and `VAR_PUT`.
+- Syntax highlighting for ByteC source files, including the `WARNING` and `ERROR` preprocessor directives.
+- Code completion for built-in instructions and preprocessor directives, including `WARNING`, `ERROR`, `STACK_SIZE`, `INT`, `VAR_GET`, and `VAR_PUT`.
+- Preprocessor directive suggestions for `WARNING` and `ERROR`.
 - Variable instruction suggestions for `INT`, `VAR_GET`, and `VAR_PUT`.
 - Register suggestions (`a`, `b`, `c`, `d`, `e`, `ZS`).
 - Automatic detection of functions and labels.
