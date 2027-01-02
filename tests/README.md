@@ -6,7 +6,8 @@ This directory contains ByteC source tests and a generated critical arithmetic m
 
 - `vm/` — arithmetic, registers, comparisons, jumps, calls, argument passing, and stack operations.
 - `std/` — programs that include and exercise files from `../std`.
-- `errors/` — negative inputs that verify error handling, including stack underflow and overflow.
+- `errors/` — negative inputs that verify error handling, including stack underflow, overflow, and the fatal `ERROR` preprocessor directive.
+- `preprocessor/` — preprocessing diagnostics, including non-fatal `WARNING` behavior.
 - `ffi/` — Windows-only tests for DLL loading, exported function lookup, and native calls.
 - `critical/` — numbered critical regression tests.
 - `critical_matrix.py` — generates 500 additional deterministic arithmetic boundary cases covering `ADD`, `SUB`, `MUL`, `DIV`, and `MOD`.
@@ -63,3 +64,9 @@ The variable tests cover:
 - Reading a variable into a register with `VAR_GET`.
 - Updating a variable from a register or integer literal with `VAR_PUT` and reading the updated value back.
 - Rejecting duplicate declarations, missing variables, invalid registers, and invalid literal values.
+
+
+## Preprocessor diagnostic coverage
+
+- `WARNING` prints its message and allows the source program to continue.
+- `ERROR` prints its message and exits preprocessing with a non-zero status before the program runs.

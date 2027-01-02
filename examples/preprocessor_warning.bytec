@@ -1,0 +1,5 @@
+; WARNING is non-fatal: preprocessing continues and the program runs.
+WARNING This example demonstrates a non-fatal diagnostic
+
+MOV a 42
+PR a

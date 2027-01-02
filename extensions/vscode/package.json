@@ -1,9 +1,9 @@
 {
   "name": "bytec-language-support",
   "displayName": "ByteC Language Tools",
-  "description": "Syntax highlighting and language support for ByteC, including variables, stack, audio, and Windows FFI instructions.",
+  "description": "Syntax highlighting and language support for ByteC, including preprocessor diagnostics, variables, stack, audio, and Windows FFI instructions.",
   "publisher": "ByteCompilier",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "main": "./extension.js",
   "repository": {
     "type": "git",

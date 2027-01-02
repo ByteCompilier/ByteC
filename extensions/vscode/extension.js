@@ -7,7 +7,7 @@ const instructions = [
     'MOV', 'ADD', 'SUB', 'MUL', 'DIV', 'MOD',
     'NEG', 'PR', 'JMP', 'JIT', 'JIF', 'CMP',
     'INC', 'DEC', 'PUSH', 'POP', 'STACK_SIZE', 'INT', 'VAR_GET', 'VAR_PUT', 'CALL', 'RET', 'ARG',
-    'INCLUDE', 'MODULE', 'IN', 'PRINTSTR'
+    'INCLUDE', 'MODULE', 'IN', 'PRINTSTR', 'WARNING', 'ERROR'
 ];
 
 const audioInstructions = [
