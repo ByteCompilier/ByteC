@@ -1,0 +1,6 @@
+; @expect-exit: zero
+; @expect-output: 42
+; @expect-contains: Warning: test warning is non-fatal
+WARNING test warning is non-fatal
+MOV a 42
+PR a
