@@ -1,7 +1,8 @@
 //Copyright (c) 2027 ByteCompilier
 //SPDX-License-Identifier: MIT
-
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 

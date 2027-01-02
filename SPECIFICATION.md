@@ -37,7 +37,7 @@ MODULE - turn-on built-in module\
 
 ## Default values
 By default, when ByteC's interpreter starts up registers are 0. In functions and arguments it is 0.
-## Functions work
+## Functions
 When we call function for example
 ``` ByteC
 CALL add 1 2 
@@ -52,9 +52,10 @@ RET a
 
 : end
 ```
-ByteC creates new scope 
-
-
-
+### Function working 
+ByteC creates new scope of registers.Current a register isn't in add function a register. RET command return's value from current scope register to previous scope register. CALL can call function with 0, 1 or 2 arguments. Arguments can be numbers or registers. The CALL command first argument must be your function name then second and third arguments are function arguments(optional).If you don't put arguments the ByteC put there 0. ARG command put first(1) or second(2) arguments to current function scope register. Available numbers of arguments are 1 or 2.Limit of calling functions another function is 10000.
+## Function declaration and use
+Functions declares with this syntax\
+`:<space><function name>`
 
 

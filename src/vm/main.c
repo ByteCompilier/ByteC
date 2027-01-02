@@ -728,7 +728,7 @@ no_lib:
                     }
                 }
             }
-            if (variables_count == 0) {
+            if  (variables_count == 0){
                 variables = calloc(1, sizeof(Variable));
                 if (variables == NULL) {
                     fclose(pfile);
@@ -3267,7 +3267,7 @@ no_lib:
                     registres[0] = arguments[stack_pointer][1];
                 } else {
                     fclose(pfile);
-                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    printf("In line %d ERROR please write 1 or 2!\n", stroke_count);
                     return 1;
                 }
             } else if (strcmp(arg1, "b") == 0) {
@@ -3277,7 +3277,7 @@ no_lib:
                     registres[1] = arguments[stack_pointer][1];
                 } else {
                     fclose(pfile);
-                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    printf("In line %d ERROR please write 1 or 2!\n", stroke_count);
                     return 1;
                 }
             } else if (strcmp(arg1, "c") == 0) {
@@ -3287,7 +3287,7 @@ no_lib:
                     registres[2] = arguments[stack_pointer][1];
                 } else {
                     fclose(pfile);
-                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    printf("In line %d ERROR please write 1 or 2!\n", stroke_count);
                     return 1;
                 }
             } else if (strcmp(arg1, "d") == 0) {
@@ -3297,7 +3297,7 @@ no_lib:
                     registres[3] = arguments[stack_pointer][1];
                 } else {
                     fclose(pfile);
-                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    printf("In line %d ERROR please write 1 or 2!\n", stroke_count);
                     return 1;
                 }
             } else if (strcmp(arg1, "e") == 0) {
@@ -3307,12 +3307,12 @@ no_lib:
                     registres[4] = arguments[stack_pointer][1];
                 } else {
                     fclose(pfile);
-                    printf("In line %d ERROR please write 1 or 2!\n", stack_pointer);
+                    printf("In line %d ERROR please write 1 or 2!\n", stroke_count);
                     return 1;
                 }
             } else {
                 fclose(pfile);
-                printf("In line %d register not found!\n", stack_pointer);
+                printf("In line %d register not found!\n", stroke_count);
                 return 1;
             }
         } else if (strcmp(command_name, "RET") == 0) { // Return value
